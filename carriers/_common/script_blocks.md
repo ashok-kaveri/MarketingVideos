@@ -36,18 +36,30 @@ If a product has no weight or dimensions yet, the app uses the default weight an
 Shipping internationally? Add each product's HS code and country of origin in Shopify too. In the product's Shipping section, click Add customs information, enter the HS code and choose the country or region of origin.
 
 ## rules-two-sets
-<!-- screen: app Menu > Settings: Automation > Setup (labels) and Shipping Rates > Rate Automation (checkout), each highlighted in turn -->
-<!-- evidence: KB same article, "two sets of automation rules": label generation (App Settings > Automation > Setup) and checkout rates (Shipping Rates > Rate Automation); both created by default when a carrier is connected -->
-The app uses two sets of rules, and creates both for you when you connect {Carrier}. Rate Automation, under Shipping Rates, decides which {Carrier} services your buyers see at checkout. Automation, under Setup, decides the service used when you generate labels.
+<!-- screen: app Menu > Settings with Automation and Shipping Rates > Rate Automation highlighted (the menu is an accordion: one section open) -->
+<!-- evidence: KB setting-up-shopify-multi-carrier-shipping-label-app, "two sets of automation rules": label generation (App Settings > Automation > Setup) and checkout rates (Shipping Rates > Rate Automation); both created by default when a carrier is connected -->
+The app uses two sets of rules, and creates both for you when you connect {Carrier}. Rate Automation, under Shipping Rates, decides which {Carrier} services your buyers see at checkout.
+
+## rules-labels
+<!-- always right after rules-two-sets (Amazon review 2026-12-02: "label automation section is not covered") -->
+<!-- screen: clip of Automation > Setup: the {Carrier} rule > Edit > Action Details (Add Carrier/Service) > Automation Criteria > Update Rule (hovered, never clicked) -->
+<!-- evidence: same KB section; app Update Rule page (Automation Criteria, Action Details: Add Carrier/Service, Shipper From Address) -->
+Automation, under Setup, decides the {Carrier} service used when you generate labels. Click Edit on the {Carrier} rule, and choose the service under Action Details. You can add conditions here too, then click Update Rule.
 
 ## shipping-profile
-<!-- rates only -->
-<!-- screen: Shopify admin > Settings > Shipping and delivery > shipping zone > Add rate > "Use carrier or app to calculate rates" > the app -->
+<!-- rates only; always followed by shipping-profile-rate (two blocks = two screens) -->
+<!-- screen: Shopify admin > Settings > Shipping and delivery > the shipping profile: the zone, then its "Add shipping option" highlighted (named on this screen, before the dialog opens: A#6) (Shopify renamed "Add rate", 2026) -->
 <!-- evidence: KB shopify-carrier-calculated-shipping-rates, step 3 "Enable the app for your Shopify Shipping Profile"; step 1: the store's Shopify plan needs carrier-calculated shipping -->
-To show live {Carrier} rates at checkout, add the app to your Shopify shipping profile. In Shopify, go to Settings, Shipping and delivery, and open your shipping zone. Click Add rate, choose Use carrier or app to calculate rates, and select the PH MultiCarrier Shipping Label app.
+To show live {Carrier} rates at checkout, add the app to your Shopify shipping profile. In Shopify, go to Settings, Shipping and delivery, and open your shipping profile. Under your shipping zone, click Add shipping option.
+
+## shipping-profile-rate
+<!-- rates only -->
+<!-- screen: the zone's "Add shipping option" dialog, Rate type = "Carrier or app calculated", the app shown (never saved) -->
+<!-- evidence: same KB step 3 -->
+Set the Rate type to Carrier or app calculated, and select the PH MultiCarrier Shipping Label app.
 
 ## labels-only
 <!-- rates only; say it whenever many merchants of this carrier print labels without live rates (e.g. Amazon Shipping in India) -->
-<!-- screen: Rate Automation with the {Carrier} rule's Active switch highlighted, or the shipping zone without the app -->
+<!-- screen: the {Carrier} rate rule's edit form with its Activate checkbox highlighted (the list's ACTIVE column is only a ✓) -->
 <!-- evidence: KB same article: rate rules apply only to checkout; labels follow the Automation > Setup rules -->
 Only want {Carrier} for labels? Turn off the {Carrier} rule in Rate Automation, or leave the app out of your shipping profile, and keep your own shipping rates at checkout.

@@ -77,8 +77,8 @@ async function imageSize(page: Page) {
   return { w: Math.round(w * dpr), h: Math.round(h * dpr) };
 }
 
-function writeBoxes(file: string, image: { w: number; h: number }, boxes: Boxes) {
-  fs.writeFileSync(`${file}.boxes.json`, JSON.stringify({ image, boxes }, null, 1) + '\n');
+function writeBoxes(file: string, image: { w: number; h: number }, boxes: Boxes, marks?: { t: number; label: string }[]) {
+  fs.writeFileSync(`${file}.boxes.json`, JSON.stringify(marks ? { image, boxes, marks } : { image, boxes }, null, 1) + '\n');
 }
 
 /** Screenshot + boxes.json in one call. Names ending in "?" are optional (skipped if not on screen). */
@@ -222,6 +222,7 @@ export async function installCursor(context: BrowserContext) {
 export class Clip {
   private frames: { file: string; t: number }[] = [];
   private boxes: Record<string, TimedRect[]> = {};
+  private marks: { t: number; label: string }[] = [];
   private t0 = 0;
   private stopped = false;
   private constructor(private page: Page, private cdp: CDPSession, private file: string, private tmp: string) {}
@@ -271,8 +272,12 @@ export class Clip {
   }
 
   /** Log a moment (printed, for writing `video.sync` anchors). */
+  /** A ⏱ moment for video.sync. Start the label with "click" when the mark is a click that changes the screen:
+   *  build-props then warns if a box recorded before it stays on after it (REVIEW_LESSONS A#6). */
   mark(label: string) {
-    console.log(`   ⏱  ${this.now().toFixed(2)}s  ${label}`);
+    const t = Number(this.now().toFixed(2));
+    this.marks.push({ t, label });
+    console.log(`   ⏱  ${t.toFixed(2)}s  ${label}`);
   }
 
   async stop(fps = 30) {
@@ -306,7 +311,7 @@ export class Clip {
       const last = list[list.length - 1];
       if (last.to === undefined) last.to = duration;
     }
-    writeBoxes(this.file, await imageSize(this.page), this.boxes);
+    writeBoxes(this.file, await imageSize(this.page), this.boxes, this.marks);
     fs.rmSync(this.tmp, { recursive: true, force: true });
     console.log(`🎬 ${path.basename(this.file)}  ${duration}s, ${this.frames.length} frames, ${Object.keys(this.boxes).length} boxes`);
   }

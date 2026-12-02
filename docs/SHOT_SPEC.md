@@ -89,6 +89,10 @@ Resolved from `capture/<source>.boxes.json`, written by the Playwright capture f
 For hand-made captures, add boxes manually (any image editor shows pixel coordinates) or
 use inline `[x, y, w, h]`. For videos, a box may be time-bound: `{ "rect": [...], "from": 3.2, "to": 9.0 }`.
 
+### Highlight length
+`highlights: [{ target: order.generate, on: "click Generate Label", for: 1.5 }]` — `for:` (seconds) ends the box early,
+for a button that moves or turns into another once it is clicked (Amazon review: box left on a changed screen).
+
 ### Multiple zooms, optional boxes, callouts
 ```yaml
     zoom:                         # sequence: each zoom holds until the next one's phrase

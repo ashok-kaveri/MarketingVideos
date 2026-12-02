@@ -27,10 +27,10 @@ then select Amazon Shipping and click Add Account. Choose your Country of Origin
 You'll be taken to Amazon's sign-in page. Sign in with your Amazon Shipping email or phone number and password, then allow access and click Authorize.
 
 ## amazon-connected
-A Registration successful message confirms that your account is connected, and your Amazon Shipping account number is added for you.
+The app shows Connected To Your Amazon Shipping Account, and your Amazon Shipping account number is added for you.
 
 ## amazon-pickup-slot
-Under Other Details, choose your Pickup Slot. Whenever you create a label, the app automatically schedules the Amazon pickup, according to the preference you select here.
+Now, choose your preferred Pickup Slot. Every time you create a label, the app automatically schedules an Amazon pickup in the slot you've selected, so there's nothing extra to book.
 
 ## packaging-menu
 Before your rates go live at checkout, let's set up a few essentials, starting with packaging.
@@ -54,7 +54,11 @@ Then, in the app's Products section, add each product's dimensions.
 
 ## rules-two-sets
 <!-- common: rules-two-sets -->
-The app uses two sets of rules, and creates both for you when you connect Amazon Shipping. Rate Automation, under Shipping Rates, decides which Amazon Shipping services your buyers see at checkout. Automation, under Setup, decides the service used when you generate labels.
+The app uses two sets of rules, and creates both for you when you connect Amazon Shipping. Rate Automation, under Shipping Rates, decides which Amazon Shipping services your buyers see at checkout.
+
+## rules-labels
+<!-- common: rules-labels -->
+Automation, under Setup, decides the Amazon Shipping service used when you generate labels. Click Edit on the Amazon Shipping rule, and choose the service under Action Details. You can add conditions here too, then click Update Rule.
 
 ## rates-menu
 The services available depend on your country. In India, for example, Amazon Shipping offers a single service, Amazon Shipping Standard. Where more than one service is available, the app shows all of them at checkout by default. To show only the ones you prefer, go to Rate Automation under Shipping Rates,
@@ -64,7 +68,11 @@ click Edit on the Amazon Shipping rule, and choose your services under Action De
 
 ## shipping-profile
 <!-- common: shipping-profile -->
-To show live Amazon Shipping rates at checkout, add the app to your Shopify shipping profile. In Shopify, go to Settings, Shipping and delivery, and open your shipping zone. Click Add rate, choose Use carrier or app to calculate rates, and select the PH MultiCarrier Shipping Label app.
+To show live Amazon Shipping rates at checkout, add the app to your Shopify shipping profile. In Shopify, go to Settings, Shipping and delivery, and open your shipping profile. Under your shipping zone, click Add shipping option.
+
+## shipping-profile-rate
+<!-- common: shipping-profile-rate -->
+Set the Rate type to Carrier or app calculated, and select the PH MultiCarrier Shipping Label app.
 
 ## labels-only
 <!-- common: labels-only -->
@@ -74,7 +82,7 @@ Only want Amazon Shipping for labels? Turn off the Amazon Shipping rule in Rate 
 Now, when buyers enter their shipping address at checkout, they'll see live Amazon Shipping rates, calculated from the product's weight and dimensions, the packaging, and the shipping origin and destination.
 
 ## single-label
-Next, let's print Amazon Shipping labels. Open an order to review the shipping address, the packaging details and the shipping service. Then click Generate Label.
+Next, let's print Amazon Shipping labels. Open an order to review the shipping address and the packaging details. Then check the shipping service, and click Generate Label.
 
 ## print-label
 To print it, open Print Documents and select Label. You can print the tax invoice from the same menu.

@@ -50,6 +50,9 @@ python3 tools/qa_check.py ups # automated QA gate on the latest render
 bash capture/setup.sh          # once: link capture/ to mcsl-test-automation
 cd capture && npx playwright test <flow>   # store = mcsl-test-automation/.env; 4K captures -> carriers/<c>/capture/
 ```
+Review notes on a draft: the `video-review` skill (`python3 tools/review_frames.py <c> --at 2:37` maps a reviewer's
+timestamp to its scene and frames). Before sending a draft: `review_frames.py <c> --highlights` + the
+`video-reviewer` agent. Script for marketing: `python3 tools/script_export.py <c> <N>` (.txt + PDF).
 Whole pipeline: the `marketing-video` skill ("Generate marketing video using the store <URL>"; the
 user points the test repo's `.env` at that store first).
 

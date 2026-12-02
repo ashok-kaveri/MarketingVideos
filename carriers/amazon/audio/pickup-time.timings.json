@@ -5,113 +5,98 @@
 "end": 0.48
 },
 {
-"word": "collects",
+"word": "picks",
 "start": 0.48,
-"end": 0.86
+"end": 0.8
+},
+{
+"word": "up",
+"start": 0.8,
+"end": 0.98
 },
 {
 "word": "your",
-"start": 0.86,
-"end": 1.1
+"start": 0.98,
+"end": 1.12
 },
 {
 "word": "parcels",
-"start": 1.1,
-"end": 1.42
+"start": 1.12,
+"end": 1.46
 },
 {
 "word": "in",
-"start": 1.42,
-"end": 1.76
+"start": 1.46,
+"end": 1.78
 },
 {
 "word": "the",
-"start": 1.76,
-"end": 1.88
+"start": 1.78,
+"end": 1.92
 },
 {
-"word": "pickup",
-"start": 1.88,
-"end": 2.1
+"word": "slot",
+"start": 1.92,
+"end": 2.14
 },
 {
-"word": "window",
-"start": 2.1,
-"end": 2.52
+"word": "you",
+"start": 2.14,
+"end": 2.34
 },
 {
-"word": "you've",
-"start": 2.52,
-"end": 2.94
-},
-{
-"word": "scheduled",
-"start": 2.94,
-"end": 3.38
-},
-{
-"word": "with",
-"start": 3.38,
-"end": 3.68
-},
-{
-"word": "Amazon",
-"start": 3.68,
-"end": 4.2
-},
-{
-"word": "Shipping,",
-"start": 4.2,
-"end": 4.56
+"word": "chose,",
+"start": 2.34,
+"end": 2.66
 },
 {
 "word": "and",
-"start": 5.0,
-"end": 5.32
+"start": 3.22,
+"end": 3.36
 },
 {
 "word": "the",
-"start": 5.32,
-"end": 5.42
+"start": 3.36,
+"end": 3.44
 },
 {
 "word": "batch",
-"start": 5.42,
-"end": 5.66
+"start": 3.44,
+"end": 3.68
 },
 {
 "word": "shows",
-"start": 5.66,
-"end": 6.0
+"start": 3.68,
+"end": 3.98
 },
 {
 "word": "the",
-"start": 6.0,
-"end": 6.2
+"start": 3.98,
+"end": 4.2
 },
 {
 "word": "pickup",
-"start": 6.2,
-"end": 6.46
+"start": 4.2,
+"end": 4.42
 },
 {
 "word": "time",
-"start": 6.46,
-"end": 6.82
+"start": 4.42,
+"end": 4.82
 },
 {
 "word": "for",
-"start": 6.82,
-"end": 7.1
+"start": 4.82,
+"end": 5.06
 },
 {
 "word": "each",
-"start": 7.1,
-"end": 7.34
+"start": 5.06,
+"end": 5.28
 },
 {
 "word": "label.",
-"start": 7.34,
-"end": 7.6
+"start": 5.28,
+"end": 5.56
 }
 ]

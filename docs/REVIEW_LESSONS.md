@@ -90,11 +90,35 @@ Never paraphrase them per carrier.
 |---|---|
 | **Product weight is set in Shopify, never in the app** ("You can not make any changes to the weight within the app"). Say so; show the Shopify product's Shipping section. Only dimensions are added in the app. | common blocks `product-weight`, `product-dimensions` (A#1) |
 | **HS code and country of origin are set in Shopify** (product > Shipping > Add customs information), for every carrier that ships internationally. | common block `customs-info` (A#1) |
-| **Two rule sets, always explained:** Rate Automation (under Shipping Rates) = which services buyers see at checkout; Automation (under Setup) = the service used for labels. Both are created when the carrier is connected. | common block `rules-two-sets` (A#4) |
-| **Shipping profile, always explained** when live rates are supported: add the app to the Shopify shipping profile (Settings > Shipping and delivery > zone > Add rate > Use carrier or app to calculate rates). | common block `shipping-profile` (A#5) |
+| **Two rule sets, always explained:** Rate Automation (under Shipping Rates) = which services buyers see at checkout; Automation (under Setup) = the service used for labels. Both are created when the carrier is connected. | common blocks `rules-two-sets` + `rules-labels` (each with its screen: the menu, then the label rule's Edit > Action Details) (A#4, A#7) |
+| **Shipping profile, always explained** when live rates are supported: add the app to the Shopify shipping profile (Settings > Shipping and delivery > profile > zone > Add shipping option > Rate type: Carrier or app calculated). | common block `shipping-profile` (A#5) |
 | **Labels-only merchants:** say how to keep their own checkout rates (turn off the carrier's rate rule, or leave the app out of the shipping profile). Required where most merchants don't use live rates (e.g. Amazon Shipping in India). | common block `labels-only` (A#4) |
 | **Services depend on the country.** Name the country difference instead of implying a choice that doesn't exist (Amazon India has one service, Amazon Shipping Standard). Don't add "so there's nothing to choose". | script, per carrier (A#3) |
 | **Carrier settings that change what happens after a label** (e.g. Amazon's pickup slot: the pickup is booked automatically when a label is created, at the preference chosen there) are shown on screen and named. | script + capture, per carrier (A#2) |
+
+## 9. Amazon draft v3 review (2026-12-02)
+| Rule | How |
+|---|---|
+| A box never stays on a screen that changed under it: once a button is clicked and turns into something else (Edit → edit form, Generate Label → Print Documents), the box ends. | shots: highlight `for: <s>` (A#6) |
+| A block the voice names is shown **in full**: scroll so the whole block (e.g. Packing Summary) is in the frame before naming it. | capture: scroll first; shots: zoom on the scrolled part (A#7) |
+| A clip ends on the result of its action as the merchant sees it (after Generate Label & Fulfil: the order with FULFILLED and Print Documents, reloaded if the page keeps old buttons). | capture: reload/reopen, `video.cut` the reload (A#8) |
+| Menu stills are taken after the menu has settled (a still taken mid-animation puts the box off its item). | capture: menuTo waits; re-take if the box is off (A#9) |
+| Label automation (Automation > Setup) gets its own screen, not just a mention. | common block `rules-labels` (A#10) |
+
+## 10. Amazon draft v4 self-review (video-reviewer agent, 2026-12-02)
+Found before marketing saw the draft; same kinds of notes as §9, so they are rules now too.
+| Rule | How |
+|---|---|
+| A zoom rect is never larger than the minimum zoom shows (theme `zoomMin` 1.3 = 2954x1662 of a 4K capture); a wider rect is centred and its left/right edges are cut ("utomation Rules"). | auto: build-props warns on the zoom, and on any highlight partly outside the zoomed view (A#11) |
+| A button the voice tells the merchant to click is enabled on screen (Update Rule greys out until something changes: make an unsaved edit before hovering it). | capture: `enableUpdate()` (A#12) |
+| A clip whose action finishes in the background (Mark as Fulfilled → PROCESSING) waits until the final status shows, then `video.cut` the wait. | capture: wait for the status; shots: cut (A#8) |
+| The UI control the voice names is the one boxed: "turn off the rule" boxes the rule's Activate checkbox, not a ✓ in a list. | capture + shots (A#13) |
+| The step that opens a dialog is named on the screen before it ("click Add shipping option" on the zone, not in the open dialog). | common block wording (A#6) |
+| Narration names on-screen messages exactly as shown ("Connected To Your Amazon Shipping Account", not "Registration successful"). | script; video-reviewer checks (A#14) |
+| Hover the element the box is on (the Recipient pencil, not the first pencil below it); pick a clip's selection after the value is on screen (Country of Origin = UK when the mark is taken). | capture (A#15) |
+| A list wider than the minimum zoom (rule list with Edit at the far right) is shown unzoomed; zoom only on a part that fits. A batch is named only once its header reads "N of N Successful". | shots; capture waits (A#11, A#8) |
+| A capture shows only the demo data the voice is about: zoom to the product row named, cover store names (sidebar store switcher, Store column). | shots patches; capture boxes `demo.order_store` on order pages (A#16) |
+| A capture with a carrier API error on screen (QuotaExceeded, rates missing) is never used: check the clip's frames before building, re-take after the quota resets. | QA (A#17) |
 
 ## Not automated yet (do by hand, or build when it repeats)
 - Carrier logo files: `brand/logos/<carrier>.png` must be added per carrier (none in the repo yet).

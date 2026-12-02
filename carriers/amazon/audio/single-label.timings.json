@@ -6,122 +6,132 @@
 },
 {
 "word": "let's",
-"start": 0.62,
-"end": 0.84
+"start": 0.64,
+"end": 0.9
 },
 {
 "word": "print",
-"start": 0.84,
-"end": 1.06
+"start": 0.9,
+"end": 1.1
 },
 {
 "word": "Amazon",
-"start": 1.06,
-"end": 1.62
+"start": 1.1,
+"end": 1.68
 },
 {
 "word": "Shipping",
-"start": 1.62,
-"end": 1.94
+"start": 1.68,
+"end": 1.98
 },
 {
 "word": "labels.",
-"start": 1.94,
-"end": 2.36
+"start": 1.98,
+"end": 2.42
 },
 {
 "word": "Open",
-"start": 3.18,
-"end": 3.28
+"start": 3.16,
+"end": 3.34
 },
 {
 "word": "an",
-"start": 3.28,
-"end": 3.44
+"start": 3.34,
+"end": 3.5
 },
 {
 "word": "order",
-"start": 3.44,
-"end": 3.64
+"start": 3.5,
+"end": 3.7
 },
 {
 "word": "to",
-"start": 3.64,
-"end": 3.9
+"start": 3.7,
+"end": 4.0
 },
 {
 "word": "review",
-"start": 3.9,
-"end": 4.16
+"start": 4.0,
+"end": 4.24
 },
 {
 "word": "the",
-"start": 4.16,
-"end": 4.34
+"start": 4.24,
+"end": 4.46
 },
 {
 "word": "shipping",
-"start": 4.34,
-"end": 4.62
+"start": 4.46,
+"end": 4.72
 },
 {
-"word": "address,",
-"start": 4.62,
-"end": 4.96
-},
-{
-"word": "the",
-"start": 5.34,
-"end": 5.42
-},
-{
-"word": "packaging",
-"start": 5.42,
-"end": 5.78
-},
-{
-"word": "details",
-"start": 5.78,
-"end": 6.28
+"word": "address",
+"start": 4.72,
+"end": 5.06
 },
 {
 "word": "and",
-"start": 6.64,
-"end": 6.78
+"start": 5.06,
+"end": 5.36
 },
 {
 "word": "the",
-"start": 6.78,
-"end": 6.9
+"start": 5.36,
+"end": 5.46
 },
 {
-"word": "shipping",
-"start": 6.9,
-"end": 7.14
+"word": "packaging",
+"start": 5.46,
+"end": 5.84
 },
 {
-"word": "service.",
-"start": 7.14,
-"end": 7.56
+"word": "details.",
+"start": 5.84,
+"end": 6.38
 },
 {
 "word": "Then",
-"start": 8.28,
-"end": 8.52
+"start": 7.1,
+"end": 7.38
+},
+{
+"word": "check",
+"start": 7.38,
+"end": 7.7
+},
+{
+"word": "the",
+"start": 7.7,
+"end": 7.92
+},
+{
+"word": "shipping",
+"start": 7.92,
+"end": 8.16
+},
+{
+"word": "service,",
+"start": 8.16,
+"end": 8.6
+},
+{
+"word": "and",
+"start": 8.6,
+"end": 9.1
 },
 {
 "word": "click",
-"start": 8.52,
-"end": 8.92
+"start": 9.1,
+"end": 9.4
 },
 {
 "word": "Generate",
-"start": 8.92,
-"end": 9.54
+"start": 9.4,
+"end": 10.0
 },
 {
 "word": "Label.",
-"start": 9.54,
-"end": 9.68
+"start": 10.0,
+"end": 10.14
 }
 ]

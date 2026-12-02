@@ -1,132 +1,257 @@
 [
 {
-"word": "By",
+"word": "The",
 "start": 0.0,
-"end": 0.14
-},
-{
-"word": "default,",
-"start": 0.14,
-"end": 0.5
-},
-{
-"word": "the",
-"start": 0.76,
-"end": 0.88
-},
-{
-"word": "app",
-"start": 0.88,
-"end": 1.06
-},
-{
-"word": "shows",
-"start": 1.06,
-"end": 1.36
-},
-{
-"word": "all",
-"start": 1.36,
-"end": 1.74
-},
-{
-"word": "available",
-"start": 1.74,
-"end": 2.22
-},
-{
-"word": "Amazon",
-"start": 2.22,
-"end": 2.82
-},
-{
-"word": "Shipping",
-"start": 2.82,
-"end": 3.08
+"end": 0.12
 },
 {
 "word": "services",
+"start": 0.12,
+"end": 0.58
+},
+{
+"word": "available",
+"start": 0.58,
+"end": 1.06
+},
+{
+"word": "depend",
+"start": 1.06,
+"end": 1.56
+},
+{
+"word": "on",
+"start": 1.56,
+"end": 1.78
+},
+{
+"word": "your",
+"start": 1.78,
+"end": 1.9
+},
+{
+"word": "country.",
+"start": 1.9,
+"end": 2.3
+},
+{
+"word": "In",
+"start": 3.0,
+"end": 3.08
+},
+{
+"word": "India,",
 "start": 3.08,
-"end": 3.64
+"end": 3.46
 },
 {
-"word": "at",
+"word": "for",
 "start": 3.64,
-"end": 3.86
+"end": 3.74
 },
 {
-"word": "checkout.",
-"start": 3.86,
-"end": 4.2
+"word": "example,",
+"start": 3.74,
+"end": 4.12
 },
 {
-"word": "To",
-"start": 4.92,
-"end": 5.02
-},
-{
-"word": "show",
-"start": 5.02,
-"end": 5.18
-},
-{
-"word": "only",
-"start": 5.18,
-"end": 5.54
-},
-{
-"word": "the",
-"start": 5.54,
-"end": 5.68
-},
-{
-"word": "ones",
-"start": 5.68,
-"end": 5.86
-},
-{
-"word": "you",
-"start": 5.86,
-"end": 6.04
-},
-{
-"word": "prefer,",
-"start": 6.04,
-"end": 6.38
-},
-{
-"word": "go",
-"start": 6.76,
-"end": 6.94
-},
-{
-"word": "to",
-"start": 6.94,
-"end": 7.1
-},
-{
-"word": "Rate",
-"start": 7.1,
-"end": 7.3
-},
-{
-"word": "Automation",
-"start": 7.3,
-"end": 7.92
-},
-{
-"word": "under",
-"start": 7.92,
-"end": 8.14
+"word": "Amazon",
+"start": 4.68,
+"end": 5.1
 },
 {
 "word": "Shipping",
-"start": 8.14,
-"end": 8.44
+"start": 5.1,
+"end": 5.42
+},
+{
+"word": "offers",
+"start": 5.42,
+"end": 5.88
+},
+{
+"word": "a",
+"start": 5.88,
+"end": 6.16
+},
+{
+"word": "single",
+"start": 6.16,
+"end": 6.46
+},
+{
+"word": "service,",
+"start": 6.46,
+"end": 6.94
+},
+{
+"word": "Amazon",
+"start": 7.36,
+"end": 7.8
+},
+{
+"word": "Shipping",
+"start": 7.8,
+"end": 8.16
+},
+{
+"word": "Standard.",
+"start": 8.16,
+"end": 8.62
+},
+{
+"word": "Where",
+"start": 9.2,
+"end": 9.46
+},
+{
+"word": "more",
+"start": 9.46,
+"end": 9.7
+},
+{
+"word": "than",
+"start": 9.7,
+"end": 9.94
+},
+{
+"word": "one",
+"start": 9.94,
+"end": 10.16
+},
+{
+"word": "service",
+"start": 10.16,
+"end": 10.46
+},
+{
+"word": "is",
+"start": 10.46,
+"end": 10.7
+},
+{
+"word": "available,",
+"start": 10.7,
+"end": 11.12
+},
+{
+"word": "the",
+"start": 11.58,
+"end": 11.72
+},
+{
+"word": "app",
+"start": 11.72,
+"end": 11.92
+},
+{
+"word": "shows",
+"start": 11.92,
+"end": 12.2
+},
+{
+"word": "all",
+"start": 12.2,
+"end": 12.6
+},
+{
+"word": "of",
+"start": 12.6,
+"end": 12.72
+},
+{
+"word": "them",
+"start": 12.72,
+"end": 12.86
+},
+{
+"word": "at",
+"start": 12.86,
+"end": 13.02
+},
+{
+"word": "checkout",
+"start": 13.02,
+"end": 13.38
+},
+{
+"word": "by",
+"start": 13.38,
+"end": 13.7
+},
+{
+"word": "default.",
+"start": 13.7,
+"end": 14.06
+},
+{
+"word": "To",
+"start": 14.56,
+"end": 14.7
+},
+{
+"word": "show",
+"start": 14.7,
+"end": 14.92
+},
+{
+"word": "only",
+"start": 14.92,
+"end": 15.32
+},
+{
+"word": "the",
+"start": 15.32,
+"end": 15.46
+},
+{
+"word": "ones",
+"start": 15.46,
+"end": 15.66
+},
+{
+"word": "you",
+"start": 15.66,
+"end": 15.82
+},
+{
+"word": "prefer,",
+"start": 15.82,
+"end": 16.16
+},
+{
+"word": "go",
+"start": 16.54,
+"end": 16.76
+},
+{
+"word": "to",
+"start": 16.76,
+"end": 16.96
+},
+{
+"word": "Rate",
+"start": 16.96,
+"end": 17.14
+},
+{
+"word": "Automation",
+"start": 17.14,
+"end": 17.82
+},
+{
+"word": "under",
+"start": 17.82,
+"end": 18.06
+},
+{
+"word": "Shipping",
+"start": 18.06,
+"end": 18.34
 },
 {
 "word": "Rates,",
-"start": 8.44,
-"end": 8.74
+"start": 18.34,
+"end": 18.68
 }
 ]

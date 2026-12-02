@@ -50,7 +50,7 @@ and the capture. Breaking one means another review round.
    app does not support for this carrier are dropped), and `shots.yaml` (one scene per script section;
    `source:` file names you will capture in stage 2, `zoom`/`highlights` box names you will record).
    **Common topics use the shared wording** (REVIEW_LESSONS §8): add `<!-- common: <block> -->` sections for
-   product-weight, product-dimensions, rules-two-sets, plus shipping-profile + labels-only when live rates are
+   product-weight, product-dimensions, rules-two-sets, rules-labels, plus shipping-profile + shipping-profile-rate + labels-only when live rates are
    supported and customs-info when the carrier ships internationally (list: `python3 tools/script_common.py --list`;
    order: docs/SCRIPT_STANDARD.md "Common blocks"), then run `python3 tools/script_common.py <c>`. Also say
    how the carrier's services depend on the country, and show any carrier setting that acts after a label
@@ -64,8 +64,8 @@ and the capture. Breaking one means another review round.
    edit; bulk; returns/international if supported; pickup/fulfil/track; recap + trial; support), exactly the
    words of `script.md` with no scene ids, headings or tables, laid out like marketing's reference/ups/script.txt
    ("<CARRIER> SHIPPING SETUP ON SHOPIFY:" title, one paragraph per line, curly apostrophes; example: carriers/amazon/review/
-   Amazon_Shipping_script_v1.txt). Save it as `review/<Carrier>_script_vN.txt` and a PDF of the same text, and
-   paste it in the reply. Then list the ❌ features left out and why, the open questions, and the preview path. Ask for marketing approval. Do not start stage 2 until the user
+   Amazon_Shipping_script_v1.txt). Make both files with `python3 tools/script_export.py <c> <N>`
+   (`review/<Carrier>_script_vN.txt` + `.pdf`), and paste the .txt text in the reply. Then list the ❌ features left out and why, the open questions, and the preview path. Ask for marketing approval. Do not start stage 2 until the user
    says the script is approved (changes requested → edit, re-run step 4, stop again).
 
 ## Stage 2 — video (after approval)
@@ -87,11 +87,17 @@ and the capture. Breaking one means another review round.
    capture printed (SHOT_SPEC "Video sources").
 6. **Self-review against REVIEW_LESSONS** before anyone else sees it: words vs screen at every highlight,
    confirmation toasts readable, no error text, no browser chrome, Delivered status, market currency.
-   Fix in `shots.yaml` (cut, sync, highlights, patches) or re-capture.
-7. **Build**: `cd engine && npm run props -- <c>` (strict — fix every missing file/box), stills
-   (`npm run stills -- <c> <frames…>`) and look at `review/stills/sheet.jpg`, then `npm run draft -- <c>`.
+   Fix in `shots.yaml` (cut, sync, highlights, patches) or re-capture. In flows, label a `clip.mark()` that
+   clicks something which changes the screen `click …`; build-props then warns if a box stays on after it.
+7. **Build**: `cd engine && npm run props -- <c>` (strict — fix every missing file/box, and every warning except
+   a missing carrier logo), stills (`npm run stills -- <c> <frames…>`) and look at `review/stills/sheet.jpg`,
+   then `npm run draft -- <c>`.
+   Then `python3 tools/review_frames.py <c> --highlights` and open every sheet: the box is on the named element,
+   the screen is not already changed by a click, the named block is fully in frame, and there's no error text or personal data.
+   Then run the **video-reviewer** agent (`.claude/agents/video-reviewer.md`, carrier code) and fix what it finds.
 8. **QA**: `python3 tools/qa_check.py <c>` + docs/QA_CHECKLIST.md. Fix in the yaml / flows, never by
    hand-tuning engine code for one carrier (a new need → a generic engine option).
+Review notes from marketing on a draft → the **video-review** skill (timestamps → scenes → fixes → new rules).
 9. Bump `CHANGELOG.md` (every render), update README status. Report: draft path, what was captured,
    anything still manual, QA results. The 4K final (`npm run final -- <c>`) only after marketing
    signs off the draft.

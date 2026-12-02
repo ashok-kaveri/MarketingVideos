@@ -190,6 +190,7 @@ function loadBoxes(source, media) {
     const list = Array.isArray(v) && typeof v[0] === 'number' ? [{ rect: v }] : Array.isArray(v) ? v : [v];
     out[name] = list.map((e) => ({ rect: scale(e.rect), from: e.from, to: e.to }));
   }
+  Object.defineProperty(out, '__marks', { value: j.marks ?? [], enumerable: false });
   return out;
 }
 
@@ -238,7 +239,7 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
       if (!optional) (PLACEHOLDERS || media.placeholder ? warn : err)(`${sceneId}: box "${name}" not in ${spec.source}.boxes.json`);
       return [];
     }
-    return hit.map((h) => ({ rect: h.rect, from: h.from !== undefined ? map(h.from) : undefined, to: h.to !== undefined ? map(h.to, true) : undefined }));
+    return hit.map((h) => ({ rect: h.rect, srcFrom: h.from, from: h.from !== undefined ? map(h.from) : undefined, to: h.to !== undefined ? map(h.to, true) : undefined }));
   };
   const total = sceneFramesFn(media);
   const frameOf = (phrase) => sec(nar.at(phrase, sceneId));
@@ -253,6 +254,14 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
     const from = z.on ? frameOf(z.on) : i === 0 ? sec(0.4) : null;
     if (from === null) { err(`${sceneId}: zoom #${i + 1} needs "on:" (only the first zoom may omit it)`); return; }
     zooms.push({ rect: r.rect, from, toSpec: z.until });
+    // The camera never zooms below theme.motion.zoomMin (1.3): a wider/taller rect is shown centred and its edges cut
+    // ("utomation Rules"). Review note A#11.
+    const ZMIN = 1.3, [rx, ry, rw, rh] = r.rect;
+    const vw = Math.round(media.w / ZMIN), vh = Math.round(media.h / ZMIN), tol = 60 * media.w / 3840;   // a cut under 60 px (4K) is margin
+    if (media.w && ((rw - vw) / 2 > tol || (rh - vh) / 2 > tol)) {
+      const cx = Math.max(vw / 2, Math.min(media.w - vw / 2, rx + rw / 2));
+      warn(`${sceneId}: zoom #${i + 1} [${r.rect.map(Math.round)}] is wider/taller than the minimum zoom shows (${vw}x${vh}): only x ${Math.round(cx - vw / 2)}–${Math.round(cx + vw / 2)} is in frame. Use a rect at most that size (REVIEW_LESSONS A#11)`);
+    }
   });
   zooms.forEach((z, i) => {
     z.to = z.toSpec ? frameOf(z.toSpec) + Z : i < zooms.length - 1 ? zooms[i + 1].from : total;
@@ -266,7 +275,23 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
     for (const r of resolve(h.target)) {
       let from = h.on ? frameOf(h.on) : r.from ?? sec(0.4);
       let to = h.until && h.until !== 'scene_end' ? frameOf(h.until) : r.to ?? total;
+      // for: <seconds> caps the box, e.g. a button that moves or turns into another once clicked
+      if (h.for) to = Math.min(to, from + sec(h.for));
+      // Review lesson A#6: a box recorded right before a click (a sync anchor at the same source moment) must end
+      // when that click lands, not stay on the screen the click opens.
+      // Clicks = capture marks labelled "click ..." (not "hover"), saved in boxes.json by clip.mark().
+      const click = r.srcFrom !== undefined && (boxes?.__marks ?? []).find((m) => /^click\b/i.test(m.label) && !/hover/i.test(m.label) && m.t >= r.srcFrom - 0.05 && m.t <= r.srcFrom + 0.6);
+      if (click && r.from !== undefined && to > map(click.t) + sec(0.4))
+        warn(`${sceneId}: highlight "${h.target}" stays on after "${click.label}" (${click.t}s) changes the screen: sync that click to a later word and end the box with until: that word (REVIEW_LESSONS A#6)`);
       const z = zooms.find((zz) => from >= zz.from - Z && from < zz.to);
+      if (z && media.w) {   // the box must be inside what the camera shows (theme.motion: zoomFill .7, zoomMin 1.3, zoomMax 2.6)
+        const [zx, zy, zw, zh] = z.rect, k = Math.min(Math.max(Math.min(0.7 * media.w / zw, 0.7 * media.h / zh), 1.3), 2.6);
+        const vw = media.w / k, vh = media.h / k;
+        const vx = Math.max(0, Math.min(media.w - vw, zx + zw / 2 - vw / 2)), vy = Math.max(0, Math.min(media.h - vh, zy + zh / 2 - vh / 2));
+        const [hx, hy, hw, hh] = r.rect, slack = 20 * media.w / 3840;
+        if (hx < vx - slack || hy < vy - slack || hx + hw > vx + vw + slack || hy + hh > vy + vh + slack)
+          warn(`${sceneId}: highlight "${h.target}" is partly outside the zoomed view (x ${Math.round(vx)}–${Math.round(vx + vw)}, y ${Math.round(vy)}–${Math.round(vy + vh)}): the box is cut by the frame (REVIEW_LESSONS A#11)`);
+      }
       if (z) {
         const chained = zooms.some((n) => n !== z && n.from <= z.to && n.from >= z.from + 1);
         from = Math.max(from, z.from + Z + 2);

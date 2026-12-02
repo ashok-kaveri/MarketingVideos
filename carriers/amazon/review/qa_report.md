@@ -1,6 +1,6 @@
 # QA report — amazon
 
-Render: `carriers/amazon/renders/draft_v3.mp4`
+Render: `carriers/amazon/renders/draft_v5.mp4`
 
 | Result | Check | Detail |
 |---|---|---|
@@ -9,7 +9,7 @@ Render: `carriers/amazon/renders/draft_v3.mp4`
 | PASS | 30 fps | 30/1 |
 | PASS | H.264 | h264 |
 | PASS | AAC audio | aac |
-| PASS | loudness −16 LUFS ±1 | -16.1 LUFS |
+| PASS | loudness −16 LUFS ±1 | -16.2 LUFS |
 | PASS | no black gaps > 1 s |  |
 | SKIP | OCR checks (QA app name, PII) | tesseract not installed: brew install tesseract |
 

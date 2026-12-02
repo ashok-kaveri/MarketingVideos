@@ -1,5 +1,45 @@
 # Amazon Shipping — changelog
 
+## draft v5 — 2026-12-02 (script v4, 5:53)
+- Self-review of v4 (video-reviewer agent, REVIEW_LESSONS §10) fixed before marketing sees it:
+  Mark as Fulfilled clip now waits until both rows show FULFILLED (wait cut); Connect clip picks United Kingdom
+  before the Country of Origin box; edit-before-label hovers the Recipient and Packing Summary pencils (whole
+  card in frame); Update Rule is enabled (unsaved edit) when the voice says to click it; labels-only boxes the
+  rule's Activate checkbox; Generate labels / Edit / Mark as Fulfilled boxes end at the click; wide zooms fit the
+  minimum zoom (no cut-off "utomation Rules"); taller checkout zoom; store name hidden in the Shopify sidebar
+  and the Products Store column; product-dimensions zooms to the BLAZER row and holds 2 s.
+- Script v4: "The app shows Connected To Your Amazon Shipping Account" (the on-screen banner); common block
+  shipping-profile now ends "Under your shipping zone, click Add shipping option." (on the zone screen), and
+  shipping-profile-rate starts "Set the Rate type…".
+  single-label: "Open an order to review the shipping address and the packaging details. Then check the shipping
+  service, and click Generate Label." (two sentences, so the Packing Summary stays on screen while it is named).
+- Own highlight check of v5 (review_frames --highlights): bulk batch now named after "2 of 2 Successful"; Packing
+  Summary zoom no longer shows the Shopify sidebar; rule lists unzoomed so Edit is in frame; Country box ends before
+  the Connect zoom; Add Account / Country / tracking boxes fit their zooms.
+- Second reviewer pass (on the first v5 render): single-label re-captured with the whole Packing Summary in view;
+  QA store name covered on order pages ("<date> from <store>", boxed by the capture after each scroll), the
+  Tracking tab Store column and the Products list (test products below BLAZER hidden); "Review address issues"
+  banner covered on the tracking email; Add shipping option dialog title in frame. One capture run hit Amazon's
+  sandbox "QuotaExceeded" (no rates on the order): re-taken, and that clip was not used.
+- Tools: build-props warns when a zoom is larger than the minimum zoom shows, or a highlight is partly outside the
+  zoomed view (A#11); tts.py re-voices a section
+  whose text changed (it used to keep any cached audio).
+- Still open: checkout rate row touches the bottom of the storefront capture (re-capture needs the store password);
+  Pickup Slot and Amazon sign-in cards; UK shipping zone/location and kg/cm units need store setup;
+  tracking Delivered (#19); carrier logo file.
+
+## draft v4 — 2026-12-02 (script v3)
+- Amazon review of script v1/v3 video (REVIEW_LESSONS §8, §9): weight now shown in Shopify (product > Shipping),
+  app Products section for dimensions only; two rule sets on the menu, then a new label-rule clip (Automation >
+  Setup > Edit > Action Details > Update Rule); Shopify shipping profile (General profile > zone > Add shipping
+  option > Rate type: Carrier or app calculated; Shopify renamed "Add rate"); labels-only on Rate Automation.
+- Pickup Slot line in the user's wording; shown as a card: the QA store's Other Details has no Pickup Slot
+  (Delivery Instructions, Default Package Dimensions, Preparation Time only).
+- v3 notes fixed: Rate Automation box (1:57) from a settled menu still; Edit and Generate Label boxes end once
+  clicked (new engine option `for:`); edit-before-label uses the scrolled clip so Packing Summary is whole;
+  Generate Label & Fulfil re-captured to end on the FULFILLED order with Print Documents (reload cut).
+- Shopify staff name/email and organization hidden on Shopify Settings screens.
+
 ## script v2 — 2026-12-02
 - Amazon review (REVIEW_LESSONS §8, A#1–A#5): product weight now set in Shopify (app adds dimensions only);
   Pickup Slot under Other Details, pickup booked automatically when a label is created; services depend on the

@@ -142,11 +142,17 @@ def main():
     tts = Kokoro(os.path.join(CACHE, 'kokoro-v1.0.onnx'), os.path.join(CACHE, 'voices-v1.0.bin'))
     asr = WhisperModel('small.en', device='cpu', compute_type='int8')
 
+    def same_text(tj, text):  # cached audio is reused only while its words still match script.md
+        if not os.path.exists(tj):
+            return False
+        norm = lambda t: re.sub(r'[^a-z0-9 ]', '', t.lower().replace('’', "'")).split()
+        return norm(' '.join(w['word'] for w in json.load(open(tj)))) == norm(text)
+
     import numpy as np
     for run in runs(script):
         if only and not (only & set(run)):
             continue
-        done = all(os.path.exists(os.path.join(rdir, f'{sid}.wav')) and os.path.exists(os.path.join(adir, f'{sid}.timings.json')) for sid in run)
+        done = all(os.path.exists(os.path.join(rdir, f'{sid}.wav')) and same_text(os.path.join(adir, f'{sid}.timings.json'), script[sid]['text']) for sid in run)
         if done and not args.force:
             print(f'skip {"+".join(run)}')
             continue

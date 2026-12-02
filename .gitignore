@@ -37,3 +37,6 @@ capture/_qa_test/
 capture/login-timeout.png
 capture/login-error.png
 capture/password-entry-failed.png
+
+# tools/review_frames.py output
+carriers/*/review/frames/
