@@ -40,3 +40,6 @@ capture/password-entry-failed.png
 
 # tools/review_frames.py output
 carriers/*/review/frames/
+
+# raw reference footage from marketing: local only (may show real store data)
+reference/*(Raw)/
