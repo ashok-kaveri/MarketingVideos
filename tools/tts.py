@@ -43,7 +43,7 @@ def parse_script(path):
             cur = m.group(1)
             out[cur] = {'text': '', 'silent': bool(m.group(2))}
             continue
-        if cur and line.strip():
+        if cur and line.strip() and not line.strip().startswith('<!--'):  # <!-- --> = notes / common-block markers
             out[cur]['text'] = (out[cur]['text'] + ' ' + line.strip()).strip()
     return out
 

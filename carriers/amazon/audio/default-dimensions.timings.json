@@ -1,0 +1,107 @@
+[
+{
+"word": "If",
+"start": 0.0,
+"end": 0.12
+},
+{
+"word": "a",
+"start": 0.12,
+"end": 0.22
+},
+{
+"word": "product",
+"start": 0.22,
+"end": 0.5
+},
+{
+"word": "is",
+"start": 0.5,
+"end": 0.74
+},
+{
+"word": "missing",
+"start": 0.74,
+"end": 0.96
+},
+{
+"word": "them,",
+"start": 0.96,
+"end": 1.38
+},
+{
+"word": "the",
+"start": 1.72,
+"end": 1.8
+},
+{
+"word": "app",
+"start": 1.8,
+"end": 2.0
+},
+{
+"word": "uses",
+"start": 2.0,
+"end": 2.32
+},
+{
+"word": "your",
+"start": 2.32,
+"end": 2.52
+},
+{
+"word": "default",
+"start": 2.52,
+"end": 2.9
+},
+{
+"word": "weight",
+"start": 2.9,
+"end": 3.2
+},
+{
+"word": "and",
+"start": 3.2,
+"end": 3.42
+},
+{
+"word": "dimensions,",
+"start": 3.42,
+"end": 3.86
+},
+{
+"word": "so",
+"start": 4.3,
+"end": 4.64
+},
+{
+"word": "your",
+"start": 4.64,
+"end": 4.82
+},
+{
+"word": "rates",
+"start": 4.82,
+"end": 5.06
+},
+{
+"word": "keep",
+"start": 5.06,
+"end": 5.32
+},
+{
+"word": "working",
+"start": 5.32,
+"end": 5.66
+},
+{
+"word": "at",
+"start": 5.66,
+"end": 5.86
+},
+{
+"word": "checkout.",
+"start": 5.86,
+"end": 6.1
+}
+]

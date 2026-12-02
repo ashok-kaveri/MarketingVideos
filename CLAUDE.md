@@ -8,6 +8,9 @@ Produces one "Set up <Carrier> shipping on Shopify" marketing video per carrier 
 - Narration rules: [docs/SCRIPT_STANDARD.md](docs/SCRIPT_STANDARD.md)
 - `shots.yaml` / `carrier.yaml` schema: [docs/SHOT_SPEC.md](docs/SHOT_SPEC.md)
 - Release gate: [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md)
+- Common topics (weight in Shopify, HS code/COO, the two rule sets, shipping profile, labels-only): one wording
+  for every carrier in [carriers/_common/script_blocks.md](carriers/_common/script_blocks.md), filled into
+  `script.md` by `python3 tools/script_common.py <c>` (`--check` before handing a script over).
 - Review lessons (every marketing/product note so far, as rules): [docs/REVIEW_LESSONS.md](docs/REVIEW_LESSONS.md).
   Read it before writing a script or a capture flow; add new review notes there, not only in a CHANGELOG.
 - Carrier facts: the MCSL Domain Expert repo (`~/Documents/Pluginhive/DomainExperts/MCSLDomainExpert/docs/MCSL_CARRIER_*`,

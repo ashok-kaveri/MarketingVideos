@@ -1,5 +1,5 @@
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
+import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing, Img, staticFile } from 'remotion';
 import { AppIcon } from '../components/Chrome';
 import { color, font } from '../theme';
 import type { Assets, Carrier, Scene } from '../types';
@@ -24,6 +24,28 @@ const AccentIn: React.FC<{ line: string; phrases: string[] }> = ({ line, phrases
   }
   return <>{line}</>;
 };
+
+/** Carrier logo (carrier.yaml `logo`), or a wordmark of the name until a logo file is added. */
+const CarrierMark: React.FC<{ carrier: Carrier; height: number }> = ({ carrier, height }) =>
+  carrier.logo ? (
+    <Img src={staticFile(carrier.logo)} style={{ height, maxWidth: height * 5, objectFit: 'contain' }} />
+  ) : (
+    <span style={{ fontFamily: font, fontWeight: 800, fontSize: height * 0.62, letterSpacing: -0.5, color: color.accent, whiteSpace: 'nowrap' }}>
+      {carrier.name.toLowerCase()}
+    </span>
+  );
+
+/** "Shopify | <carrier>" strip used on the closing cards (as on the accepted PostNord final). */
+const LogoStrip: React.FC<{ carrier: Carrier; assets: Assets; style?: React.CSSProperties }> = ({ carrier, assets, style }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 28, ...style }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      {assets.shopifyBag && <Img src={staticFile(assets.shopifyBag)} style={{ height: 44 }} />}
+      <span style={{ fontFamily: font, fontWeight: 700, fontSize: 34, color: color.text }}>Shopify</span>
+    </div>
+    <div style={{ width: 2, height: 40, background: 'rgba(255,255,255,0.25)' }} />
+    <CarrierMark carrier={carrier} height={52} />
+  </div>
+);
 
 export const Hook: React.FC<{ carrier: Carrier }> = ({ carrier }) => {
   const frame = useCurrentFrame();
@@ -58,8 +80,15 @@ export const Title: React.FC<{ carrier: Carrier; assets: Assets }> = ({ carrier,
       <div style={{ position: 'absolute', top: 140, fontSize: 68, fontWeight: 600, color: color.text, ...fadeUp(frame, 0) }}>
         Automate your <Accent>{shippingPhrase(carrier.name)}</Accent> on Shopify
       </div>
-      <div style={{ ...fadeUp(frame, 12), background: '#fff', borderRadius: 999, padding: 22 }}>
+      {/* App + carrier + Shopify lockup (accepted PostNord final) */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 34, ...fadeUp(frame, 12) }}>
         <AppIcon src={assets.appIcon} size={140} />
+        <span style={{ fontSize: 56, color: color.textMuted, fontWeight: 300 }}>+</span>
+        <CarrierMark carrier={carrier} height={96} />
+        <span style={{ fontSize: 56, color: color.textMuted, fontWeight: 300 }}>+</span>
+        <div style={{ width: 140, height: 140, background: '#fff', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {assets.shopifyBag && <Img src={staticFile(assets.shopifyBag)} style={{ height: 112 }} />}
+        </div>
       </div>
       <div style={{ display: 'flex', gap: 18, marginTop: 40, ...fadeUp(frame, 24) }}>
         {carrier.titleChips.map((c) => (
@@ -106,10 +135,11 @@ export const Statement: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-export const Recap: React.FC<{ carrier: Carrier }> = ({ carrier }) => {
+export const Recap: React.FC<{ carrier: Carrier; assets: Assets }> = ({ carrier, assets }) => {
   const frame = useCurrentFrame();
   return (
     <div style={centre}>
+      <LogoStrip carrier={carrier} assets={assets} style={{ marginBottom: 44, ...fadeUp(frame, 0) }} />
       <div style={{ fontSize: 76, fontWeight: 600, color: color.text, ...fadeUp(frame, 0) }}>
         <AccentIn line={carrier.recapLine} phrases={[shippingPhrase(carrier.name), carrier.name]} />
       </div>
@@ -146,7 +176,7 @@ export const AppCard: React.FC<{ carrier: Carrier; assets: Assets }> = ({ carrie
   );
 };
 
-export const SupportCard: React.FC<{ carrier: Carrier }> = ({ carrier }) => {
+export const SupportCard: React.FC<{ carrier: Carrier; assets: Assets }> = ({ carrier, assets }) => {
   const frame = useCurrentFrame();
   return (
     <div style={centre}>
@@ -158,6 +188,7 @@ export const SupportCard: React.FC<{ carrier: Carrier }> = ({ carrier }) => {
       </div>
       <div style={{ fontSize: 32, color: color.textMuted, marginTop: 18, ...fadeUp(frame, 20) }}>Get a personalised onboarding session</div>
       <div style={{ fontSize: 34, color: color.accent, marginTop: 30, fontWeight: 600, ...fadeUp(frame, 30) }}>{carrier.supportUrl}</div>
+      <LogoStrip carrier={carrier} assets={assets} style={{ position: 'absolute', bottom: 70, ...fadeUp(frame, 36) }} />
     </div>
   );
 };

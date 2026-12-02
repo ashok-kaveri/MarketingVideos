@@ -9,8 +9,8 @@ Each rule says **how it is enforced**:
 - **script / shots / capture**: a rule for whoever writes `script.md`, `shots.yaml` or a capture flow.
 - **QA**: a check on the draft before it goes to review (`docs/QA_CHECKLIST.md`).
 
-`#n` = item number in the original feedback list (rounds: 1 = #1–11, 2 = #12–18, 3 = #19–28, 4 = #29–36,
-5 = #37–40).
+`#n` = item number in the original PostNord feedback list (rounds: 1 = #1–11, 2 = #12–18, 3 = #19–28,
+4 = #29–36, 5 = #37–40). `A#n` = Amazon Shipping review, 2026-12-02 (applies to every carrier unless it says Amazon).
 
 ## 1. The screen matches the words, when they are spoken
 The most repeated note (#2, #3, #6, #17, #24, #26, #27, #29, #31).
@@ -80,6 +80,21 @@ The most repeated note (#2, #3, #6, #17, #24, #26, #27, #29, #31).
 | No flicker between screens: consecutive app screens hard-cut inside the same frame, no dip to the background. | auto: build-props sets `fadeIn: false` between framed scenes (#37) |
 | No bookmarks bar, Chrome tabs or OS UI in any hand recording. | QA (#10, #32) |
 | Final check of the 4K render for glitches before sending. | QA |
+
+## 8. Common content: same words in every video (Amazon review, 2026-12-02)
+Topics that work the same for every carrier come from **one library**, carriers/_common/script_blocks.md, pulled
+into each script with a `<!-- common: <block> -->` marker and filled by `python3 tools/script_common.py <code>`.
+Never paraphrase them per carrier.
+
+| Rule | How |
+|---|---|
+| **Product weight is set in Shopify, never in the app** ("You can not make any changes to the weight within the app"). Say so; show the Shopify product's Shipping section. Only dimensions are added in the app. | common blocks `product-weight`, `product-dimensions` (A#1) |
+| **HS code and country of origin are set in Shopify** (product > Shipping > Add customs information), for every carrier that ships internationally. | common block `customs-info` (A#1) |
+| **Two rule sets, always explained:** Rate Automation (under Shipping Rates) = which services buyers see at checkout; Automation (under Setup) = the service used for labels. Both are created when the carrier is connected. | common block `rules-two-sets` (A#4) |
+| **Shipping profile, always explained** when live rates are supported: add the app to the Shopify shipping profile (Settings > Shipping and delivery > zone > Add rate > Use carrier or app to calculate rates). | common block `shipping-profile` (A#5) |
+| **Labels-only merchants:** say how to keep their own checkout rates (turn off the carrier's rate rule, or leave the app out of the shipping profile). Required where most merchants don't use live rates (e.g. Amazon Shipping in India). | common block `labels-only` (A#4) |
+| **Services depend on the country.** Name the country difference instead of implying a choice that doesn't exist (Amazon India has one service, Amazon Shipping Standard). Don't add "so there's nothing to choose". | script, per carrier (A#3) |
+| **Carrier settings that change what happens after a label** (e.g. Amazon's pickup slot: the pickup is booked automatically when a label is created, at the preference chosen there) are shown on screen and named. | script + capture, per carrier (A#2) |
 
 ## Not automated yet (do by hand, or build when it repeats)
 - Carrier logo files: `brand/logos/<carrier>.png` must be added per carrier (none in the repo yet).

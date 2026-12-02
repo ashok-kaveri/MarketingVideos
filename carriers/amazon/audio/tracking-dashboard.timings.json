@@ -1,0 +1,87 @@
+[
+{
+"word": "You",
+"start": 0.0,
+"end": 0.14
+},
+{
+"word": "can",
+"start": 0.14,
+"end": 0.3
+},
+{
+"word": "follow",
+"start": 0.3,
+"end": 0.68
+},
+{
+"word": "every",
+"start": 0.68,
+"end": 1.08
+},
+{
+"word": "Amazon",
+"start": 1.08,
+"end": 1.58
+},
+{
+"word": "Shipping",
+"start": 1.58,
+"end": 1.88
+},
+{
+"word": "parcel,",
+"start": 1.88,
+"end": 2.38
+},
+{
+"word": "all",
+"start": 2.38,
+"end": 3.0
+},
+{
+"word": "the",
+"start": 3.0,
+"end": 3.14
+},
+{
+"word": "way",
+"start": 3.14,
+"end": 3.28
+},
+{
+"word": "to",
+"start": 3.28,
+"end": 3.46
+},
+{
+"word": "Delivered,",
+"start": 3.46,
+"end": 3.8
+},
+{
+"word": "in",
+"start": 3.8,
+"end": 4.42
+},
+{
+"word": "the",
+"start": 4.42,
+"end": 4.56
+},
+{
+"word": "app's",
+"start": 4.56,
+"end": 4.8
+},
+{
+"word": "Tracking",
+"start": 4.8,
+"end": 5.14
+},
+{
+"word": "tab.",
+"start": 5.14,
+"end": 5.46
+}
+]

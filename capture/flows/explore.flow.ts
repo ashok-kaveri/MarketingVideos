@@ -13,18 +13,38 @@ import type { FrameLocator, Locator } from '@playwright/test';
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'home';
 
-async function clickByName(frame: FrameLocator, name: string) {
+async function tryClick(frame: FrameLocator, name: string): Promise<boolean> {
   const roles = ['link', 'button', 'tab', 'menuitem', 'option', 'checkbox', 'radio'] as const;
   for (const role of roles) {
     const loc: Locator = frame.getByRole(role, { name, exact: true });
     const n = await loc.count();
     for (let i = 0; i < n; i++) {
-      if (await loc.nth(i).isVisible().catch(() => false)) return loc.nth(i).click();
+      if (await loc.nth(i).isVisible().catch(() => false)) {
+        if (await loc.nth(i).click({ timeout: 3_000 }).then(() => true, () => false)) return true;
+      }
     }
   }
   const text = frame.getByText(name, { exact: true }).first();
-  if (await text.isVisible().catch(() => false)) return text.click();
-  throw new Error(`nothing visible named "${name}"`);
+  if (await text.isVisible().catch(() => false)) return text.click({ timeout: 3_000 }).then(() => true, () => false);
+  return false;
+}
+
+/** Click the first visible element with exactly this name, waiting up to 15 s for it (the app's own
+ *  navigation renders a moment after the iframe loads). */
+async function clickByName(frame: FrameLocator, name: string) {
+  let searched = false;
+  for (const end = Date.now() + 15_000; Date.now() < end; ) {
+    if (await tryClick(frame, name)) return;
+    // App menu items sit in collapsed sections: type the name in the menu's own search box (what the
+    // test repo's searchInMenuAndClickOnIt does), then the item is visible.
+    const search = frame.getByRole('textbox', { name: 'Search...' });
+    if (!searched && (await search.isVisible().catch(() => false))) {
+      await search.fill(name);
+      searched = true;
+    }
+    await new Promise(r => setTimeout(r, 500));
+  }
+  throw new Error(`nothing visible named "${name}" after 15 s`);
 }
 
 test('explore the app', async ({ cap }) => {

@@ -49,12 +49,23 @@ and the capture. Breaking one means another review round.
 3. **Write** `carrier.yaml` (with `say:` for brand words and `market:`; add `brand/logos/<code>.png`), `script.md` (one `## <scene-id>` per scene, SCRIPT_STANDARD voice, chapters the
    app does not support for this carrier are dropped), and `shots.yaml` (one scene per script section;
    `source:` file names you will capture in stage 2, `zoom`/`highlights` box names you will record).
+   **Common topics use the shared wording** (REVIEW_LESSONS §8): add `<!-- common: <block> -->` sections for
+   product-weight, product-dimensions, rules-two-sets, plus shipping-profile + labels-only when live rates are
+   supported and customs-info when the carrier ships internationally (list: `python3 tools/script_common.py --list`;
+   order: docs/SCRIPT_STANDARD.md "Common blocks"), then run `python3 tools/script_common.py <c>`. Also say
+   how the carrier's services depend on the country, and show any carrier setting that acts after a label
+   (e.g. Amazon's Pickup Slot). Before the STOP, `python3 tools/script_common.py <c> --check` must pass.
 4. **Preview**: `~/.cache/mcsl-tts/venv/bin/python tools/tts.py <c>`, then
    `cd engine && npm run props -- <c> --placeholders`, and a draft render in the Terminal panel
    (`npm run draft -- <c>`) — real voice and timing, grey frames for the screens.
 5. Bump `carriers/<c>/CHANGELOG.md` ("script v1"), update the status table in README.md.
-6. **STOP.** Give the user: the script (scene by scene), the ❌ features left out and why, the open
-   questions, and the preview path. Ask for marketing approval. Do not start stage 2 until the user
+6. **STOP.** Give the user the script **in marketing's format**: flowing paragraphs, one per topic
+   (intro; install + address; connect account; packaging + products; services/rates; checkout; single label;
+   edit; bulk; returns/international if supported; pickup/fulfil/track; recap + trial; support), exactly the
+   words of `script.md` with no scene ids, headings or tables, laid out like marketing's reference/ups/script.txt
+   ("<CARRIER> SHIPPING SETUP ON SHOPIFY:" title, one paragraph per line, curly apostrophes; example: carriers/amazon/review/
+   Amazon_Shipping_script_v1.txt). Save it as `review/<Carrier>_script_vN.txt` and a PDF of the same text, and
+   paste it in the reply. Then list the ❌ features left out and why, the open questions, and the preview path. Ask for marketing approval. Do not start stage 2 until the user
    says the script is approved (changes requested → edit, re-run step 4, stop again).
 
 ## Stage 2 — video (after approval)

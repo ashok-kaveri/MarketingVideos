@@ -1,0 +1,167 @@
+[
+{
+"word": "In",
+"start": 0.0,
+"end": 0.14
+},
+{
+"word": "this",
+"start": 0.14,
+"end": 0.28
+},
+{
+"word": "video,",
+"start": 0.28,
+"end": 0.64
+},
+{
+"word": "I'll",
+"start": 0.98,
+"end": 1.2
+},
+{
+"word": "show",
+"start": 1.2,
+"end": 1.34
+},
+{
+"word": "you",
+"start": 1.34,
+"end": 1.48
+},
+{
+"word": "how",
+"start": 1.48,
+"end": 1.64
+},
+{
+"word": "to",
+"start": 1.64,
+"end": 1.8
+},
+{
+"word": "automate",
+"start": 1.8,
+"end": 2.2
+},
+{
+"word": "your",
+"start": 2.2,
+"end": 2.44
+},
+{
+"word": "Amazon",
+"start": 2.44,
+"end": 2.96
+},
+{
+"word": "Shipping",
+"start": 2.96,
+"end": 3.34
+},
+{
+"word": "on",
+"start": 3.34,
+"end": 3.66
+},
+{
+"word": "Shopify,",
+"start": 3.66,
+"end": 4.24
+},
+{
+"word": "from",
+"start": 4.8,
+"end": 5.0
+},
+{
+"word": "showing",
+"start": 5.0,
+"end": 5.4
+},
+{
+"word": "live",
+"start": 5.4,
+"end": 5.8
+},
+{
+"word": "Amazon",
+"start": 5.8,
+"end": 6.34
+},
+{
+"word": "Shipping",
+"start": 6.34,
+"end": 6.66
+},
+{
+"word": "rates",
+"start": 6.66,
+"end": 7.02
+},
+{
+"word": "at",
+"start": 7.02,
+"end": 7.22
+},
+{
+"word": "checkout",
+"start": 7.22,
+"end": 7.6
+},
+{
+"word": "to",
+"start": 7.6,
+"end": 8.08
+},
+{
+"word": "printing",
+"start": 8.08,
+"end": 8.38
+},
+{
+"word": "labels",
+"start": 8.38,
+"end": 8.82
+},
+{
+"word": "and",
+"start": 8.82,
+"end": 9.34
+},
+{
+"word": "tracking",
+"start": 9.34,
+"end": 9.66
+},
+{
+"word": "every",
+"start": 9.66,
+"end": 10.04
+},
+{
+"word": "order,",
+"start": 10.04,
+"end": 10.4
+},
+{
+"word": "all",
+"start": 10.66,
+"end": 10.92
+},
+{
+"word": "from",
+"start": 10.92,
+"end": 11.14
+},
+{
+"word": "one",
+"start": 11.14,
+"end": 11.32
+},
+{
+"word": "app.",
+"start": 11.32,
+"end": 11.54
+}
+]

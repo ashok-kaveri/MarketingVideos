@@ -66,7 +66,7 @@ export async function fitWindow(page: Page) {
 /** Bounding box of a locator in screenshot pixels (accounts for deviceScaleFactor). Works for
  *  locators inside the app iframe too: Playwright reports them in main-viewport coordinates. */
 export async function boxOf(page: Page, loc: Locator): Promise<Rect> {
-  const b = await loc.boundingBox();
+  const b = await loc.boundingBox({ timeout: 5_000 });
   if (!b) throw new Error(`no bounding box for ${loc}`);
   const dpr = await page.evaluate(() => window.devicePixelRatio);
   return [b.x * dpr, b.y * dpr, b.width * dpr, b.height * dpr].map(Math.round) as Rect;
@@ -254,8 +254,15 @@ export class Clip {
   }
 
   /** Record a box from now on. Recording the same name again ends the previous rect. */
+  /** A box that cannot be found is logged and skipped: a missing highlight must not lose the whole clip. */
   async box(name: string, loc: Locator | Rect) {
-    const rect = Array.isArray(loc) ? loc : await boxOf(this.page, loc);
+    let rect: Rect;
+    try {
+      rect = Array.isArray(loc) ? loc : await boxOf(this.page, loc);
+    } catch (e) {
+      console.log(`⚠️  box ${name} skipped: ${(e as Error).message.split('\n')[0]}`);
+      return;
+    }
     const t = +this.now().toFixed(2);
     const list = (this.boxes[name] ??= []);
     const last = list[list.length - 1];

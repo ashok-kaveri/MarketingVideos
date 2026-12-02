@@ -1,0 +1,117 @@
+[
+{
+"word": "Amazon",
+"start": 0.0,
+"end": 0.48
+},
+{
+"word": "collects",
+"start": 0.48,
+"end": 0.86
+},
+{
+"word": "your",
+"start": 0.86,
+"end": 1.1
+},
+{
+"word": "parcels",
+"start": 1.1,
+"end": 1.42
+},
+{
+"word": "in",
+"start": 1.42,
+"end": 1.76
+},
+{
+"word": "the",
+"start": 1.76,
+"end": 1.88
+},
+{
+"word": "pickup",
+"start": 1.88,
+"end": 2.1
+},
+{
+"word": "window",
+"start": 2.1,
+"end": 2.52
+},
+{
+"word": "you've",
+"start": 2.52,
+"end": 2.94
+},
+{
+"word": "scheduled",
+"start": 2.94,
+"end": 3.38
+},
+{
+"word": "with",
+"start": 3.38,
+"end": 3.68
+},
+{
+"word": "Amazon",
+"start": 3.68,
+"end": 4.2
+},
+{
+"word": "Shipping,",
+"start": 4.2,
+"end": 4.56
+},
+{
+"word": "and",
+"start": 5.0,
+"end": 5.32
+},
+{
+"word": "the",
+"start": 5.32,
+"end": 5.42
+},
+{
+"word": "batch",
+"start": 5.42,
+"end": 5.66
+},
+{
+"word": "shows",
+"start": 5.66,
+"end": 6.0
+},
+{
+"word": "the",
+"start": 6.0,
+"end": 6.2
+},
+{
+"word": "pickup",
+"start": 6.2,
+"end": 6.46
+},
+{
+"word": "time",
+"start": 6.46,
+"end": 6.82
+},
+{
+"word": "for",
+"start": 6.82,
+"end": 7.1
+},
+{
+"word": "each",
+"start": 7.1,
+"end": 7.34
+},
+{
+"word": "label.",
+"start": 7.34,
+"end": 7.6
+}
+]

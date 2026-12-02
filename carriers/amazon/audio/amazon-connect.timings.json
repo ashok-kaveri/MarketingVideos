@@ -1,0 +1,82 @@
+[
+{
+"word": "then",
+"start": 0.3,
+"end": 0.38
+},
+{
+"word": "select",
+"start": 0.38,
+"end": 0.8
+},
+{
+"word": "Amazon",
+"start": 0.8,
+"end": 1.4
+},
+{
+"word": "Shipping",
+"start": 1.4,
+"end": 1.72
+},
+{
+"word": "and",
+"start": 1.72,
+"end": 2.14
+},
+{
+"word": "click",
+"start": 2.14,
+"end": 2.38
+},
+{
+"word": "Add",
+"start": 2.38,
+"end": 2.58
+},
+{
+"word": "Account.",
+"start": 2.58,
+"end": 2.94
+},
+{
+"word": "Choose",
+"start": 3.78,
+"end": 3.9
+},
+{
+"word": "your",
+"start": 3.9,
+"end": 4.1
+},
+{
+"word": "Country",
+"start": 4.1,
+"end": 4.34
+},
+{
+"word": "of",
+"start": 4.34,
+"end": 4.56
+},
+{
+"word": "Origin",
+"start": 4.56,
+"end": 4.88
+},
+{
+"word": "and",
+"start": 4.88,
+"end": 5.26
+},
+{
+"word": "click",
+"start": 5.26,
+"end": 5.5
+},
+{
+"word": "Connect.",
+"start": 5.5,
+"end": 5.8
+}
+]

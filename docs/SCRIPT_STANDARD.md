@@ -33,6 +33,21 @@ Write each line against the capture it plays over, not from memory:
 - After the label, show the flow the merchant uses next (e.g. **Generate Label & Fulfil** on the order summary) (#40).
 - Currency, units and place names match the carrier's market (`carrier.yaml market:`) (#18, #34).
 
+## Common blocks (same words in every video)
+Weight and dimensions, HS code and country of origin, the two rule sets, the shipping profile and labels-only
+setups are written once in carriers/_common/script_blocks.md. In a script, a section that covers one of them holds
+only the marker; `python3 tools/script_common.py <code>` writes the text (and `--check` verifies it):
+
+```markdown
+## product-weight
+<!-- common: product-weight -->
+```
+Required in every video: `product-weight`, `product-dimensions`, `rules-two-sets`; `shipping-profile` and
+`labels-only` when live rates are supported; `customs-info` when international shipping is supported;
+`default-dimensions` once its screen is found for the store. Order: packaging → product-weight → product-dimensions
+→ default-dimensions → customs-info → rules-two-sets → carrier services → shipping-profile → labels-only → checkout.
+Lines starting with `<!--` are notes: the engine and the voice skip them. See docs/REVIEW_LESSONS.md §8.
+
 ## Voice and tone
 - Second person, present tense, friendly-confident. "You can…", "Just select…".
 - One idea per sentence; ≤ 22 words per sentence.

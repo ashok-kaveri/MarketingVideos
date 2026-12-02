@@ -1,0 +1,97 @@
+[
+{
+"word": "To",
+"start": 0.0,
+"end": 0.16
+},
+{
+"word": "print",
+"start": 0.16,
+"end": 0.38
+},
+{
+"word": "it,",
+"start": 0.38,
+"end": 0.6
+},
+{
+"word": "open",
+"start": 0.82,
+"end": 1.06
+},
+{
+"word": "Print",
+"start": 1.06,
+"end": 1.36
+},
+{
+"word": "Documents",
+"start": 1.36,
+"end": 1.76
+},
+{
+"word": "and",
+"start": 1.76,
+"end": 2.22
+},
+{
+"word": "select",
+"start": 2.22,
+"end": 2.56
+},
+{
+"word": "Label.",
+"start": 2.56,
+"end": 2.82
+},
+{
+"word": "You",
+"start": 3.52,
+"end": 3.64
+},
+{
+"word": "can",
+"start": 3.64,
+"end": 3.82
+},
+{
+"word": "print",
+"start": 3.82,
+"end": 4.02
+},
+{
+"word": "the",
+"start": 4.02,
+"end": 4.16
+},
+{
+"word": "tax",
+"start": 4.16,
+"end": 4.42
+},
+{
+"word": "invoice",
+"start": 4.42,
+"end": 4.86
+},
+{
+"word": "from",
+"start": 4.86,
+"end": 5.16
+},
+{
+"word": "the",
+"start": 5.16,
+"end": 5.32
+},
+{
+"word": "same",
+"start": 5.32,
+"end": 5.56
+},
+{
+"word": "menu.",
+"start": 5.56,
+"end": 5.88
+}
+]

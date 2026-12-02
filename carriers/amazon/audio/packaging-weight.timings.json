@@ -1,0 +1,67 @@
+[
+{
+"word": "Shipping",
+"start": 0.0,
+"end": 0.34
+},
+{
+"word": "light",
+"start": 0.34,
+"end": 0.6
+},
+{
+"word": "items?",
+"start": 0.6,
+"end": 1.08
+},
+{
+"word": "Go",
+"start": 1.08,
+"end": 1.72
+},
+{
+"word": "weight-based,",
+"start": 1.72,
+"end": 2.38
+},
+{
+"word": "and",
+"start": 2.38,
+"end": 2.74
+},
+{
+"word": "rates",
+"start": 2.74,
+"end": 2.96
+},
+{
+"word": "are",
+"start": 2.96,
+"end": 3.14
+},
+{
+"word": "calculated",
+"start": 3.14,
+"end": 3.6
+},
+{
+"word": "from",
+"start": 3.6,
+"end": 3.88
+},
+{
+"word": "each",
+"start": 3.88,
+"end": 4.12
+},
+{
+"word": "product's",
+"start": 4.12,
+"end": 4.66
+},
+{
+"word": "weight.",
+"start": 4.66,
+"end": 4.86
+}
+]

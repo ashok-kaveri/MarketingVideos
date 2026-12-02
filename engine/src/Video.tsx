@@ -27,9 +27,9 @@ const SceneBody: React.FC<{ scene: Scene; props: VideoProps; prev?: Scene }> = (
     case 'title': return <Title carrier={carrier} assets={assets} />;
     case 'chapter': return <ChapterCard n={scene.chapter!} total={carrier.chapters.length} title={carrier.chapters[scene.chapter! - 1]} />;
     case 'statement': return <Statement text={scene.text ?? ''} />;
-    case 'recap': return <Recap carrier={carrier} />;
+    case 'recap': return <Recap carrier={carrier} assets={assets} />;
     case 'app_card': return <AppCard carrier={carrier} assets={assets} />;
-    case 'support_card': return <SupportCard carrier={carrier} />;
+    case 'support_card': return <SupportCard carrier={carrier} assets={assets} />;
     case 'screen': return <><ScreenBlock block={scene.block!} box={FRAME} /><FastForward block={scene.block} /></>;
     case 'callout':
       return (

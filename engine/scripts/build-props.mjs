@@ -41,7 +41,7 @@ function parseScript(md) {
   for (const line of md.split('\n')) {
     const m = line.match(/^##\s+([\w-]+)\s*(\(silent\))?\s*$/);
     if (m) { cur = m[1]; out[cur] = { text: '', silent: !!m[2] }; continue; }
-    if (cur && line.trim()) out[cur].text += (out[cur].text ? ' ' : '') + line.trim();
+    if (cur && line.trim() && !line.trim().startsWith('<!--')) out[cur].text += (out[cur].text ? ' ' : '') + line.trim();   // <!-- --> = notes / common-block markers
   }
   return out;
 }
@@ -313,12 +313,14 @@ for (const s of shots) {
   const prev = scenes[scenes.length - 1];
   const scene = {
     id: s.id, type: s.type, chapter: s.chapter,
-    shopifyLogo: s.shopify_logo ?? brandCard, carrierLogo: s.carrier_logo ?? brandCard,
+    // Title and closing cards draw the Shopify + carrier logos themselves (lockup / strip, as on the accepted
+    // PostNord final), so the top-right row shows only PluginHive there unless shots.yaml asks.
+    shopifyLogo: s.shopify_logo ?? false, carrierLogo: s.carrier_logo ?? false,
     // No dip to the background between two app screens (review lesson #37, "flicker"): hard cut instead.
     fadeIn: !(FRAMED.has(s.type) && prev && FRAMED.has(prev.type)),
     audio: nar.audio, audioFrom: sec(nar.lead), text: s.text, kind: s.kind, from: cursor,
   };
-  if (scene.carrierLogo && !carrierLogo) missingLogoScenes.push(s.id);
+  if ((scene.carrierLogo || brandCard) && !carrierLogo) missingLogoScenes.push(s.id);
   if (s.type === 'screen') {
     if (!s.source) err(`${s.id}: screen scene needs "source"`);
     else scene.block = buildBlock(s, s.id, nar, sceneFrames);
@@ -354,7 +356,7 @@ const carrier = {
   appCard: { developer: 'PluginHive', ...carrierY.app_card }, supportUrl: carrierY.support_url, logo: carrierLogo,
 };
 
-if (missingLogoScenes.length) warn(`carrier logo missing (carrier.yaml "logo": ${carrierY.logo ?? 'not set'}) — wanted on ${missingLogoScenes.join(', ')}; add brand/logos/<carrier>.png`);
+if (missingLogoScenes.length) warn(`carrier logo missing (carrier.yaml "logo": ${carrierY.logo ?? 'not set'}): a text wordmark is used on ${missingLogoScenes.join(', ')}; add brand/logos/<carrier>.png`);
 for (const w of warnings) console.warn(`warn  ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`ERROR ${e}`);

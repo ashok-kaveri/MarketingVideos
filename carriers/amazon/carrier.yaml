@@ -1,0 +1,17 @@
+code: amazon
+name: Amazon Shipping
+logo: brand/logos/amazon-shipping.png      # needed: title + closing cards (props warns until it exists)
+chapters:
+  - Install the app
+  - Connect your Amazon Shipping account
+  - Set up live Amazon Shipping rates
+  - Print Amazon Shipping labels
+  - Fulfil & track orders
+title_chips: [Live rates, Labels in bulk, Tracking]
+recap_line: "Your Amazon Shipping, automated."
+app_card: { price: "From $9/month. Free trial available.", rating: "4.9", reviews: 675, developer: PluginHive }
+support_url: www.pluginhive.com/support
+voice: { provider: kokoro, voice_id: af_heart }
+say: {}
+# UK demo store (uk warehouse, London). Amazon Shipping is domestic only (brief.md).
+market: { country: GB, currency: GBP, units: "kg/cm" }
