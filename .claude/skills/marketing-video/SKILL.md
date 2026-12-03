@@ -24,12 +24,11 @@ and the capture. Breaking one means another review round.
   **Terminal panel** (`run_in_terminal`, cwd = `capture/`), and tell the user a sign-in window may open.
 - Renders (`npm run stills/draft/final`) also run in the Terminal panel (they fail in the sandbox).
 - `npm run props`, `tools/tts.py`, `tools/qa_check.py`, `npx playwright test info|--list`, `tsc` run in Bash.
-- **Another store than the one in the test repo's `.env`** (e.g. fixing an older carrier's video while `.env`
-  points at the current store): `CAPTURE_ENV=<file> npx playwright test <flow>`. `<file>` is a path, or a name in
-  the test repo's `carrier-envs/` (check which store it points at: `carrier-envs/amazon.env` is ashok-amazon, not
-  mcsl-automation-amazon). The capture signs in with the saved session (`capture/auth-capture-<store>.json`), so the
-  file needs only the non-secret keys: `CARRIER`, `SHOPIFYURL`, `APPURL`, `SHOPIFY_STORE_NAME`. Write it in the
-  scratchpad; never copy passwords, tokens or TOTP secrets into it, even if the user pastes them.
+- **Which store env**: always the test repo's `.env`. Don't pick or build another env file yourself.
+  Only when the user's prompt says so (one-off, e.g. fixing an older carrier's video while `.env` points at the
+  current store), run with `CAPTURE_ENV=<what the prompt gives>`: a name like `amazon` = the test repo's
+  `carrier-envs/amazon.env`, anything else is a path. If the prompt gives the env values instead of a file, write
+  them to a file in the scratchpad (never in this repo), use that path, and delete the file when the capture is done.
 
 ## Stage 0 — setup (seconds)
 1. If `capture/.mcsl` is missing: `bash capture/setup.sh`.
