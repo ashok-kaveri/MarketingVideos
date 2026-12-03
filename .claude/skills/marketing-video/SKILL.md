@@ -116,6 +116,9 @@ and the capture. Breaking one means another review round.
 8. **QA**: `python3 tools/qa_check.py <c>` + docs/QA_CHECKLIST.md. Fix in the yaml / flows, never by
    hand-tuning engine code for one carrier (a new need → a generic engine option).
 Review notes from marketing on a draft → the **video-review** skill (timestamps → scenes → fixes → new rules).
-9. Bump `CHANGELOG.md` (every render), update README status. Report: draft path, what was captured,
-   anything still manual, QA results. The 4K final (`npm run final -- <c>`) only after marketing
-   signs off the draft.
+9. **4K final** (`npm run final -- <c>`, Terminal panel, ~25–30 min): what goes to marketing is always the 4K
+   final, never the 1080p draft (the user's choice). The draft is only for the self-review in steps 6–8: every
+   fix found after a 4K render costs another 30 min, so finish steps 6–8 on the draft first. Each round of
+   marketing notes → fix, self-review on a draft, then a new 4K final.
+10. Bump `CHANGELOG.md` (every render), update README status. Report: 4K path, what was captured,
+   anything still manual, QA results.

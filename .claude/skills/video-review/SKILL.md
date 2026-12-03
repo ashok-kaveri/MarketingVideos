@@ -47,6 +47,8 @@ CHANGELOG, and ask the user where it is (e.g. Amazon's Pickup Slot, not under Ot
 5. Re-check every original timestamp's scene with `--at` (times shift; use the scene id it now maps to).
 6. Run the **video-reviewer** agent (`.claude/agents/video-reviewer.md`) on the draft. Fix what it finds that is real.
 7. `python3 tools/qa_check.py <c>`.
+8. Then render the 4K final (`npm run final -- <c>`, Terminal panel, ~25–30 min): marketing always gets the 4K,
+   never the draft.
 
 ## 4. Make it stick
 - Add each note to docs/REVIEW_LESSONS.md as a rule (table row with **How**: auto / script / shots / capture / QA and
