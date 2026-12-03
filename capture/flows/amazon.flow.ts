@@ -355,12 +355,19 @@ test('15a two rule sets', async ({ cap }) => {
 
 test('15c label rule', async ({ cap }) => {
   // Automation > Setup: the label rule, edited the same way as the rate rule (Update is hovered, never clicked).
+  // Starts in the app menu: Settings > Automation > Setup is boxed while the voice names it (Amazon review #1).
   await cap.openApp();
-  await (await menuTo(cap, ['Settings', 'Automation'], 'Setup')).click({ timeout: 5_000 });
   const f = app(cap.page);
+  const clip = await startClip(cap, '15c_label_rule.mp4');
+  const setupItem = await menuTo(cap, ['Settings', 'Automation'], 'Setup');
+  await clip.box('menu.automation', f.getByRole('button', { name: 'Automation', exact: true }).first());
+  await clip.box('menu.setup', setupItem);
+  clip.mark('Automation, under Setup');
+  await wait(cap.page, 3000);
+  clip.mark('click Setup');
+  await setupItem.click({ timeout: 5_000 });
   await f.getByRole('heading', { name: /Automation Rules/i }).first().waitFor({ timeout: 20_000 }).catch(() => {});
   await wait(cap.page, 2500);
-  const clip = await startClip(cap, '15c_label_rule.mp4');
   const row = f.getByRole('row', { name: /Amazon Shipping/ }).first();
   await clip.box('label.rule', row);
   clip.mark('Amazon Shipping rule');

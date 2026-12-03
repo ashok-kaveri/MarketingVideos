@@ -1,0 +1,132 @@
+[
+{
+"word": "Next,",
+"start": 0.0,
+"end": 0.4
+},
+{
+"word": "let's",
+"start": 0.64,
+"end": 0.9
+},
+{
+"word": "print",
+"start": 0.9,
+"end": 1.08
+},
+{
+"word": "USPS",
+"start": 1.08,
+"end": 1.92
+},
+{
+"word": "labels.",
+"start": 1.92,
+"end": 2.46
+},
+{
+"word": "Open",
+"start": 3.4,
+"end": 3.4
+},
+{
+"word": "an",
+"start": 3.4,
+"end": 3.58
+},
+{
+"word": "order",
+"start": 3.58,
+"end": 3.78
+},
+{
+"word": "to",
+"start": 3.78,
+"end": 4.06
+},
+{
+"word": "review",
+"start": 4.06,
+"end": 4.3
+},
+{
+"word": "the",
+"start": 4.3,
+"end": 4.5
+},
+{
+"word": "shipping",
+"start": 4.5,
+"end": 4.76
+},
+{
+"word": "address",
+"start": 4.76,
+"end": 5.08
+},
+{
+"word": "and",
+"start": 5.08,
+"end": 5.38
+},
+{
+"word": "the",
+"start": 5.38,
+"end": 5.48
+},
+{
+"word": "packaging",
+"start": 5.48,
+"end": 5.86
+},
+{
+"word": "details.",
+"start": 5.86,
+"end": 6.42
+},
+{
+"word": "Then",
+"start": 7.1,
+"end": 7.38
+},
+{
+"word": "check",
+"start": 7.38,
+"end": 7.7
+},
+{
+"word": "the",
+"start": 7.7,
+"end": 7.92
+},
+{
+"word": "shipping",
+"start": 7.92,
+"end": 8.14
+},
+{
+"word": "service,",
+"start": 8.14,
+"end": 8.58
+},
+{
+"word": "and",
+"start": 8.58,
+"end": 9.06
+},
+{
+"word": "click",
+"start": 9.06,
+"end": 9.36
+},
+{
+"word": "Generate",
+"start": 9.36,
+"end": 9.94
+},
+{
+"word": "Label.",
+"start": 9.94,
+"end": 10.08
+}
+]

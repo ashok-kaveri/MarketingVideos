@@ -4,6 +4,7 @@
 //   EXPLORE="Carriers;Products;Settings" npx playwright test explore   # also click these, one by one
 // Each EXPLORE item is a ">"-separated click path from the app home, e.g. "Carriers>PostNord".
 // A step is clicked as the first visible link/button/tab/menu item with exactly that name.
+// "+Name" clicks the unnamed button inside that item (the app menu's "+" next to Carriers / Address).
 // Writes carriers/<code>/review/explore/<nn>_<slug>.png (1920 wide) + .aria.yaml (accessibility tree
 // of the app iframe). Not inputs for the engine; read them to write brief.md / script.md / flows.
 import fs from 'node:fs';
@@ -32,6 +33,11 @@ async function tryClick(frame: FrameLocator, name: string): Promise<boolean> {
 /** Click the first visible element with exactly this name, waiting up to 15 s for it (the app's own
  *  navigation renders a moment after the iframe loads). */
 async function clickByName(frame: FrameLocator, name: string) {
+  if (name.startsWith('+')) {
+    const inner = frame.getByRole('button', { name: name.slice(1), exact: true }).getByRole('button').first();
+    await inner.click({ timeout: 15_000 });
+    return;
+  }
   let searched = false;
   for (const end = Date.now() + 15_000; Date.now() < end; ) {
     if (await tryClick(frame, name)) return;

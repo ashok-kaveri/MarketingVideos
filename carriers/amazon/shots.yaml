@@ -87,7 +87,6 @@ scenes:
       - { target: carrier.connected, on: "Connected To Your" }
       - { target: carrier.account_number, on: "account number" }
 
-  - { id: amazon-pickup-slot, chapter: 2, type: statement, text: "Other Details → Pickup Slot" }   # TODO: no Pickup Slot under Other Details on the QA store (07a_pickup_slot.png); capture where the app shows it
 
   # ── 03 Set up live Amazon Shipping rates ──────────────────────────
   - { id: packaging-menu, chapter: 3, type: screen, source: 08_menu_packaging.png, patches: *qa, highlights: [{ target: menu.packaging, on: "packaging" }], zoom: [420, 60, 760, 1240] }
@@ -128,26 +127,29 @@ scenes:
   - id: rules-labels
     chapter: 3
     type: screen
-    source: 15c_label_rule.mp4
+    source: 15c_label_rule.mp4                                     # starts in the menu: Automation > Setup (review #1)
     zoom:
+      - { target: [420, 60, 760, 1400], on: "Automation, under Setup", until: "generate labels" }   # the app menu
       - { target: [470, 1048, 2950, 550], on: "Action Details" }      # label.services, at most the min-zoom width (A#11)
       - { target: [470, 607, 2950, 415], on: "add conditions" }       # label.conditions
       - { target: label.update, on: "click Update Rule" }
     video:
+      trim: [6.8, 32.4]                                            # menu already open
       sync:
-        - { src: 0.13, on: "Automation, under Setup" }
-        - { src: 1.65, on: "Amazon Shipping rule" }     # click lands after "Click Edit" is said
-        - { src: 6.59, on: "Action Details" }
-        - { src: 10.50, on: "add conditions" }
-        - { src: 15.46, on: "click Update Rule" }
+        - { src: 7.54, on: "Automation, under Setup" }
+        - { src: 10.55, on: "generate labels" }         # click Setup
+        - { src: 15.19, on: "Amazon Shipping rule" }    # click lands after "Click Edit" is said
+        - { src: 20.16, on: "Action Details" }
+        - { src: 24.09, on: "add conditions" }
+        - { src: 29.02, on: "click Update Rule" }
     patches: *qa
     highlights:
-      - { target: label.rule, on: "Automation, under Setup", until: "Click Edit" }
+      - { target: menu.setup, on: "Automation, under Setup", until: "generate labels" }
       - { target: label.edit, on: "Click Edit", until: "Amazon Shipping rule" }
       - { target: [488, 1048, 2920, 550], on: "Action Details", until: "add conditions" }   # label.services inside the zoom
       - { target: [488, 607, 2920, 415], on: "add conditions", until: "Update Rule" }
       - { target: label.update, on: "click Update Rule" }
-  - { id: rates-menu, chapter: 3, type: screen, source: 15a_menu_rule_sets.png, patches: *qa, highlights: [{ target: menu.rate_automation, on: "Rate Automation" }], zoom: [420, 60, 760, 1400] }
+  - { id: rates-menu, chapter: 3, type: screen, source: 16b_rates_list.png, patches: *qa, highlights: [{ target: rates.heading, on: "Rate Automation" }] }   # first frame of 16_rate_rule: the menu is shown once, in rules-two-sets (review #2)
   - id: rates-rule
     chapter: 3
     type: screen

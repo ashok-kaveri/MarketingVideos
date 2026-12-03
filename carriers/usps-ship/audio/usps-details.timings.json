@@ -1,0 +1,102 @@
+[
+{
+"word": "Back",
+"start": 0.0,
+"end": 0.2
+},
+{
+"word": "in",
+"start": 0.2,
+"end": 0.34
+},
+{
+"word": "the",
+"start": 0.34,
+"end": 0.48
+},
+{
+"word": "app,",
+"start": 0.48,
+"end": 0.72
+},
+{
+"word": "choose",
+"start": 0.98,
+"end": 1.12
+},
+{
+"word": "your",
+"start": 1.12,
+"end": 1.7
+},
+{
+"word": "Customer",
+"start": 1.7,
+"end": 1.7
+},
+{
+"word": "Registration",
+"start": 1.7,
+"end": 2.3
+},
+{
+"word": "ID,",
+"start": 2.3,
+"end": 2.86
+},
+{
+"word": "account",
+"start": 3.76,
+"end": 3.76
+},
+{
+"word": "number",
+"start": 3.76,
+"end": 4.1
+},
+{
+"word": "and",
+"start": 4.1,
+"end": 4.38
+},
+{
+"word": "Mailer",
+"start": 4.38,
+"end": 4.8
+},
+{
+"word": "IDs",
+"start": 4.8,
+"end": 5.36
+},
+{
+"word": "from",
+"start": 5.36,
+"end": 5.52
+},
+{
+"word": "the",
+"start": 5.52,
+"end": 5.66
+},
+{
+"word": "lists,",
+"start": 5.66,
+"end": 5.92
+},
+{
+"word": "then",
+"start": 6.34,
+"end": 6.54
+},
+{
+"word": "click",
+"start": 6.54,
+"end": 6.82
+},
+{
+"word": "Connect.",
+"start": 6.82,
+"end": 7.1
+}
+]

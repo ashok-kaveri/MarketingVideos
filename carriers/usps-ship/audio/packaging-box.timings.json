@@ -1,0 +1,72 @@
+[
+{
+"word": "Shipping",
+"start": 0.0,
+"end": 0.36
+},
+{
+"word": "bulkier",
+"start": 0.36,
+"end": 0.82
+},
+{
+"word": "boxes?",
+"start": 0.82,
+"end": 1.32
+},
+{
+"word": "Go",
+"start": 1.86,
+"end": 2.04
+},
+{
+"word": "box-based,",
+"start": 2.04,
+"end": 3.02
+},
+{
+"word": "and",
+"start": 3.02,
+"end": 3.12
+},
+{
+"word": "rates",
+"start": 3.12,
+"end": 3.36
+},
+{
+"word": "take",
+"start": 3.36,
+"end": 3.64
+},
+{
+"word": "both",
+"start": 3.64,
+"end": 3.86
+},
+{
+"word": "weight",
+"start": 3.86,
+"end": 4.2
+},
+{
+"word": "and",
+"start": 4.2,
+"end": 4.52
+},
+{
+"word": "dimensions",
+"start": 4.52,
+"end": 4.96
+},
+{
+"word": "into",
+"start": 4.96,
+"end": 5.26
+},
+{
+"word": "account.",
+"start": 5.26,
+"end": 5.66
+}
+]

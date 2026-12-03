@@ -1,5 +1,14 @@
 # Amazon Shipping — changelog
 
+## draft v6 — 2026-12-03 (marketing review of v5, 5:42)
+- 2:21 Label Automation: 15c re-captured to start in the app menu; Settings > Automation > Setup is highlighted while
+  the voice says "Automation, under Setup", then the clip opens the rule (the store's menu has Automation > Setup; it
+  has no item literally named "Label Automation").
+- 2:20 / 2:56 Rate Automation twice: the India line (rates-menu) now shows the Rates Automation page (16b, first frame
+  of the rate-rule clip) instead of the menu again.
+- 1:25 Pickup Slot: the "Other Details → Pickup Slot" card and its narration are removed.
+- Rules: REVIEW_LESSONS §12 (A#20–A#22).
+
 ## draft v5 — 2026-12-02 (script v4, 5:53)
 - Self-review of v4 (video-reviewer agent, REVIEW_LESSONS §10) fixed before marketing sees it:
   Mark as Fulfilled clip now waits until both rows show FULFILLED (wait cut); Connect clip picks United Kingdom

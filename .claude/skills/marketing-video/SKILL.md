@@ -24,6 +24,12 @@ and the capture. Breaking one means another review round.
   **Terminal panel** (`run_in_terminal`, cwd = `capture/`), and tell the user a sign-in window may open.
 - Renders (`npm run stills/draft/final`) also run in the Terminal panel (they fail in the sandbox).
 - `npm run props`, `tools/tts.py`, `tools/qa_check.py`, `npx playwright test info|--list`, `tsc` run in Bash.
+- **Another store than the one in the test repo's `.env`** (e.g. fixing an older carrier's video while `.env`
+  points at the current store): `CAPTURE_ENV=<file> npx playwright test <flow>`. `<file>` is a path, or a name in
+  the test repo's `carrier-envs/` (check which store it points at: `carrier-envs/amazon.env` is ashok-amazon, not
+  mcsl-automation-amazon). The capture signs in with the saved session (`capture/auth-capture-<store>.json`), so the
+  file needs only the non-secret keys: `CARRIER`, `SHOPIFYURL`, `APPURL`, `SHOPIFY_STORE_NAME`. Write it in the
+  scratchpad; never copy passwords, tokens or TOTP secrets into it, even if the user pastes them.
 
 ## Stage 0 — setup (seconds)
 1. If `capture/.mcsl` is missing: `bash capture/setup.sh`.
@@ -81,13 +87,26 @@ and the capture. Breaking one means another review round.
    open the pngs / a few clip frames (`ffmpeg -ss <t> -i x.mp4 -frames:v 1`), confirm the app name is
    **PH MultiCarrier Shipping Label**, no real customer data, boxes on the right elements. Fix the flow
    and re-run only the failing test (`-g "<title>"`).
-4. Carrier-hosted pages (carrier login/registration outside the app) can't be scripted: list them for
-   the user to record by hand (QuickTime, 4K), with the file name `shots.yaml` expects.
+4. Carrier-hosted pages (carrier login/registration outside the app) can't be scripted past the first page:
+   capture the page the app's Login opens without typing anything (USPS: `05b usps signin page` in
+   usps-ship.flow.ts), and list anything after it for the user to record by hand (QuickTime, 4K), with the file
+   name `shots.yaml` expects.
+   **Storefront checkout** (password-protected dev store): the flow types the storefront password from
+   `STORE_PASSWORD` in the test repo `.env` (the user runs it; `CAPTURE_STORE_PASSWORD=<pw>` on the command line wins
+   over `.env`). It prints `STORE_PASSWORD loaded: yes, N characters`: if N is not the password's length, the `.env`
+   has quotes around it or a later `STORE_PASSWORD=` line overrides it (the last one wins). Stop after two failed
+   runs: Shopify locks the password page for 10 minutes, then Cloudflare asks "Verify you are human", which no
+   capture may answer. Fallback: in the user's Chrome (Claude in Chrome, after the user enters the storefront
+   password in that tab), open `/cart/<variant>:1`, fill the demo buyer, select a non-Media Mail rate, save a
+   screenshot (`zoom` of the whole viewport, ~1570 px wide), crop it to 16:9 and scale to 3840x2160, and use it as a
+   still `source:` with an inline `checkout.rates` box. Never place the order.
 5. **Sync clips to the voice**: fill `video.sync` anchors in `shots.yaml` from the `⏱` marks the
    capture printed (SHOT_SPEC "Video sources").
 6. **Self-review against REVIEW_LESSONS** before anyone else sees it: words vs screen at every highlight,
    confirmation toasts readable, no error text, no browser chrome, Delivered status, market currency.
-   Fix in `shots.yaml` (cut, sync, highlights, patches) or re-capture. In flows, label a `clip.mark()` that
+   Fix in `shots.yaml` (cut, sync, highlights, patches) or re-capture. QA app names, account nicknames or the
+   store name repeated across many captures: `python3 tools/auto_patch.py <c>` writes the `patches:` boxes
+   (colour per page phase) instead of placing them by hand. In flows, label a `clip.mark()` that
    clicks something which changes the screen `click …`; build-props then warns if a box stays on after it.
 7. **Build**: `cd engine && npm run props -- <c>` (strict — fix every missing file/box, and every warning except
    a missing carrier logo), stills (`npm run stills -- <c> <frames…>`) and look at `review/stills/sheet.jpg`,

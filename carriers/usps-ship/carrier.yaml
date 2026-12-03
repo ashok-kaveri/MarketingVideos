@@ -1,0 +1,18 @@
+code: usps-ship
+name: USPS Ship
+logo: brand/logos/usps.png      # needed: title + closing cards (props warns until it exists)
+chapters:
+  - Install the app
+  - Connect your USPS Ship account
+  - Set up live USPS Ship rates
+  - Print USPS Ship labels
+  - Schedule USPS pickups
+  - Fulfil & track orders
+title_chips: [Live rates, Labels in bulk, Pickups, Tracking]
+recap_line: "Your USPS shipping, automated."
+app_card: { price: "From $9/month. Free trial available.", rating: "4.9", reviews: 675, developer: PluginHive }
+support_url: www.pluginhive.com/support
+voice: { provider: kokoro, voice_id: af_heart }
+say: { "USPS": "U S P S" }
+# US store: origin "Us Warehouse", USD, Pounds & Inches (Packaging screen). USPS Ship ships from the US only (brief.md).
+market: { country: US, currency: USD, units: "lb/in" }

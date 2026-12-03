@@ -1,0 +1,47 @@
+[
+{
+"word": "The",
+"start": 0.0,
+"end": 0.14
+},
+{
+"word": "app",
+"start": 0.14,
+"end": 0.34
+},
+{
+"word": "shows",
+"start": 0.34,
+"end": 0.54
+},
+{
+"word": "Connected",
+"start": 0.54,
+"end": 0.94
+},
+{
+"word": "To",
+"start": 0.94,
+"end": 1.26
+},
+{
+"word": "Your",
+"start": 1.26,
+"end": 1.38
+},
+{
+"word": "USPS",
+"start": 1.38,
+"end": 2.0
+},
+{
+"word": "Ship",
+"start": 2.0,
+"end": 2.42
+},
+{
+"word": "Account.",
+"start": 2.42,
+"end": 2.74
+}
+]

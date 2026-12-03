@@ -1,0 +1,152 @@
+[
+{
+"word": "Ready",
+"start": 0.0,
+"end": 0.22
+},
+{
+"word": "for",
+"start": 0.22,
+"end": 0.46
+},
+{
+"word": "collection?",
+"start": 0.46,
+"end": 0.9
+},
+{
+"word": "Select",
+"start": 1.74,
+"end": 1.78
+},
+{
+"word": "the",
+"start": 1.78,
+"end": 2.04
+},
+{
+"word": "orders",
+"start": 2.04,
+"end": 2.32
+},
+{
+"word": "and",
+"start": 2.32,
+"end": 2.72
+},
+{
+"word": "click",
+"start": 2.72,
+"end": 3.0
+},
+{
+"word": "Request",
+"start": 3.0,
+"end": 3.38
+},
+{
+"word": "Pickup.",
+"start": 3.38,
+"end": 3.84
+},
+{
+"word": "USPS",
+"start": 4.6,
+"end": 5.22
+},
+{
+"word": "collects",
+"start": 5.22,
+"end": 5.84
+},
+{
+"word": "your",
+"start": 5.84,
+"end": 6.1
+},
+{
+"word": "parcels",
+"start": 6.1,
+"end": 6.44
+},
+{
+"word": "from",
+"start": 6.44,
+"end": 6.74
+},
+{
+"word": "the",
+"start": 6.74,
+"end": 6.88
+},
+{
+"word": "pickup",
+"start": 6.88,
+"end": 7.1
+},
+{
+"word": "location",
+"start": 7.1,
+"end": 7.58
+},
+{
+"word": "you",
+"start": 7.58,
+"end": 7.94
+},
+{
+"word": "chose,",
+"start": 7.94,
+"end": 8.28
+},
+{
+"word": "and",
+"start": 8.62,
+"end": 8.9
+},
+{
+"word": "you",
+"start": 8.9,
+"end": 9.02
+},
+{
+"word": "can",
+"start": 9.02,
+"end": 9.18
+},
+{
+"word": "follow",
+"start": 9.18,
+"end": 9.52
+},
+{
+"word": "each",
+"start": 9.52,
+"end": 9.84
+},
+{
+"word": "request",
+"start": 9.84,
+"end": 10.3
+},
+{
+"word": "in",
+"start": 10.3,
+"end": 10.62
+},
+{
+"word": "the",
+"start": 10.62,
+"end": 10.74
+},
+{
+"word": "Pickup",
+"start": 10.74,
+"end": 11.04
+},
+{
+"word": "tab.",
+"start": 11.04,
+"end": 11.28
+}
+]

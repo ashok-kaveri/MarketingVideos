@@ -92,6 +92,7 @@ export async function shoot(page: Page, file: string, targets: Record<string, Lo
     if (Array.isArray(loc)) { boxes[key] = loc; continue; }
     if (!loc) { if (optional) continue; throw new Error(`no box for ${key}`); }
     if (optional && !(await loc.isVisible().catch(() => false))) continue;
+    if (optional) { const r = await boxOf(page, loc).catch(() => null); if (r) boxes[key] = r; continue; }   // visible but no layout box (e.g. a text run)
     boxes[key] = await boxOf(page, loc);
   }
   writeBoxes(file, await imageSize(page), boxes);

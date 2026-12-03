@@ -1,0 +1,87 @@
+[
+{
+"word": "That's",
+"start": 0.0,
+"end": 0.26
+},
+{
+"word": "how",
+"start": 0.26,
+"end": 0.38
+},
+{
+"word": "you",
+"start": 0.38,
+"end": 0.5
+},
+{
+"word": "can",
+"start": 0.5,
+"end": 0.64
+},
+{
+"word": "automate",
+"start": 0.64,
+"end": 1.04
+},
+{
+"word": "your",
+"start": 1.04,
+"end": 1.28
+},
+{
+"word": "USPS",
+"start": 1.28,
+"end": 2.08
+},
+{
+"word": "shipping",
+"start": 2.8,
+"end": 3.06
+},
+{
+"word": "on",
+"start": 3.06,
+"end": 3.34
+},
+{
+"word": "Shopify",
+"start": 3.34,
+"end": 3.88
+},
+{
+"word": "with",
+"start": 3.88,
+"end": 4.34
+},
+{
+"word": "the",
+"start": 4.34,
+"end": 4.5
+},
+{
+"word": "PH",
+"start": 4.5,
+"end": 4.84
+},
+{
+"word": "MultiCarrier",
+"start": 4.84,
+"end": 5.88
+},
+{
+"word": "Shipping",
+"start": 5.88,
+"end": 6.3
+},
+{
+"word": "Label",
+"start": 6.3,
+"end": 6.64
+},
+{
+"word": "app.",
+"start": 6.64,
+"end": 6.96
+}
+]

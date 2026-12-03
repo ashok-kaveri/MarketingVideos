@@ -1,0 +1,117 @@
+[
+{
+"word": "Just",
+"start": 0.0,
+"end": 0.22
+},
+{
+"word": "select",
+"start": 0.22,
+"end": 0.58
+},
+{
+"word": "multiple",
+"start": 0.58,
+"end": 1.02
+},
+{
+"word": "orders",
+"start": 1.02,
+"end": 1.46
+},
+{
+"word": "and",
+"start": 1.46,
+"end": 1.86
+},
+{
+"word": "click",
+"start": 1.86,
+"end": 2.16
+},
+{
+"word": "Generate",
+"start": 2.16,
+"end": 2.66
+},
+{
+"word": "Labels.",
+"start": 2.66,
+"end": 3.02
+},
+{
+"word": "They're",
+"start": 3.7,
+"end": 3.86
+},
+{
+"word": "created",
+"start": 3.86,
+"end": 4.2
+},
+{
+"word": "together",
+"start": 4.2,
+"end": 4.56
+},
+{
+"word": "in",
+"start": 4.56,
+"end": 4.84
+},
+{
+"word": "one",
+"start": 4.84,
+"end": 5.08
+},
+{
+"word": "label",
+"start": 5.08,
+"end": 5.32
+},
+{
+"word": "batch,",
+"start": 5.32,
+"end": 5.7
+},
+{
+"word": "where",
+"start": 5.7,
+"end": 6.2
+},
+{
+"word": "you",
+"start": 6.2,
+"end": 6.36
+},
+{
+"word": "can",
+"start": 6.36,
+"end": 6.5
+},
+{
+"word": "print",
+"start": 6.5,
+"end": 6.72
+},
+{
+"word": "them",
+"start": 6.72,
+"end": 6.88
+},
+{
+"word": "all",
+"start": 6.88,
+"end": 7.08
+},
+{
+"word": "at",
+"start": 7.08,
+"end": 7.22
+},
+{
+"word": "once.",
+"start": 7.22,
+"end": 7.46
+}
+]

@@ -1,0 +1,307 @@
+[
+{
+"word": "The",
+"start": 0.0,
+"end": 0.16
+},
+{
+"word": "services",
+"start": 0.16,
+"end": 0.54
+},
+{
+"word": "depend",
+"start": 0.54,
+"end": 1.02
+},
+{
+"word": "on",
+"start": 1.02,
+"end": 1.24
+},
+{
+"word": "where",
+"start": 1.24,
+"end": 1.4
+},
+{
+"word": "you",
+"start": 1.4,
+"end": 1.62
+},
+{
+"word": "ship.",
+"start": 1.62,
+"end": 1.86
+},
+{
+"word": "Within",
+"start": 2.5,
+"end": 2.64
+},
+{
+"word": "the",
+"start": 2.64,
+"end": 2.78
+},
+{
+"word": "US,",
+"start": 2.78,
+"end": 3.14
+},
+{
+"word": "buyers",
+"start": 3.56,
+"end": 3.9
+},
+{
+"word": "can",
+"start": 3.9,
+"end": 4.16
+},
+{
+"word": "choose",
+"start": 4.16,
+"end": 4.42
+},
+{
+"word": "services",
+"start": 4.42,
+"end": 4.9
+},
+{
+"word": "such",
+"start": 4.9,
+"end": 5.18
+},
+{
+"word": "as",
+"start": 5.18,
+"end": 5.48
+},
+{
+"word": "USPS",
+"start": 5.48,
+"end": 6.16
+},
+{
+"word": "Ground",
+"start": 6.16,
+"end": 6.68
+},
+{
+"word": "Advantage,",
+"start": 6.68,
+"end": 7.22
+},
+{
+"word": "Priority",
+"start": 7.82,
+"end": 8.14
+},
+{
+"word": "Mail",
+"start": 8.14,
+"end": 8.42
+},
+{
+"word": "and",
+"start": 8.66,
+"end": 8.76
+},
+{
+"word": "Priority",
+"start": 8.76,
+"end": 9.18
+},
+{
+"word": "Mail",
+"start": 9.18,
+"end": 9.5
+},
+{
+"word": "Express.",
+"start": 9.5,
+"end": 9.94
+},
+{
+"word": "For",
+"start": 10.7,
+"end": 10.9
+},
+{
+"word": "international",
+"start": 10.9,
+"end": 11.32
+},
+{
+"word": "orders,",
+"start": 11.32,
+"end": 11.94
+},
+{
+"word": "there's",
+"start": 12.26,
+"end": 12.56
+},
+{
+"word": "Priority",
+"start": 12.56,
+"end": 12.94
+},
+{
+"word": "Mail",
+"start": 12.94,
+"end": 13.34
+},
+{
+"word": "International",
+"start": 13.34,
+"end": 13.82
+},
+{
+"word": "and",
+"start": 13.82,
+"end": 14.34
+},
+{
+"word": "Priority",
+"start": 14.34,
+"end": 14.84
+},
+{
+"word": "Mail",
+"start": 14.84,
+"end": 15.12
+},
+{
+"word": "Express",
+"start": 15.12,
+"end": 15.56
+},
+{
+"word": "International.",
+"start": 15.56,
+"end": 16.04
+},
+{
+"word": "By",
+"start": 16.88,
+"end": 17.06
+},
+{
+"word": "default,",
+"start": 17.06,
+"end": 17.42
+},
+{
+"word": "the",
+"start": 17.76,
+"end": 17.96
+},
+{
+"word": "app",
+"start": 17.96,
+"end": 18.16
+},
+{
+"word": "shows",
+"start": 18.16,
+"end": 18.44
+},
+{
+"word": "all",
+"start": 18.44,
+"end": 18.82
+},
+{
+"word": "of",
+"start": 18.82,
+"end": 18.94
+},
+{
+"word": "them",
+"start": 18.94,
+"end": 19.08
+},
+{
+"word": "at",
+"start": 19.08,
+"end": 19.24
+},
+{
+"word": "checkout.",
+"start": 19.24,
+"end": 19.56
+},
+{
+"word": "To",
+"start": 20.06,
+"end": 20.22
+},
+{
+"word": "show",
+"start": 20.22,
+"end": 20.44
+},
+{
+"word": "only",
+"start": 20.44,
+"end": 20.84
+},
+{
+"word": "the",
+"start": 20.84,
+"end": 21.0
+},
+{
+"word": "ones",
+"start": 21.0,
+"end": 21.18
+},
+{
+"word": "you",
+"start": 21.18,
+"end": 21.34
+},
+{
+"word": "prefer,",
+"start": 21.34,
+"end": 21.7
+},
+{
+"word": "go",
+"start": 22.06,
+"end": 22.24
+},
+{
+"word": "to",
+"start": 22.24,
+"end": 22.44
+},
+{
+"word": "Rate",
+"start": 22.44,
+"end": 22.6
+},
+{
+"word": "Automation",
+"start": 22.6,
+"end": 23.26
+},
+{
+"word": "under",
+"start": 23.26,
+"end": 23.52
+},
+{
+"word": "Shipping",
+"start": 23.52,
+"end": 23.76
+},
+{
+"word": "Rates,",
+"start": 23.76,
+"end": 24.08
+}
+]

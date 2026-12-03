@@ -78,7 +78,13 @@ the last anchor. Use it whenever the narration describes the actions in the clip
 ```
 An opaque box (source-pixel `size`, `pad_x`) with optional text and app icon. Use it for demo data over
 personal details on still screens (preferred to blur) and for wrong labels. Box the inside of an input,
-not its border, and match the page background (a dimmed page is `#7f7f7f`).
+not its border, and match the page background (a dimmed page is `#7f7f7f`). When the box is the whole field
+(border and padding included), `inset: n` or `inset: [x, y]` shrinks the cover by that many source pixels per side.
+On a clip, `from:` / `to:` (source seconds) limit a patch in time, also on a time-bound box (the patch shows where
+both overlap): one entry per phase when the page dims, a field greys out or a row is hovered. Clips whose
+background changes: `python3 tools/auto_patch.py <clip> --rect x,y,w,h --text "..." --from a --to b` samples the
+clip and prints one patch line per phase with its background and text colour (REVIEW_LESSONS A#19). A box recorded
+in a clip's first 0.5 s counts from 0 (capture latency), so a clip held on its first frame is patched too.
 
 ### Box names (`zoom`, `highlights.target`, `blur`)
 Resolved from `capture/<source>.boxes.json`, written by the Playwright capture flows:

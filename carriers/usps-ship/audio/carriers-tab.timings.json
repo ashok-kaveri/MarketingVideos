@@ -1,0 +1,82 @@
+[
+{
+"word": "Next,",
+"start": 0.0,
+"end": 0.42
+},
+{
+"word": "let's",
+"start": 0.64,
+"end": 0.9
+},
+{
+"word": "connect",
+"start": 0.9,
+"end": 1.16
+},
+{
+"word": "your",
+"start": 1.16,
+"end": 1.38
+},
+{
+"word": "USPS",
+"start": 1.38,
+"end": 2.04
+},
+{
+"word": "account.",
+"start": 2.04,
+"end": 2.66
+},
+{
+"word": "Open",
+"start": 3.44,
+"end": 3.66
+},
+{
+"word": "the",
+"start": 3.66,
+"end": 3.86
+},
+{
+"word": "app's",
+"start": 3.86,
+"end": 4.08
+},
+{
+"word": "menu,",
+"start": 4.08,
+"end": 4.38
+},
+{
+"word": "and",
+"start": 4.74,
+"end": 4.92
+},
+{
+"word": "under",
+"start": 4.92,
+"end": 5.14
+},
+{
+"word": "Settings,",
+"start": 5.14,
+"end": 5.46
+},
+{
+"word": "go",
+"start": 5.72,
+"end": 5.82
+},
+{
+"word": "to",
+"start": 5.82,
+"end": 6.02
+},
+{
+"word": "Carriers,",
+"start": 6.02,
+"end": 6.46
+}
+]

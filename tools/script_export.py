@@ -58,7 +58,8 @@ def main():
     stem = f'{name.replace(" ", "_")}_script_v{a.version}'
     out = os.path.join(cdir, 'review'); os.makedirs(out, exist_ok=True)
     txt = os.path.join(out, stem + '.txt')
-    open(txt, 'w', encoding='utf8').write(f'{name.upper()} SHIPPING SETUP ON SHOPIFY:\n\n' + '\n'.join(paras) + '\n')
+    brand = re.sub(r'\s+(Ship|Shipping)$', '', name)   # "Amazon Shipping" / "USPS Ship" -> not "... SHIPPING SHIPPING"
+    open(txt, 'w', encoding='utf8').write(f'{brand.upper()} SHIPPING SETUP ON SHOPIFY:\n\n' + '\n'.join(paras) + '\n')
     sub = ' · '.join(x for x in ['PH MultiCarrier Shipping Label', f'Draft v{a.version}', a.note,
                                  f'about {int(mins)}:{int(mins % 1 * 60):02d} of narration'] if x)
     page = os.path.join(out, f'{a.code}_script_v{a.version}_prose.html')

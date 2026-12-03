@@ -24,3 +24,4 @@ PH MultiCarrier Shipping Label app.
 | UPS sample (pipeline demo, QA store) | ✅ | ✅ sample (approved UPS lines) | ✅ | ✅ automated 4K (capture/flows/ups-sample.flow.ts) | ✅ Kokoro af_heart | draft_v2 (1:29) | — |
 | Amazon Shipping sample (pipeline demo, QA store) | ✅ (KB-backed) | ✅ sample | ✅ | ✅ automated 4K (shared labels tour) | ✅ Kokoro af_heart | draft_v2 (1:27) | — |
 | Amazon Shipping (full video) | ✅ KB-backed | 📝 v4 (self-review fixes, common blocks) | ✅ | ✅ automated 4K, QA store (sign-in + Pickup Slot cards pending) | ✅ Kokoro af_heart | draft_v5 (5:53) | — |
+| USPS Ship | ✅ code + KB | ✅ v1 approved | ✅ 01–27 (QA store; checkout + sign-in pending) | ✅ synced | ✅ Kokoro af_heart | draft_v2 (6:32) + 4K final | — |

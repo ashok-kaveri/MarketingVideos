@@ -1,0 +1,162 @@
+[
+{
+"word": "click",
+"start": 0.23,
+"end": 0.49
+},
+{
+"word": "Edit",
+"start": 0.49,
+"end": 0.71
+},
+{
+"word": "on",
+"start": 0.71,
+"end": 1.01
+},
+{
+"word": "the",
+"start": 1.01,
+"end": 1.13
+},
+{
+"word": "USPS",
+"start": 1.13,
+"end": 1.89
+},
+{
+"word": "Ship",
+"start": 1.89,
+"end": 2.39
+},
+{
+"word": "rule,",
+"start": 2.39,
+"end": 2.63
+},
+{
+"word": "and",
+"start": 2.63,
+"end": 3.13
+},
+{
+"word": "choose",
+"start": 3.13,
+"end": 3.39
+},
+{
+"word": "your",
+"start": 3.39,
+"end": 3.59
+},
+{
+"word": "services",
+"start": 3.59,
+"end": 3.99
+},
+{
+"word": "under",
+"start": 3.99,
+"end": 4.33
+},
+{
+"word": "Action",
+"start": 4.33,
+"end": 4.71
+},
+{
+"word": "Details.",
+"start": 4.71,
+"end": 5.07
+},
+{
+"word": "You",
+"start": 5.97,
+"end": 6.09
+},
+{
+"word": "can",
+"start": 6.09,
+"end": 6.21
+},
+{
+"word": "also",
+"start": 6.21,
+"end": 6.47
+},
+{
+"word": "add",
+"start": 6.47,
+"end": 6.83
+},
+{
+"word": "conditions,",
+"start": 6.83,
+"end": 7.31
+},
+{
+"word": "such",
+"start": 7.79,
+"end": 7.91
+},
+{
+"word": "as",
+"start": 7.91,
+"end": 8.09
+},
+{
+"word": "shipping",
+"start": 8.09,
+"end": 8.29
+},
+{
+"word": "zone,",
+"start": 8.29,
+"end": 8.65
+},
+{
+"word": "cart",
+"start": 9.19,
+"end": 9.25
+},
+{
+"word": "total",
+"start": 9.25,
+"end": 9.55
+},
+{
+"word": "or",
+"start": 9.85,
+"end": 9.89
+},
+{
+"word": "order",
+"start": 9.89,
+"end": 10.15
+},
+{
+"word": "weight.",
+"start": 10.15,
+"end": 10.43
+},
+{
+"word": "Then",
+"start": 11.15,
+"end": 11.25
+},
+{
+"word": "click",
+"start": 11.25,
+"end": 11.57
+},
+{
+"word": "Update",
+"start": 11.57,
+"end": 11.95
+},
+{
+"word": "Rule.",
+"start": 11.95,
+"end": 12.19
+}
+]

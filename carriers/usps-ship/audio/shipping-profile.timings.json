@@ -1,0 +1,187 @@
+[
+{
+"word": "To",
+"start": 0.0,
+"end": 0.16
+},
+{
+"word": "show",
+"start": 0.16,
+"end": 0.42
+},
+{
+"word": "live",
+"start": 0.42,
+"end": 0.74
+},
+{
+"word": "USPS",
+"start": 0.74,
+"end": 1.46
+},
+{
+"word": "Ship",
+"start": 1.46,
+"end": 2.1
+},
+{
+"word": "rates",
+"start": 2.1,
+"end": 2.38
+},
+{
+"word": "at",
+"start": 2.38,
+"end": 2.56
+},
+{
+"word": "checkout,",
+"start": 2.56,
+"end": 2.98
+},
+{
+"word": "add",
+"start": 3.54,
+"end": 3.56
+},
+{
+"word": "the",
+"start": 3.56,
+"end": 3.7
+},
+{
+"word": "app",
+"start": 3.7,
+"end": 3.88
+},
+{
+"word": "to",
+"start": 3.88,
+"end": 4.06
+},
+{
+"word": "your",
+"start": 4.06,
+"end": 4.18
+},
+{
+"word": "Shopify",
+"start": 4.18,
+"end": 4.66
+},
+{
+"word": "shipping",
+"start": 4.66,
+"end": 4.98
+},
+{
+"word": "profile.",
+"start": 4.98,
+"end": 5.52
+},
+{
+"word": "In",
+"start": 6.24,
+"end": 6.36
+},
+{
+"word": "Shopify,",
+"start": 6.36,
+"end": 6.98
+},
+{
+"word": "go",
+"start": 7.3,
+"end": 7.5
+},
+{
+"word": "to",
+"start": 7.5,
+"end": 7.68
+},
+{
+"word": "Settings,",
+"start": 7.68,
+"end": 8.0
+},
+{
+"word": "Shipping",
+"start": 8.66,
+"end": 8.66
+},
+{
+"word": "and",
+"start": 8.66,
+"end": 8.94
+},
+{
+"word": "delivery,",
+"start": 8.94,
+"end": 9.24
+},
+{
+"word": "and",
+"start": 9.64,
+"end": 9.7
+},
+{
+"word": "open",
+"start": 9.7,
+"end": 10.04
+},
+{
+"word": "your",
+"start": 10.04,
+"end": 10.24
+},
+{
+"word": "shipping",
+"start": 10.24,
+"end": 10.5
+},
+{
+"word": "profile.",
+"start": 10.5,
+"end": 11.06
+},
+{
+"word": "Under",
+"start": 11.74,
+"end": 11.94
+},
+{
+"word": "your",
+"start": 11.94,
+"end": 12.12
+},
+{
+"word": "shipping",
+"start": 12.12,
+"end": 12.38
+},
+{
+"word": "zone,",
+"start": 12.38,
+"end": 12.74
+},
+{
+"word": "click",
+"start": 13.02,
+"end": 13.22
+},
+{
+"word": "Add",
+"start": 13.22,
+"end": 13.52
+},
+{
+"word": "shipping",
+"start": 13.52,
+"end": 13.78
+},
+{
+"word": "option.",
+"start": 13.78,
+"end": 14.1
+}
+]

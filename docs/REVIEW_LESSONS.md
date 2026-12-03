@@ -120,6 +120,23 @@ Found before marketing saw the draft; same kinds of notes as §9, so they are ru
 | A capture shows only the demo data the voice is about: zoom to the product row named, cover store names (sidebar store switcher, Store column). | shots patches; capture boxes `demo.order_store` on order pages (A#16) |
 | A capture with a carrier API error on screen (QuotaExceeded, rates missing) is never used: check the clip's frames before building, re-take after the quota resets. | QA (A#17) |
 
+## 11. USPS Ship draft v2 self-review (2026-12-03)
+| Rule | How |
+|---|---|
+| The account the store's active rules use is the one the video shows. Read the Rate Automation and Setup rule **lists** (one rule may hold the carrier) before capturing; a QA store's account nickname ("USPS Ship Manual") is painted with the carrier's name everywhere it shows (order page, grids, batch, pickup, manifest, tracking). | `capture/flows/rules-switch.flow.ts` (report only by default); shots patches (A#18) |
+| A patch over a clip follows the page: one colour per phase (normal / dimmed while saving / greyed once disabled / hovered row). Generate the lines with `tools/auto_patch.py` instead of guessing a colour; check the stills at each phase. | `tools/auto_patch.py`; patch `from`/`to` (A#19) |
+| A patch never slides: a scroll in a patched clip is `video.cut` (the jump is shorter than the slide), and patches are split at the cut. | shots (A#19) |
+| Test-mode carrier results that read as failures (USPS pickup FAILURE + RETRY) are covered, and the cover is listed in the report so marketing knows the Status column is blank on purpose. | shots patches; report (A#17) |
+| Shopify's own pages name the app too (timeline "QA-MultiCarrier Shipping Label sent…", the dialog's "Not delivered" badge): patch them with the PH name and icon. | shots patches (hard rule: app name) |
+| Clip tails after the last spoken step are trimmed (a pickup clip ran 12 s on a static table). | shots `video.trim`; build-props scene length vs voice |
+
+## 12. Amazon draft v5 marketing review (2026-12-03)
+| Rule | How |
+|---|---|
+| When the voice names a menu path ("Automation, under Setup"), the clip starts in the app menu with that item boxed, then clicks it. Never open straight on the resulting page and box something else (Automation Rules was boxed instead of the menu item). | capture: rule clips start with `menuTo()` + `clip.box('menu.*')`; shots highlight `menu.*` (A#20) |
+| Each menu screen appears once. When a later scene names the same menu item again (Rate Automation for the India line), show the page it opens, not the menu a second time. | shots: second mention uses the page (A#21) |
+| No placeholder cards in a draft for marketing: if a screen the script names does not exist on the store, drop the section (and its narration) and list it in the report, instead of a text card (Pickup Slot). | script + shots; report (A#22) |
+
 ## Not automated yet (do by hand, or build when it repeats)
 - Carrier logo files: `brand/logos/<carrier>.png` must be added per carrier (none in the repo yet).
 - Choosing an order that really reached Delivered depends on the store's history; the capture only finds it.

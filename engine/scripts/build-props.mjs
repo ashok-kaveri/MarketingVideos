@@ -230,6 +230,7 @@ function narration(id) {
 function buildBlock(spec, sceneId, nar, sceneFramesFn) {
   const { media, map } = loadMedia(spec.source, spec.video, (p) => nar.at(p, sceneId));
   const boxes = loadBoxes(spec.source, media);
+  const toEnd = (f) => (media.videoFrames && f >= media.videoFrames - 1 ? undefined : f);
   const resolve = (t) => {
     if (Array.isArray(t) && typeof t[0] === 'number') return [{ rect: t }];
     const optional = typeof t === 'string' && t.endsWith('?');
@@ -239,7 +240,13 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
       if (!optional) (PLACEHOLDERS || media.placeholder ? warn : err)(`${sceneId}: box "${name}" not in ${spec.source}.boxes.json`);
       return [];
     }
-    return hit.map((h) => ({ rect: h.rect, srcFrom: h.from, from: h.from !== undefined ? map(h.from) : undefined, to: h.to !== undefined ? map(h.to, true) : undefined }));
+    // a box recorded in the clip's first half second was on screen from the start (capture latency): a clip held on its
+    // first frame until the first sync anchor would otherwise show that frame unpatched (QA app name in the sidebar)
+    return hit.map((h, i) => ({ rect: h.rect, srcFrom: h.from,
+      from: h.from !== undefined ? (i === 0 && h.from <= 0.5 ? 0 : map(h.from)) : undefined,
+      // a box that lasts to the clip's end stays through the held last frame (scene longer than the clip): otherwise the
+      // unpatched last frame shows for the rest of the narration (USPS review: QA app name back at the end of a scene)
+      to: h.to !== undefined ? toEnd(map(h.to, true)) : undefined }));
   };
   const total = sceneFramesFn(media);
   const frameOf = (phrase) => sec(nar.at(phrase, sceneId));
@@ -303,11 +310,24 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
   }
 
   // patches: opaque covers with optional text/icon, e.g. app name in the title bar
+  // inset: n | [x, y] shrinks the covered rect on each side (a box around a field is often taller than its text)
+  const insetRect = (rect, inset) => {
+    if (!inset) return rect;
+    const [ix, iy] = Array.isArray(inset) ? inset : [inset, inset];
+    return [rect[0] + ix, rect[1] + iy, Math.max(1, rect[2] - 2 * ix), Math.max(1, rect[3] - 2 * iy)];
+  };
+  // an inline-rect patch may carry its own source-time window (`from`/`to`, seconds in the capture)
+  // patch from/to (source seconds) limit a patch in time, also on a time-bound box (intersection): e.g. one colour
+  // while the page is dimmed and another once the fields are disabled
+  const pFrom = (p) => (p.from !== undefined && media.segments ? map(p.from) : 0);
+  const pTo = (p) => (p.to !== undefined && media.segments ? (toEnd(map(p.to, true)) ?? total) : total);
   const patches = (spec.patches ?? []).flatMap((p) => resolve(p.target).map((r) => ({
-    rect: r.rect, from: r.from ?? 0, to: r.to ?? total,
+    rect: insetRect(r.rect, p.inset),
+    from: Math.max(r.from ?? 0, pFrom(p)),
+    to: Math.min(r.to ?? total, pTo(p)),
     bg: p.bg ?? '#ffffff', text: p.text, color: p.color ?? '#303030', size: p.size, weight: p.weight ?? 500, padX: p.pad_x, align: p.align,
     icon: p.icon ? assets.appIcon : undefined,
-  })));
+  }))).filter((p) => p.to > p.from);
   if ((spec.patches ?? []).some((p) => p.icon) && !assets.appIcon) warn(`${sceneId}: patch wants icon but brand/icons/ph_app_icon.png is missing`);
 
   const blurs = (spec.blur ?? []).flatMap((t) => resolve(t).map((r) => ({ rect: r.rect, from: r.from ?? 0, to: r.to ?? total })));

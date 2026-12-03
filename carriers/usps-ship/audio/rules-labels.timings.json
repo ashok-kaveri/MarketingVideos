@@ -1,0 +1,187 @@
+[
+{
+"word": "Automation,",
+"start": 0.0,
+"end": 0.7
+},
+{
+"word": "under",
+"start": 0.8,
+"end": 1.06
+},
+{
+"word": "Setup,",
+"start": 1.06,
+"end": 1.36
+},
+{
+"word": "decides",
+"start": 1.72,
+"end": 2.14
+},
+{
+"word": "the",
+"start": 2.14,
+"end": 2.4
+},
+{
+"word": "USPS",
+"start": 2.4,
+"end": 3.08
+},
+{
+"word": "Ship",
+"start": 3.08,
+"end": 3.58
+},
+{
+"word": "service",
+"start": 3.58,
+"end": 4.06
+},
+{
+"word": "used",
+"start": 4.06,
+"end": 4.6
+},
+{
+"word": "when",
+"start": 4.6,
+"end": 4.84
+},
+{
+"word": "you",
+"start": 4.84,
+"end": 5.0
+},
+{
+"word": "generate",
+"start": 5.0,
+"end": 5.38
+},
+{
+"word": "labels.",
+"start": 5.38,
+"end": 5.76
+},
+{
+"word": "Click",
+"start": 6.62,
+"end": 6.76
+},
+{
+"word": "Edit",
+"start": 6.76,
+"end": 6.98
+},
+{
+"word": "on",
+"start": 6.98,
+"end": 7.32
+},
+{
+"word": "the",
+"start": 7.32,
+"end": 7.44
+},
+{
+"word": "USPS",
+"start": 7.44,
+"end": 8.08
+},
+{
+"word": "Ship",
+"start": 8.08,
+"end": 8.66
+},
+{
+"word": "rule,",
+"start": 8.66,
+"end": 8.9
+},
+{
+"word": "and",
+"start": 8.9,
+"end": 9.36
+},
+{
+"word": "choose",
+"start": 9.36,
+"end": 9.6
+},
+{
+"word": "the",
+"start": 9.6,
+"end": 9.82
+},
+{
+"word": "service",
+"start": 9.82,
+"end": 10.1
+},
+{
+"word": "under",
+"start": 10.1,
+"end": 10.42
+},
+{
+"word": "Action",
+"start": 10.42,
+"end": 10.84
+},
+{
+"word": "Details.",
+"start": 10.84,
+"end": 11.18
+},
+{
+"word": "You",
+"start": 11.98,
+"end": 12.1
+},
+{
+"word": "can",
+"start": 12.1,
+"end": 12.22
+},
+{
+"word": "add",
+"start": 12.22,
+"end": 12.48
+},
+{
+"word": "conditions",
+"start": 12.48,
+"end": 12.84
+},
+{
+"word": "here",
+"start": 12.84,
+"end": 13.22
+},
+{
+"word": "too,",
+"start": 13.22,
+"end": 13.56
+},
+{
+"word": "then",
+"start": 13.9,
+"end": 14.1
+},
+{
+"word": "click",
+"start": 14.1,
+"end": 14.4
+},
+{
+"word": "Update",
+"start": 14.4,
+"end": 14.74
+},
+{
+"word": "Rule.",
+"start": 14.74,
+"end": 15.02
+}
+]

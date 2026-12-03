@@ -1,0 +1,82 @@
+[
+{
+"word": "then",
+"start": 0.22,
+"end": 0.36
+},
+{
+"word": "select",
+"start": 0.36,
+"end": 0.74
+},
+{
+"word": "USPS",
+"start": 0.74,
+"end": 1.46
+},
+{
+"word": "Ship",
+"start": 1.46,
+"end": 2.04
+},
+{
+"word": "and",
+"start": 2.04,
+"end": 2.36
+},
+{
+"word": "click",
+"start": 2.36,
+"end": 2.6
+},
+{
+"word": "Add",
+"start": 2.6,
+"end": 2.82
+},
+{
+"word": "Account.",
+"start": 2.82,
+"end": 3.12
+},
+{
+"word": "On",
+"start": 3.88,
+"end": 4.02
+},
+{
+"word": "Set",
+"start": 4.02,
+"end": 4.15
+},
+{
+"word": "Up",
+"start": 4.15,
+"end": 4.28
+},
+{
+"word": "USPS",
+"start": 4.28,
+"end": 5.1
+},
+{
+"word": "Ship",
+"start": 5.1,
+"end": 5.54
+},
+{
+"word": "Account,",
+"start": 5.54,
+"end": 5.9
+},
+{
+"word": "click",
+"start": 6.28,
+"end": 6.46
+},
+{
+"word": "Login.",
+"start": 6.46,
+"end": 6.68
+}
+]

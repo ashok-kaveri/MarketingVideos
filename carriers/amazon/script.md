@@ -29,9 +29,6 @@ You'll be taken to Amazon's sign-in page. Sign in with your Amazon Shipping emai
 ## amazon-connected
 The app shows Connected To Your Amazon Shipping Account, and your Amazon Shipping account number is added for you.
 
-## amazon-pickup-slot
-Now, choose your preferred Pickup Slot. Every time you create a label, the app automatically schedules an Amazon pickup in the slot you've selected, so there's nothing extra to book.
-
 ## packaging-menu
 Before your rates go live at checkout, let's set up a few essentials, starting with packaging.
 
