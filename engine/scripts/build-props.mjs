@@ -258,7 +258,8 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
   zNorm.forEach((z, i) => {
     const r = resolve(z.target)[0];
     if (!r) return;
-    const from = z.on ? frameOf(z.on) : i === 0 ? sec(0.4) : null;
+    // General rule: every scene starts full screen, so the first zoom never starts before 0.4 s.
+    const from = z.on ? (i === 0 ? Math.max(sec(0.4), frameOf(z.on)) : frameOf(z.on)) : i === 0 ? sec(0.4) : null;
     if (from === null) { err(`${sceneId}: zoom #${i + 1} needs "on:" (only the first zoom may omit it)`); return; }
     zooms.push({ rect: r.rect, from, toSpec: z.until });
     // The camera never zooms below theme.motion.zoomMin (1.3): a wider/taller rect is shown centred and its edges cut
@@ -304,8 +305,14 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
         from = Math.max(from, z.from + Z + 2);
         to = Math.min(to, chained ? z.to : z.to - Z);
       }
+      else {
+        // A box shown full screen ends before the next zoom starts moving: never a highlight while zooming.
+        const next = zooms.find((zz) => zz.from > from && zz.from < to);
+        if (next) to = next.from;
+      }
       if (to - from < 6) { warn(`${sceneId}: highlight "${h.target}" squeezed to nothing by zoom timing — check on/until`); continue; }
-      highlights.push({ rect: r.rect, from, to });
+      if (h.shape && !['rect', 'circle'].includes(h.shape)) err(`${sceneId}: highlight "${h.target}" shape must be rect or circle`);
+      highlights.push({ rect: r.rect, from, to, ...(h.shape === 'circle' ? { shape: 'circle' } : {}) });
     }
   }
 
@@ -327,7 +334,9 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
     to: Math.min(r.to ?? total, pTo(p)),
     bg: p.bg ?? '#ffffff', text: p.text, color: p.color ?? '#303030', size: p.size, weight: p.weight ?? 500, padX: p.pad_x, align: p.align,
     icon: p.icon ? assets.appIcon : undefined,
+    image: p.image ? asset(p.image) : undefined,   // e.g. brand/icons/ph_app_name.png: marketing's official name + icon image
   }))).filter((p) => p.to > p.from);
+  for (const p of spec.patches ?? []) if (p.image && !asset(p.image)) warn(`${sceneId}: patch image ${p.image} is missing (official name image from marketing)`);
   if ((spec.patches ?? []).some((p) => p.icon) && !assets.appIcon) warn(`${sceneId}: patch wants icon but brand/icons/ph_app_icon.png is missing`);
 
   const blurs = (spec.blur ?? []).flatMap((t) => resolve(t).map((r) => ({ rect: r.rect, from: r.from ?? 0, to: r.to ?? total })));

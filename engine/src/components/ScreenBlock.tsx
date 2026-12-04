@@ -100,6 +100,7 @@ export const ScreenBlock: React.FC<{ block: Block; box: Box; radius?: number }> 
             const fs = (p.size ?? p.rect[3] * 0.5) * f.k;
             return (
               <div key={`p${i}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, background: p.bg, display: 'flex', alignItems: 'center', justifyContent: p.align === 'center' ? 'center' : 'flex-start', gap: fs * 0.55, paddingLeft: (p.padX ?? 0) * f.k, overflow: 'hidden', whiteSpace: 'nowrap', boxSizing: 'border-box' }}>
+                {p.image && <Img src={staticFile(p.image)} style={{ height: (p.size ? p.size * 1.45 : p.rect[3] * 0.8) * f.k, width: 'auto', maxWidth: '100%', objectFit: 'contain', flex: 'none' }} />}
                 {p.icon && <Img src={staticFile(p.icon)} style={{ height: fs * 1.45, width: fs * 1.45, borderRadius: fs * 0.3, flex: 'none' }} />}
                 {p.text && <span style={{ fontFamily: patchFont, fontSize: fs, fontWeight: p.weight, color: p.color, overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.text}</span>}
               </div>
@@ -122,8 +123,12 @@ export const ScreenBlock: React.FC<{ block: Block; box: Box; radius?: number }> 
       {block.highlights
         .filter((hl) => frame >= hl.from && frame < hl.to)
         .map((hl, i) => {
-          const [x, y, w, h] = toBox(hl.rect, f);
+          let [x, y, w, h] = toBox(hl.rect, f);
           const pad = motion.highlightPad;
+          if (hl.shape === 'circle') {   // a circle around the target's centre, diameter = its longer side
+            const d = Math.max(w, h);
+            x += (w - d) / 2; y += (h - d) / 2; w = d; h = d;
+          }
           const p = interpolate(frame - hl.from, [0, motion.highlightIn], [0, 1], { extrapolateRight: 'clamp' });
           const sx = cam.tx + (x - pad) * cam.s;
           const sy = cam.ty + (y - pad) * cam.s;
@@ -132,7 +137,7 @@ export const ScreenBlock: React.FC<{ block: Block; box: Box; radius?: number }> 
               key={i}
               style={{
                 position: 'absolute', left: sx, top: sy, width: (w + 2 * pad) * cam.s, height: (h + 2 * pad) * cam.s,
-                border: `${motion.highlightStroke}px solid ${color.accent}`, borderRadius: motion.highlightRadius,
+                border: `${motion.highlightStroke}px solid ${color.accent}`, borderRadius: hl.shape === 'circle' ? '50%' : motion.highlightRadius,
                 boxShadow: `0 0 12px rgba(0,211,232,0.35)`, opacity: p, transform: `scale(${1.04 - 0.04 * p})`,
               }}
             />

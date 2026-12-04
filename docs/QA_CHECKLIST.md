@@ -23,6 +23,11 @@ Every item traces back to a review note: see `docs/REVIEW_LESSONS.md` (`#n` belo
 - [ ] No opening hook: the video starts on "In this video" (#21)
 - [ ] Only the live app under Apps in the Shopify sidebar (#16)
 - [ ] One highlight colour; no highlight while zooming; no ripples/tags
+- [ ] ✅auto Every scene opens full screen; each zoom goes in, holds, comes back out (first zoom never before 0.4 s)
+- [ ] Carrier logo only on scenes where the voice names the carrier, Shopify logo only where it names Shopify
+- [ ] Logos are the official files in `brand/logos/` (latest from the brand pack), not the drawn stand-ins
+- [ ] App name and icon everywhere = the official name image, never the QA name/icon
+- [ ] Voiceover regenerated in af_heart from the final approved script (`tools/tts.py`), no old takes
 - [ ] Chapter pill text matches the chapter
 
 ## Privacy

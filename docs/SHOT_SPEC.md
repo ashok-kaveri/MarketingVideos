@@ -36,6 +36,7 @@ scenes:
       - target: menu.shop_location
         on: "shipping origin"   # appear when this phrase is spoken (default: when zoom holds)
         until: scene_end        # or another phrase; default scene_end
+        shape: circle           # optional: rect (default, rounded) or circle (round icons, toggles, badges)
     blur: [form.phone, form.address]
     shopify_logo: false         # default: true on title/recap/app_card/support_card, false elsewhere
     carrier_logo: false         # same defaults; set true on e.g. the connect-account screen (REVIEW_LESSONS #33)
@@ -76,6 +77,7 @@ the last anchor. Use it whenever the narration describes the actions in the clip
       - { target: demo.email, text: orders@yourstore.com, bg: "#ffffff", color: "#000000", size: 28, weight: 400, pad_x: 12 }
       - { target: mail.button, text: Track your order, bg: "#4f34e2", color: "#fff", size: 30, align: center }
 ```
+`image: brand/icons/ph_app_name.png` draws an image (marketing's official app name + icon) instead of `text`/`icon`, height from `size` or 80% of the box.
 An opaque box (source-pixel `size`, `pad_x`) with optional text and app icon. Use it for demo data over
 personal details on still screens (preferred to blur) and for wrong labels. Box the inside of an input,
 not its border, and match the page background (a dimmed page is `#7f7f7f`). When the box is the whole field

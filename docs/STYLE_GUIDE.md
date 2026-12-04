@@ -3,6 +3,20 @@
 Measured from the approved UPS reference video (`reference/ups/reference_final.mp4`).
 All sizes are in the 1920x1080 design space; the final render doubles them (4K).
 
+## General rules (marketing, every video unless a carrier's notes say otherwise)
+From marketing's instructions for PostNord (`reference/PostNord_Instruction.rtf`); they apply to every carrier.
+| Rule | How it is met |
+|---|---|
+| Every scene starts full screen; zooms go in, hold, come out smoothly | engine: first zoom starts at 0.4 s at the earliest; 0.6 s ease-in-out zoom in and out (Motion) |
+| No label tags, no click ripples | engine has none; never add them |
+| "QA-MultiCarrier Shipping Label" + old icon replaced everywhere by **PH MultiCarrier Shipping Label** + official icon | capture in the production app; on a QA store, a `patches:` entry with the official name image (`brand/icons/ph_app_name.png`, from marketing's `PH_Multi_Carrier_Shipping_Label_name(for entire video).png`) |
+| PluginHive logo top-right throughout; Shopify logo only where Shopify is mentioned | engine draws PluginHive on every scene; `shopify_logo: true` only on scenes whose narration names Shopify |
+| Carrier logo only where the carrier is mentioned, latest official logo from the brand pack | `brand/logos/<carrier>.png` from marketing's brand pack (never a logo found online); `carrier_logo: true` only where the narration names the carrier |
+| Narration: full voiceover regenerated from the final script in the `af_heart` voice | `carrier.yaml voice: af_heart`; re-run `tools/tts.py <c>` after every script change |
+| Captures marked (old) reuse another carrier's video where the app screen is the same | copy that scene's `shots.yaml` entry with its edit, blur, patches and zoom unchanged |
+| One highlight colour (PluginHive teal `--accent`); shape rectangle, square or circle to suit the element | `highlights:` default rounded rectangle (a square target gives a square), `shape: circle` for round elements |
+| With a zoom, highlights only once the zoom holds, never while zooming in or out | engine: a box inside a zoom waits for the zoom to hold and ends before it zooms out; a full-screen box ends when the next zoom starts |
+
 ## Canvas
 | Item | Value |
 |---|---|
