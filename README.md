@@ -23,5 +23,5 @@ PH MultiCarrier Shipping Label app.
 | UPS (reference, done by marketing) | ✅ | ✅ (marketing) | ✅ | ⏳ raw files needed | ⏳ voice TBD | layout preview ✅ | — |
 | UPS sample (pipeline demo, QA store) | ✅ | ✅ sample (approved UPS lines) | ✅ | ✅ automated 4K (capture/flows/ups-sample.flow.ts) | ✅ Kokoro af_heart | draft_v2 (1:29) | — |
 | Amazon Shipping sample (pipeline demo, QA store) | ✅ (KB-backed) | ✅ sample | ✅ | ✅ automated 4K (shared labels tour) | ✅ Kokoro af_heart | draft_v2 (1:27) | — |
-| Amazon Shipping (full video) | ✅ KB-backed | 📝 v4 (self-review fixes, common blocks) | ✅ | ✅ automated 4K, QA store (sign-in + Pickup Slot cards pending) | ✅ Kokoro af_heart | draft_v5 (5:53) | — |
-| USPS Ship | ✅ code + KB | ✅ v1 approved | ✅ 01–27 (QA store; checkout + sign-in pending) | ✅ synced | ✅ Kokoro af_heart | draft_v2 (6:32) + 4K final | — |
+| Amazon Shipping (full video) | ✅ KB-backed | 📝 v6 (final v1 review fixes) | ✅ official logo | ✅ automated 4K, QA store + hand-recorded Amazon sign-in | ✅ Kokoro af_heart | final_4k_v6 (5:49, v5 review) | — |
+| USPS Ship | ✅ code + KB | ✅ v3 (final v3 review) | ✅ 01–27b (QA store; tracking events = demo data) | ✅ synced | ✅ Kokoro af_heart | final_4k_v4 (6:34, v3 review + next order) | — |

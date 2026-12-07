@@ -11,7 +11,7 @@ export interface Media {
 }
 export interface TimedRect { rect: Rect; from: number; to: number } // frames, scene-relative
 /** Opaque cover painted over the capture (e.g. replace a wrong app name). Rect in source pixels, frames scene-relative. */
-export interface Patch extends TimedRect { bg: string; text?: string; color?: string; size?: number; weight?: number; icon?: string; image?: string; padX?: number; align?: 'left' | 'center' }
+export interface Patch extends TimedRect { bg: string; text?: string; color?: string; size?: number; weight?: number; icon?: string; image?: string; radius?: number; noCheck?: boolean; padX?: number; align?: 'left' | 'center' }
 export interface Block {
   media: Media;
   patches?: Patch[];

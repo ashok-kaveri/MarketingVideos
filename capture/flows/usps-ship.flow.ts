@@ -14,7 +14,7 @@ import TrackingPage from '@pages/orders/trackingPage';
 import ShopifyCheckoutPage from '@pages/shopifyUI/shopifyCheckoutPage';
 import PackagingSettingsPage from '@pages/orders/shipping/packaging';
 import { test, app, type Capture } from './fixtures';
-import { qaBoxes, startClip, tidy } from './common/labels-tour';
+import { nextOrderClip, qaBoxes, startClip, tidy } from './common/labels-tour';
 import type { Rect } from './lib';
 
 const APP_STORE_URL = 'https://apps.shopify.com/multi-carrier-shipping-label'; // production listing (KB link)
@@ -300,7 +300,15 @@ test('13 product dimensions', async ({ cap }) => {
   await f.getByRole('heading', { name: 'All Products' }).waitFor({ timeout: 20_000 });
   await wait(cap.page, 2500);
   const row = f.getByRole('row', { name: new RegExp(`^${PRODUCT} `) }).first();
-  await row.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  // Marketing (USPS v3 review, A#44): the demo product is the first row under the header, not mid-page between
+  // blanked test products. Hide the other product rows in the page (nothing saved) and show the store as "Your Store".
+  await row.evaluate((keep) => {
+    for (const tr of Array.from(keep.parentElement?.children ?? [])) if (tr !== keep) (tr as HTMLElement).style.display = 'none';
+    for (const td of Array.from(keep.querySelectorAll('td, [role="cell"]'))) if (/^mcsl-automation/i.test(td.textContent?.trim() ?? '')) td.textContent = 'Your Store';
+    window.scrollTo(0, 0);
+    let el: HTMLElement | null = keep as HTMLElement;
+    while (el) { if (el.scrollTop) el.scrollTop = 0; el = el.parentElement; }
+  });
   await wait(cap.page, 1200);
   await shotWithQa(cap, '13_product_dimensions.png', {
     'product.row': row,
@@ -413,7 +421,7 @@ async function uspsRuleIndex(cap: Capture, kind: string, open: () => Promise<voi
     await action.waitFor({ timeout: 20_000 }).catch(() => {});
     await wait(cap.page, 2500);
     const text = await action.locator('xpath=ancestor::*[.//*[contains(@class,"Select")]][1]').innerText().catch(() => '');
-    if (/(^|\n)\s*USPS Ship\s*(\n|$)/.test(text)) { console.log(`${kind}: USPS Ship rule is Edit #${i}`); ruleIdx[kind] = i; return i; }
+    if (/(^|\n)\s*USPS Ship( Manual)?\s*(\n|$)/.test(text)) { console.log(`${kind}: USPS Ship rule is Edit #${i}`); ruleIdx[kind] = i; return i; }
   }
   throw new Error(`${kind}: no rule for the USPS Ship account`);
 }
@@ -424,6 +432,22 @@ const openSetup = (cap: Capture) => async () => {
   await app(cap.page).getByRole('heading', { name: /Automation Rules/i }).first().waitFor({ timeout: 20_000 }).catch(() => {});
   await wait(cap.page, 2500);
 };
+
+/** Marketing (USPS v2 review, A#38): a rules list shows ONE rule. The QA store has many test rules, so hide the other
+ *  rows in the page for the capture (display:none; nothing changes on the store). A rule row without an Edit button
+ *  (a sub-row) goes with the rule row above it. */
+async function onlyRule(edit: Locator) {
+  await edit.evaluate((btn) => {
+    const keep = btn.closest('tr');
+    const body = keep?.parentElement;
+    if (!keep || !body) return;
+    let owner: Element | null = null;
+    for (const tr of Array.from(body.children)) {
+      if (tr.querySelector('button')) owner = tr;
+      if (owner !== keep) (tr as HTMLElement).style.display = 'none';
+    }
+  });
+}
 
 /** "Shipper From Address" in a rule shows a staff-named address (Ashok_US): boxed for a demo patch. */
 async function shipperBox(clip: any, f: FrameLocator) {
@@ -470,6 +494,8 @@ test('15c label rule', async ({ cap }) => {
   const f = app(cap.page);
   const i = await uspsRuleIndex(cap, 'labels', openSetup(cap));
   await openSetup(cap)();
+  await onlyRule(f.getByRole('button', { name: /^Edit$/i }).nth(i));
+  await wait(cap.page, 800);
   const clip = await startClip(cap, '15c_label_rule.mp4');
   const edit = f.getByRole('button', { name: /^Edit$/i }).nth(i);
   const row = edit.locator('xpath=ancestor::tr[1]');
@@ -496,6 +522,8 @@ test('16 rate rule', async ({ cap }) => {
   const f = app(cap.page);
   const i = await uspsRuleIndex(cap, 'rates', openRates(cap));
   await openRates(cap)();
+  await onlyRule(f.getByRole('button', { name: /^Edit$/i }).nth(i));
+  await wait(cap.page, 800);
   const clip = await startClip(cap, '16_rate_rule.mp4');
   const edit = f.getByRole('button', { name: /^Edit$/i }).nth(i);
   await edit.scrollIntoViewIfNeeded().catch(() => {});
@@ -945,5 +973,142 @@ test('27 tracking dashboard (Delivered)', async ({ cap }) => {
     'tracking.status_filter': status,
     'tracking.header?': f.locator('.sticky-header-tracking-table').first(),
     'tracking.table?': f.getByRole('table').first(),
+  });
+});
+
+// ── 27b Tracking: a Delivered shipment and its events (USPS v2 review, A#41) ──────────────────────────────────
+// USPS test mode on the QA store never gets past "Initial", so the app's real Tracking tab and side panel are
+// filled with DEMO data in the page while recording (a MutationObserver rewrites the cells as React renders them,
+// so "Initial" never shows). Layout and wording follow the app's own Delivered view (reference screenshot from the
+// user, 2026-12-07); the events are a demo USPS route (Newark NJ -> New York NY). Nothing is saved on the store.
+const DEMO_EVENTS: [string, string, string, string][] = [
+  ['2026-12-06', '12:09:27', 'Delivered, Front Door/Porch', 'NEW YORK, NY'],
+  ['2026-12-06', '07:41:10', 'Out for Delivery', 'NEW YORK, NY'],
+  ['2026-12-06', '05:58:32', 'Arrived at Post Office', 'NEW YORK, NY'],
+  ['2026-12-05', '21:32:05', 'Departed USPS Regional Facility', 'KEARNY, NJ'],
+  ['2026-12-05', '14:20:47', 'Arrived at USPS Regional Facility', 'KEARNY, NJ'],
+  ['2026-12-04', '18:57:03', 'USPS picked up item', 'NEWARK, NJ'],
+  ['2026-12-04', '12:18:53', 'Shipping Label Created, USPS Awaiting Item', 'NEWARK, NJ'],
+];
+
+async function demoDelivered(f: FrameLocator) {
+  await f.locator('body').evaluate((body, events) => {
+    const swap: [RegExp, string][] = [
+      [/^mcsl-automation-Usps-Ship$/i, 'Your Store'],
+      [/^USPS Ship Manual - Media Mail$/, 'USPS Ship - Priority Mail'],
+      [/^2026-12-05$/, '2026-12-06'],
+    ];
+    const listHtml = events.map(([d, t, what, where]) => `
+      <div style="display:flex;gap:18px;padding:10px 6px 14px 14px;font-size:14px;color:#303030">
+        <div style="width:110px;flex:none"><div style="font-size:15px">${d}</div><div style="font-size:12px;color:#555;margin-top:8px">${t}</div></div>
+        <div style="width:22px;flex:none;position:relative"><span style="position:absolute;left:5px;top:5px;width:10px;height:10px;border-radius:50%;background:#1565c0"></span><span style="position:absolute;left:9px;top:0;bottom:-24px;width:2px;background:#d8d8d8"></span></div>
+        <div><div style="font-size:15px">${what}</div><div style="font-size:12px;color:#555;margin-top:8px">${where}</div></div>
+      </div>`).join('');
+    const fix = () => {
+      for (const p of Array.from(body.querySelectorAll('p[title="Initial"], p'))) {
+        if (p.textContent?.trim() === 'Initial') { p.textContent = 'Delivered'; p.setAttribute('title', 'Delivered'); p.className = p.className.replace('colourOrange', 'colourGreen'); (p as HTMLElement).style.color = '#008000'; }
+      }
+      for (const el of Array.from(body.querySelectorAll('.text, .text *, .table-sub-row div'))) {
+        if (el.children.length) continue;
+        const txt = el.textContent?.trim() ?? '';
+        for (const [re, to] of swap) if (re.test(txt)) { el.textContent = to; el.setAttribute('title', to); }
+      }
+      // sub-row: Last Checkpoint "--" -> the delivery scan
+      for (const row of Array.from(body.querySelectorAll('.table-sub-row'))) {
+        const cells = Array.from(row.querySelectorAll(':scope > div'));
+        const lc = cells[1];
+        if (lc && lc.textContent?.trim() === '--') lc.innerHTML = 'NEW YORK, NY<br>2026-12-06 - 12:09:27';
+      }
+      const cp = body.querySelector('.checkpoints');
+      if (cp && !cp.getAttribute('data-demo')) {
+        cp.setAttribute('data-demo', '1');
+        cp.innerHTML = `<div class="latestCheckpoint"><span>Delivered</span></div><div style="margin-top:14px">${listHtml}</div>`;
+      }
+      const head = body.querySelector('h3.pagename');
+      if (head && head.textContent !== 'Delivered') head.textContent = 'Delivered';
+    };
+    // run once per batch of React updates, and not on our own edits
+    const obs = new MutationObserver(() => { obs.disconnect(); fix(); obs.observe(body, { childList: true, subtree: true }); });
+    fix();
+    obs.observe(body, { childList: true, subtree: true });
+  }, DEMO_EVENTS);
+}
+
+test('27b tracking delivered + events (demo data)', async ({ cap }) => {
+  await cap.openApp();
+  const f = app(cap.page);
+  await new TrackingPage(cap.page).navigateToTrackingPage();
+  await wait(cap.page, 4000);
+  await demoDelivered(f);
+  await wait(cap.page, 1000);
+  const clip = await startClip(cap, '27_tracking_delivered.mp4');
+  await clip.box('tracking.first_status', f.locator('p[title="Delivered"]').first());
+  clip.mark('list');
+  await wait(cap.page, 2500);
+  const plus = f.locator('i.fa.fa-plus').first();
+  await plus.hover();
+  await wait(cap.page, 800);
+  clip.mark('click open row');
+  await plus.click();
+  await wait(cap.page, 2500);
+  const link = f.locator('[class="table-sub-row "] > div > a').first();
+  await clip.box('tracking.sub_row', f.locator('.table-sub-row').first());
+  await link.hover();
+  await wait(cap.page, 1200);
+  clip.mark('click tracking number');
+  await link.click();
+  await f.locator('.checkpoints[data-demo]').waitFor({ timeout: 15_000 });
+  await wait(cap.page, 1200);
+  await clip.box('tracking.panel', f.locator('.right_content_area').first());
+  await clip.box('tracking.delivered', f.locator('.latestCheckpoint').first());
+  await clip.box('tracking.events', f.locator('.checkpoints > div').nth(1));
+  clip.mark('events');
+  await f.locator('.right_header').first().hover().catch(() => {});
+  await wait(cap.page, 5000);
+  await clip.stop();
+});
+
+// ── 19b next order (common block next-order, marketing 2026-12-07) ─────────────────────────────────────────
+// The right arrow opens the next OLDER order. So: two fresh demo orders (older a, newer b), a test-mode label on b,
+// then the clip starts on b (Print Documents) -> arrow -> a (Generate Label). NEXT_ORDERS="#b,#a" reuses a pair.
+test('19b next order', async ({ cap, uploader }) => {
+  test.setTimeout(10 * 60_000);
+  let [b, a] = (process.env.NEXT_ORDERS ?? '').split(',').filter(Boolean);
+  if (!a || !b) {
+    const order = async () => {
+      for (let i = 0; i < 4; i++) {
+        const id = (await uploader.uploadOrder()) as string | null;   // env default address (Tampa): matches the USPS rule; 'domestic' came out as London (A#46)
+        if (id) return id;
+        await new Promise(r => setTimeout(r, 65_000));
+      }
+      throw new Error('could not create a demo order (rate limit)');
+    };
+    a = await order(); b = await order();
+    console.log(`next-order demo orders: labelled ${b}, next ${a}`);
+  }
+  // label b in test mode if it has none yet (US address needed: the env's default/domestic address may be abroad)
+  const grid = new OrderGridPage(cap.page);
+  await grid.navigateToAppAndWaitForOrders([b]);
+  const f = app(cap.page);
+  await f.getByRole('link', { name: b }).first().click();
+  await f.getByText('Order Summary Details').first().waitFor({ timeout: 30_000 });
+  await wait(cap.page, 2500);
+  if (await f.getByRole('button', { name: 'Generate Label', exact: true }).first().isVisible().catch(() => false)) {
+    const summary = new OrderSummaryPage(cap.page);
+    await summary.clickGenerateLabel();
+    await summary.validateLabelSummaryDisplayed();
+    await wait(cap.page, 2000);
+  }
+  // grid: "USPS Ship Manual" -> "USPS Ship" (the account name, as patched elsewhere), and hide the unlabelled
+  // test-run rows without a rule match (red warning icons). DOM only, nothing changes on the store.
+  await nextOrderClip(cap, [b, a], '19b_next_order.mp4', async (g) => {
+    await g.locator('body').evaluate(() => {
+      for (const tr of Array.from(document.querySelectorAll('tbody tr'))) {
+        const cells = Array.from(tr.querySelectorAll('td')).map(td => td.textContent?.trim() ?? '');
+        if (cells.includes('Initial')) (tr as HTMLElement).style.display = 'none';
+      }
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.nodeValue?.includes('USPS Ship Manual')) n.nodeValue = n.nodeValue.replace(/USPS Ship Manual/g, 'USPS Ship');
+    });
   });
 });

@@ -1,137 +1,192 @@
 [
 {
-"word": "Edit",
+"word": "Click",
 "start": 0.0,
-"end": 0.22
+"end": 0.2
 },
 {
 "word": "the",
-"start": 0.22,
-"end": 0.44
+"start": 0.2,
+"end": 0.38
 },
 {
-"word": "shipping",
-"start": 0.44,
-"end": 0.76
+"word": "pencil",
+"start": 0.38,
+"end": 0.66
 },
 {
-"word": "address",
-"start": 0.76,
-"end": 1.12
-},
-{
-"word": "from",
-"start": 1.12,
-"end": 1.4
-},
-{
-"word": "the",
-"start": 1.4,
-"end": 1.6
-},
-{
-"word": "order's",
-"start": 1.6,
-"end": 1.86
-},
-{
-"word": "Recipient",
-"start": 1.86,
-"end": 2.28
-},
-{
-"word": "section,",
-"start": 2.28,
-"end": 2.84
-},
-{
-"word": "and",
-"start": 2.84,
-"end": 3.42
-},
-{
-"word": "update",
-"start": 3.42,
-"end": 3.78
-},
-{
-"word": "the",
-"start": 3.78,
-"end": 3.94
-},
-{
-"word": "box,",
-"start": 3.94,
-"end": 4.28
-},
-{
-"word": "weight",
-"start": 4.74,
-"end": 4.94
-},
-{
-"word": "or",
-"start": 5.28,
-"end": 5.32
-},
-{
-"word": "dimensions",
-"start": 5.32,
-"end": 5.78
+"word": "icon",
+"start": 0.66,
+"end": 1.1
 },
 {
 "word": "in",
-"start": 5.78,
-"end": 6.16
+"start": 1.1,
+"end": 1.44
 },
 {
 "word": "the",
-"start": 6.16,
+"start": 1.44,
+"end": 1.58
+},
+{
+"word": "Recipient",
+"start": 1.58,
+"end": 1.84
+},
+{
+"word": "section",
+"start": 1.84,
+"end": 2.4
+},
+{
+"word": "to",
+"start": 2.4,
+"end": 2.82
+},
+{
+"word": "edit",
+"start": 2.82,
+"end": 3.06
+},
+{
+"word": "the",
+"start": 3.06,
+"end": 3.24
+},
+{
+"word": "shipping",
+"start": 3.24,
+"end": 3.5
+},
+{
+"word": "address.",
+"start": 3.5,
+"end": 3.84
+},
+{
+"word": "To",
+"start": 4.6,
+"end": 4.7
+},
+{
+"word": "change",
+"start": 4.7,
+"end": 5.0
+},
+{
+"word": "the",
+"start": 5.0,
+"end": 5.24
+},
+{
+"word": "box,",
+"start": 5.24,
+"end": 5.58
+},
+{
+"word": "weight",
+"start": 5.98,
 "end": 6.28
 },
 {
-"word": "packaging",
-"start": 6.28,
-"end": 6.64
+"word": "or",
+"start": 6.54,
+"end": 6.58
 },
 {
-"word": "details.",
-"start": 6.64,
-"end": 7.16
+"word": "dimensions,",
+"start": 6.58,
+"end": 7.12
+},
+{
+"word": "click",
+"start": 7.82,
+"end": 7.86
+},
+{
+"word": "the",
+"start": 7.86,
+"end": 8.06
+},
+{
+"word": "pencil",
+"start": 8.06,
+"end": 8.38
+},
+{
+"word": "icon",
+"start": 8.38,
+"end": 8.92
+},
+{
+"word": "in",
+"start": 8.92,
+"end": 9.2
+},
+{
+"word": "Packing",
+"start": 9.2,
+"end": 9.54
+},
+{
+"word": "Summary",
+"start": 9.54,
+"end": 10.0
+},
+{
+"word": "and",
+"start": 10.0,
+"end": 10.32
+},
+{
+"word": "update",
+"start": 10.32,
+"end": 10.66
+},
+{
+"word": "the",
+"start": 10.66,
+"end": 10.84
+},
+{
+"word": "package.",
+"start": 10.84,
+"end": 11.26
 },
 {
 "word": "Then",
-"start": 7.92,
-"end": 8.2
+"start": 11.88,
+"end": 12.14
 },
 {
 "word": "generate",
-"start": 8.2,
-"end": 8.68
+"start": 12.14,
+"end": 12.62
 },
 {
 "word": "the",
-"start": 8.68,
-"end": 8.9
+"start": 12.62,
+"end": 12.84
 },
 {
 "word": "label",
-"start": 8.9,
-"end": 9.16
+"start": 12.84,
+"end": 13.1
 },
 {
 "word": "the",
-"start": 9.16,
-"end": 9.36
+"start": 13.1,
+"end": 13.32
 },
 {
 "word": "same",
-"start": 9.36,
-"end": 9.62
+"start": 13.32,
+"end": 13.58
 },
 {
 "word": "way.",
-"start": 9.62,
-"end": 9.92
+"start": 13.58,
+"end": 13.86
 }
 ]

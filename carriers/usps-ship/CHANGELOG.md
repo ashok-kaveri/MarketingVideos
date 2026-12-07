@@ -1,5 +1,43 @@
 # USPS Ship — changelog
 
+## final v4 (4K) — 2026-12-07 (marketing review of final_4k_v3 + next-order suggestion)
+- Cut 3:47–4:22: shipping-profile, shipping-profile-rate and labels-only scenes removed. Checkout now follows the rules
+  directly: "That's all it takes. When buyers enter their shipping address at checkout, they'll automatically see live
+  USPS rates…" (A#45; also dropped from the template and SCRIPT_STANDARD for every carrier).
+- Product page: "Simple 1" is the first row under the header (13 re-captured: other rows hidden in the page, store cell
+  "Your Store"); the blank-row patches and the zoom moved up to [560, 220, 2954, 520] (A#44).
+- Next order (marketing's audio suggestion, common block next-order, A#43): new scene after Print Documents on
+  19b_next_order.mp4. #1705 (label created) → right arrow → #1704 (Generate Label) → back to the orders grid, #1704's
+  row. The grid is tidied in the page while recording ("USPS Ship Manual" → "USPS Ship", unlabelled test rows with
+  rule warnings hidden); nothing saved on the store. Helper `nextOrderClip()` in capture/flows/common/labels-tour.ts
+  for every carrier.
+- Demo orders left on the QA store by this round (unused): #1720/#1721 (no rule match), #1722–#1726 (London address,
+  USPS labels failed / processing). Safe to cancel or archive.
+- tracking-email timeline patch: top inset moved off the email card's corner (patch_check).
+- Self-review on the first draft: a 1.3 zoom on the order page cut the order numbers off -> next-order stays full screen
+  on the order pages (zoom only on the grid). That draft was discarded; the fixed one is draft_v4.
+- renders/draft_v4.mp4 (1080p, 6:34): posted to #qa_members_internal (F0CQ4CGBJ9G); renders/final_4k_v4.mp4 (4K, 6:34): posted (F0CPZH1GTNH).
+- qa_check: 2 expected flags (demo e-mail/phone on the address form + test-account IDs, as in v3; tracking-email patch edge in the card shadow, checked by eye).
+
+## final v3 (4K) — 2026-12-07 (marketing review of final_4k_v2)
+- 0:50 carrier setup full screen: zoom out after Add Account; Login, USPS sign-in and connected pages without zoom (A#38).
+- 0:59 connects automatically: usps-details + usps-connected merged into one scene on 06 ("As soon as you sign in, the app
+  connects your USPS Ship account automatically…", connected heading, then the IDs filled in from USPS) (A#39).
+- 2:51 one automation rule: 15c and 16 re-captured with the other test rules hidden in the page (`onlyRule()`, nothing saved).
+- 5:36/5:53 order: pickup → fulfil → customer email → manifest ("Once the orders are fulfilled, open the Manifest tab…")
+  → tracking. Chapters 5/6 renamed "Pickup & fulfil orders" / "Manifest & track orders" (A#40).
+- 5:59 Delivered + full events: new clip 27_tracking_delivered.mp4 (capture 27b). The QA store's USPS account is in test
+  mode (Tracking filtered to Delivered, 2020→today: no orders), so the app's real Tracking tab and side panel show DEMO
+  data written into the page while recording: Delivered statuses, "Your Store", "USPS Ship - Priority Mail", and a demo
+  USPS route Newark NJ → Kearny NJ → New York NY (7 events). Layout from the app's Delivered view (user's reference
+  screenshot); no merchant data from that screenshot is used (A#41).
+- Tracking email: own sentence + zoom on the email, tracking number highlighted (A#42); timeline patch widened.
+- Shopify session: scripted login blocked by Shopify's bot check; the user signed in, capture reused the test repo session.
+- Rule lookup accepts the account nickname "USPS Ship Manual" (painted "USPS Ship" as before).
+- Self-review on draft_v3: the sidebar app-name patch sat low and left a dot (also in v2) -> the documented pill inset
+  `[-16, -12, -11, 25]`, radius 16, bg #2a2a2a in the app / #0a0a0a on Shopify pages / #050505 under a dialog.
+- renders/draft_v3.mp4 (self-review), renders/final_4k_v3.mp4 (4K, 6:54): posted to #qa_members_internal (F0CPY47BHTP).
+
 ## draft v2 + 4K final — 2026-12-03 (stage 2: real captures)
 - Script approved (v1) and posted to #qa_members_internal. Line for packaging-usps-box changed to what the store shows (no "Add USPS Ship Box" option).
 - Captures 01–27 from the QA store mcsl-automation-usps-ship (CAPTURE_ALLOW_QA=1, QA app name painted over everywhere).

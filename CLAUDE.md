@@ -50,6 +50,8 @@ python3 tools/qa_check.py ups # automated QA gate on the latest render
 bash capture/setup.sh          # once: link capture/ to mcsl-test-automation
 cd capture && npx playwright test <flow>   # store = mcsl-test-automation/.env; 4K captures -> carriers/<c>/capture/
 ```
+Delivery: 1080p drafts (`npm run draft`) go to marketing for timestamped review rounds (v2, v3, …); the 4K final
+(`npm run final`) only after sign-off, identical to the approved draft except resolution.
 Review notes on a draft: the `video-review` skill (`python3 tools/review_frames.py <c> --at 2:37` maps a reviewer's
 timestamp to its scene and frames). Before sending a draft: `review_frames.py <c> --highlights` + the
 `video-reviewer` agent. Script for marketing: `python3 tools/script_export.py <c> <N>` (.txt + PDF).

@@ -63,3 +63,9 @@ Set the Rate type to Carrier or app calculated, and select the PH MultiCarrier S
 <!-- screen: the {Carrier} rate rule's edit form with its Activate checkbox highlighted (the list's ACTIVE column is only a ✓) -->
 <!-- evidence: KB same article: rate rules apply only to checkout; labels follow the Automation > Setup rules -->
 Only want {Carrier} for labels? Turn off the {Carrier} rule in Rate Automation, or leave the app out of your shipping profile, and keep your own shipping rates at checkout.
+
+## next-order
+<!-- screen: the order page (Order Summary) right after the label: box the Next Order arrow (">", top right, next to Generate Label), click it, the next order opens; then the orders list with another order selected -->
+<!-- evidence: app order page buttons "Previous Order" / "Next Order" (aria, 20_order_edit); marketing suggestion 2026-12-07 (audio) -->
+<!-- place: right after the single label + print sections, before edit / bulk -->
+Done with this order? Click the right arrow at the top right to open the next order and generate its label right there. Or go back to your orders, select the next one, and generate its label.

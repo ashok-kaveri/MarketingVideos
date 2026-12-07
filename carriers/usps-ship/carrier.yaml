@@ -6,8 +6,8 @@ chapters:
   - Connect your USPS Ship account
   - Set up live USPS Ship rates
   - Print USPS Ship labels
-  - Schedule USPS pickups
-  - Fulfil & track orders
+  - Pickup & fulfil orders
+  - Manifest & track orders
 title_chips: [Live rates, Labels in bulk, Pickups, Tracking]
 recap_line: "Your USPS shipping, automated."
 app_card: { price: "From $9/month. Free trial available.", rating: "4.9", reviews: 675, developer: PluginHive }

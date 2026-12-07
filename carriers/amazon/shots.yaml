@@ -2,14 +2,13 @@
 # Captures: capture/flows/amazon.flow.ts on the QA store mcsl-automation-amazon (QA app name painted over, demo
 # values over the staff address details). Nothing was saved on the store: Connect / Update Rule / packing method
 # are hovered, not clicked. video.sync anchors = the ⏱ marks the capture printed.
-# Stand-ins (no capture yet): amazon-signin (Amazon-hosted, record by hand) and checkout (storefront) are cards.
 
 x-shopify: &shopify_demo        # Shopify admin pages: QA app name in the sidebar (Settings pages also hide staff name/email + org: see shipping-profile)
-  - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+  - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#0a0a0a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
 
 x-qa: &qa
   - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-  - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+  - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
 
 scenes:
   - { id: intro, type: title }
@@ -36,10 +35,10 @@ scenes:
     zoom: [480, 480, 2950, 1340]
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: demo.person, text: Emma Clarke, bg: "#ffffff", color: "#202223", size: 33, weight: 400, pad_x: 22 }
       - { target: demo.company, text: Your Store Ltd, bg: "#ffffff", color: "#202223", size: 33, weight: 400, pad_x: 22 }
-      - { target: demo.phone, text: "+44 20 7946 0958", bg: "#ffffff", color: "#202223", size: 33, weight: 400, pad_x: 22 }
+      - { target: demo.phone, text: "20 7946 0958", bg: "#ffffff", color: "#202223", size: 33, weight: 400, pad_x: 22 }
       - { target: demo.email, text: orders@yourstore.com, bg: "#ffffff", color: "#202223", size: 33, weight: 400, pad_x: 22 }
     highlights: [{ target: form.company, on: "company name" }]
 
@@ -56,24 +55,44 @@ scenes:
     type: screen
     source: 05_amazon_add_account.mp4
     carrier_logo: true
-    zoom:
-      - { target: carrier.amazon, on: "select Amazon Shipping" }
+    zoom:                                              # the carrier list stays full screen after the cut from the menu (review 0:51 x2)
       - { target: [800, 200, 2950, 560], on: "click Add Account" }   # Add Account button and Country field both in view (A#11)
       - { target: carrier.connect, on: "click Connect" }
     video:
+      trim: [2.9, 19.4]                                # opens on the loaded carrier list, not the loading page (review 0:51)
       sync:
         - { src: 3.25, on: "select Amazon Shipping" }
-        - { src: 6.16, on: "click Add Account" }
-        - { src: 15.98, on: "Country of Origin" }      # United Kingdom picked (typing cut)
-        - { src: 17.2, on: "click Connect" }
-      cut: [[9.8, 15.6]]
+        - { src: 6.2, on: "Choose your" }               # the Add Account click lands after "click Add Account" is said (review 0:54)
+        - { src: 15.98, on: "and click Connect" }       # United Kingdom picked (typing cut); Connect hover plays at 1x after it
+      cut: [[7.2, 15.75]]
     patches: *qa
     highlights:
       - { target: carrier.amazon, on: "select Amazon Shipping", until: "click Add Account" }
       - { target: carrier.add_account, on: "click Add Account", until: "Choose your" }
       - { target: carrier.country, on: "Country of Origin", until: "and click Connect" }
       - { target: carrier.connect, on: "click Connect" }
-  - { id: amazon-signin, chapter: 2, type: statement, text: "Sign in to Amazon Shipping → Authorize" }   # TODO hand recording (Amazon-hosted)
+  - id: amazon-signin                                  # hand recording (Amazon-hosted), production app; 2930x1366 -> centre 16:9 crop, 4K (capture/raw/)
+    chapter: 2
+    type: screen
+    source: 06_amazon_signin.mp4
+    carrier_logo: true
+    video:
+      trim: [13.12, 28.6]                              # opens on the sign-in page, ends on Registration successful
+      cut: [[16.9, 20.85], [21.05, 21.65], [24.0, 26.8]]   # signing-in wait + blank portal; reading pause (keeps it under the fast-forward badge); authorizing spinner + blank tab
+      sync:
+        - { src: 13.75, on: "Amazon Shipping email" }  # saved login picked
+        - { src: 15.95, on: "and password" }           # password page
+        - { src: 20.9, on: "then allow access" }       # Authorize dialog
+        - { src: 23.1, on: "click Authorize" }
+    patches:                                           # Amazon test login -> demo email (A#: no real data)
+      - { target: [1895, 872, 600, 60], text: orders@yourstore.com, bg: "#fffaff", color: "#000000", size: 40, weight: 600, from: 13.1, to: 13.7, check: false }   # the mouse pointer sits just left of it
+      - { target: [1895, 872, 600, 60], text: orders@yourstore.com, bg: "#f0eaf0", color: "#0d050e", size: 40, weight: 600, from: 13.7, to: 14.29 }   # the autofill list shows through source frame 428 (14.27)
+      - { target: [1482, 730, 560, 62], text: orders@yourstore.com, bg: "#e5eefe", color: "#000000", size: 40, weight: 400, from: 13.7, to: 15.72 }   # field fills at source frame 411 (13.70); 471 (15.70) is a blank page
+      - { target: [1457, 650, 530, 52], text: orders@yourstore.com, bg: "#ffffff", color: "#010101", size: 40, weight: 400, from: 15.745, to: 17.0 }   # source frame 472 (15.73) is the first with text; 471 is a blank page
+    blur: [[444, 22, 946, 122], [3380, 45, 460, 82]]   # Amazon account id/name and "Welcome, <user>" in the portal header
+    highlights:
+      - { target: [583, 1438, 64, 64], shape: circle, on: "then allow access", until: "and click" }
+      - { target: [583, 1870, 570, 130], on: "and click", for: 0.6 }
   - id: amazon-connected
     chapter: 2
     type: screen
@@ -81,7 +100,7 @@ scenes:
     zoom: [480, 230, 2440, 760]
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: qa.test_mode, bg: "#ffffff" }        # "Connected in test mode" (QA store)
     highlights:
       - { target: carrier.connected, on: "Connected To Your" }
@@ -110,9 +129,9 @@ scenes:
     hold: 2.0
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [1880, 570, 500, 66], text: Your Store, bg: "#ffffff", color: "#303030", size: 30, weight: 400, pad_x: 0, align: left }
-      - { target: [496, 655, 3210, 1400], bg: "#ffffff" }   # test products below BLAZER (A#16)
+      - { target: [496, 655, 3210, 1400], bg: "#ffffff", check: false }   # test products below BLAZER (A#16)
     highlights: [{ target: product.dimensions, on: "dimensions" }]
   - id: rules-two-sets
     chapter: 3
@@ -178,7 +197,7 @@ scenes:
     patches:
       - { target: demo.org?, bg: "#0a0a0a" }
       - { target: [140, 2050, 460, 100], bg: "#0a0a0a" }
-      - { target: [140, 400, 470, 100], bg: "#0a0a0a" }   # store name in the Settings sidebar
+      - { target: [140, 400, 456, 100], bg: "#0a0a0a" }   # store name in the Settings sidebar (sidebar ends at x 598)
       - { target: shopify.app_rate_name, text: PH MultiCarrier Shipping Label (via app), bg: "#ffffff", color: "#303030", size: 24, weight: 550, pad_x: 0 }
     zoom: [{ target: shopify.zone, on: "open your shipping profile" }]
     highlights:
@@ -196,7 +215,7 @@ scenes:
       - { target: shopify.app, text: PH MultiCarrier Shipping Label, bg: "#ffffff", color: "#303030", size: 27, weight: 450, pad_x: 24 }
       - { target: [1270, 470, 1900, 128], bg: "#ffffff" }        # "At least 1 shipping service must be selected" (no service picked: nothing is saved)
       - { target: [1300, 258, 1840, 50], bg: "#ffffff" }         # Name placeholder (another carrier's name)
-      - { target: [140, 400, 470, 100], bg: "#040404" }          # store name in the Settings sidebar
+      - { target: [140, 400, 456, 100], bg: "#040404" }          # store name in the Settings sidebar
     zoom: [{ target: [960, 120, 2380, 900], on: "Set the Rate type" }]   # dialog title "Add shipping option" in view
     highlights:
       - { target: shopify.carrier_option, on: "Rate type", until: "select the PH" }
@@ -211,47 +230,48 @@ scenes:
   - id: checkout
     chapter: 3
     type: screen
-    source: 17_checkout_rates.mp4                       # storefront checkout (capture step run by the user: store password)
+    source: 17_checkout_rates.mp4                       # storefront checkout at 80% page zoom: address, all rates and summary in one view (review 3:37 x2)
     shopify_logo: true
     video:
-      trim: [2.2, 17]
+      trim: [1.0, 16.5]                                 # the rates are on screen 9.9-35.1; 6.6 s of them while the voice ends
       sync:
-        - { src: 2.3, on: "enter their shipping address" }
-        - { src: 10.0, on: "live Amazon Shipping rates" }
+        - { src: 1.1, on: "enter their shipping address" }
+        - { src: 9.9, on: "live Amazon Shipping rates" }
     patches:
-      - { target: [1230, 60, 640, 72], text: Your Store, bg: "#ffffff", color: "#202223", size: 40, weight: 600, pad_x: 0 }   # QA store name
-    zoom:
-      - { target: [1180, 760, 1420, 1400], on: "enter their shipping address" }
-      - { target: [1180, 1560, 1420, 760], on: "live Amazon Shipping rates" }
+      - { target: [1130, 28, 420, 48], text: Your Store, bg: "#ffffff", color: "#000000", size: 34, weight: 600, pad_x: 8 }   # QA store name
+      - { target: [1150, 834, 300, 26], text: London, bg: "#ffffff", color: "#000000", size: 24, weight: 400, pad_x: 4, from: 4.2 }   # autocomplete + typing gave "LondonLondon"
+      # the test payment gateway's "Testing instruction" block (moves down as the rates load)
+      - { target: [1132, 1341, 640, 240], bg: "#ffffff", to: 4.4 }
+      - { target: [1132, 1413, 640, 240], bg: "#ffffff", from: 4.4, to: 9.9 }
+      - { target: [1132, 1548, 640, 240], bg: "#ffffff", from: 9.9 }
+    # no zoom: one wide, still view (A#28, A#33)
     highlights:
-      - { target: [1230, 1990, 1302, 160], on: "live Amazon Shipping rates" }   # Amazon Shipping Two Day, £2.42
+      - { target: [1128, 1098, 812, 294], on: "live Amazon Shipping rates" }   # Two Day, One Day, Standard
 
   # ── 04 Print Amazon Shipping labels ───────────────────────────────
-  - id: single-label
+  - id: single-label                                  # order list -> click the order (review v5 3:54), then the whole SLGP, no zoom, no scroll (review 3:49)
     chapter: 4
     type: screen
     source: 18_single_label.mp4
-    zoom:
-      - { target: [2900, 680, 880, 680], on: "Open an order" }
-      - { target: [460, 1000, 2900, 640], on: "packaging details" }   # scrolled: the whole Packing Summary (A#7)
-      - { target: [440, 560, 1500, 520], on: "Then check" }
-      - { target: [2700, 250, 1000, 300], on: "and click" }
     video:
-      cut: [[8.9, 13.5], [15.4, 17.4]]                   # idle box wait; scroll back up to the service (A#7: packaging stays in view while named)
+      cut: [[3.6, 13.4], [16.0, 29.6]]                   # order page loading + dimensions typed (demo product has none); scroll to Packing Summary and back
       sync:
-        - { src: 5.13, on: "Open an order" }
-        - { src: 6.85, on: "and the packaging" }        # the scroll to Packing Summary starts after the address is shown
-        - { src: 13.64, on: "packaging details" }
-        - { src: 17.53, on: "Then check" }
-        - { src: 19.35, on: "Label" }                    # last word: the box shows before the click
+        - { src: 3.33, on: "an order" }                  # the order is clicked as the voice says "Open an order"
+        - { src: 13.45, on: "to review" }
+        - { src: 30.85, on: "Then check" }
+        - { src: 32.67, on: "Label" }                    # last word: the box shows before the click
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
-      - { target: demo.order_store?, bg: "#f1f1f1" }      # "<date> from <QA store>" under the order number (A#16)
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
+      # "<date> from <QA store>" under the order number (A#16). Inline rect: the recorded box lags the scroll back by 1.6 s.
+      - { target: [592, 390, 620, 29], bg: "#f1f1f1", from: 13.4, to: 32.8 }
+      - { target: [592, 390, 620, 29], bg: "#c2c2c2", from: 32.8, to: 37.1 }   # page dimmed while the label is generated
+      - { target: [592, 390, 620, 29], bg: "#eeeeee", from: 37.1 }
     highlights:                                         # blocks in the order the voice names them (#24)
-      - { target: [2952, 720, 768, 560], on: "Open an order", until: "and the packaging" }
-      - { target: [560, 1090, 2360, 470], on: "packaging details", until: "Then check" }
-      - { target: [1004, 764, 728, 64], on: "Then check", until: "and click" }
+      - { target: [500, 742, 3270, 110], on: "labels", until: "an order" }   # the order row in the list, boxed until it is clicked
+      - { target: [2952, 720, 768, 560], on: "to review", until: "and the packaging" }   # Recipient card
+      - { target: [600, 848, 1160, 252], on: "packaging details", until: "Then check" }      # Package, Weight, Dimensions
+      - { target: [1004, 764, 728, 64], on: "Then check", until: "and click" }              # Service
       - { target: order.generate, on: "and click", until: "Label" }
   - id: print-label
     chapter: 4
@@ -268,24 +288,32 @@ scenes:
       - { target: print.label, on: "select Label", until: "tax invoice" }
       - { target: print.tax_invoice, on: "tax invoice" }
   - { id: edit-card, chapter: 4, type: statement, text: "Need to make changes?" }
-  - id: edit-before-label
+  - id: edit-before-label                              # the edit forms open on screen, closed unsaved (review 4:17, A#30)
     chapter: 4
     type: screen
-    source: 20_edit_order.mp4                            # top of the order (Recipient), then scrolled: Packing Summary in full
+    source: 20_edit_order.mp4                            # Recipient pencil -> Shipping Address form; Packing Summary pencil -> Packages
     zoom:
-      - { target: [2900, 680, 880, 680], on: "Edit the shipping address" }
-      - { target: [460, 1000, 2900, 640], on: "packaging details" }   # the whole Packing Summary card (A#7)
+      - { target: [1305, 861, 1660, 549], on: "and update the package", until: "Then generate" }   # Packages window: box, weight, price, dimensions
     video:
+      cut: [[4.6, 6.9], [15.2, 48.5]]                    # the open forms idle (static), then the Packages window closes
       sync:
-        - { src: 0.15, on: "Edit the shipping address" }
-        - { src: 4.74, on: "packaging details" }
+        - { src: 0.14, on: "Click the pencil icon" }
+        - { src: 2.04, on: "to edit the shipping" }      # click lands after "pencil icon in the Recipient section"
+        - { src: 7.5, on: "To change" }                  # form closed (nothing saved)
+        - { src: 10.61, on: "click the pencil icon in Packing" }
+        - { src: 12.52, on: "and update" }
+        - { src: 48.6, on: "Then generate" }
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
-      - { target: demo.order_store?, bg: "#f1f1f1" }      # "<date> from <QA store>" under the order number (A#16)
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
+      - { target: demo.order_store?, bg: "#f1f1f1", to: 2.3 }      # "<date> from <QA store>" under the order number (A#16)
+      - { target: demo.order_store?, bg: "#6f6f6f", from: 2.3, to: 7.45 }   # page dimmed behind the Shipping Address form (A#19)
+      - { target: demo.order_store?, bg: "#f1f1f1", from: 7.45, to: 9.0 }   # the page scrolls to Packing Summary at 9.0 (the box lags to 10.6)
     highlights:
-      - { target: order.recipient_edit, on: "Recipient section", until: "update the box" }
-      - { target: order.packing_edit, on: "packaging details" }
+      - { target: order.recipient_edit, on: "pencil icon in the Recipient", until: "to edit the shipping" }
+      - { target: [1287, 274, 1698, 1769], on: "shipping address", until: "To change" }      # Shipping Address form
+      - { target: order.packing_edit, on: "click the pencil icon in Packing", until: "and update" }
+      - { target: [1305, 861, 1660, 549], on: "and update the package", until: "Then generate" }   # Packages window
   - id: label-fulfil
     chapter: 4
     type: screen
@@ -300,30 +328,32 @@ scenes:
         - { src: 18.2, on: "in one click" }
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: demo.order_store?, bg: "#f1f1f1" }      # "<date> from <QA store>" under the order number (A#16)
     highlights:
       - { target: order.label_fulfil, on: "Generate Label and Fulfil", until: "creates the label" }
       - { target: order.status?, on: "in one click" }             # FULFILLED
       - { target: order.print_documents, on: "in one click" }     # the label is there to print
   - { id: bulk-card, chapter: 4, type: statement, text: "Shipping in bulk?" }
-  - id: bulk-labels
+  - id: bulk-labels                                   # the two order checkboxes ticked in a close view (review v5: "selection of orders not shown")
     chapter: 4
     type: screen
     source: 22_bulk_labels.mp4
     zoom:
-      - { target: [2600, 560, 1200, 160], on: "click Generate Labels" }
+      - { target: [330, 380, 1480, 640], on: "select multiple orders" }   # checkboxes, order numbers, "2 order(s) selected"
+      - { target: [2600, 560, 1200, 160], on: "Labels" }
       - { target: [600, 360, 2950, 600], on: "one label batch" }
     video:
       trim: [0, 16.5]
-      cut: [[4.6, 14.6]]                                  # batch loading, until "2 of 2 Successful" (A#8)
+      cut: [[0.55, 1.45], [4.0, 14.6]]                     # the grid re-renders and drops the first tick (flicker); batch loading (A#8)
       sync:
-        - { src: 0.12, on: "select multiple orders" }
-        - { src: 3.46, on: "They're created" }           # click lands after "click Generate Labels" is said (A#6)
+        - { src: 1.5, on: "and click" }                  # #3958 ticked, once the close view holds
+        - { src: 2.4, on: "Generate" }                   # #3959 ticked: 2 order(s) selected
+        - { src: 3.46, on: "together" }                  # Generate labels click lands after "click Generate Labels" is said (A#6)
         - { src: 14.7, on: "one label batch" }
     patches: *qa
     highlights:
-      - { target: bulk.generate, on: "click Generate Labels", until: "They're created" }
+      - { target: bulk.generate, on: "Labels", until: "together" }
       - { target: [2811, 416, 279, 60], on: "print them all" }
   - id: pickup-time
     chapter: 4
@@ -359,9 +389,9 @@ scenes:
     patches:
       - { target: [1383, 780, 690, 70], text: Your Store, bg: "#ffffff", color: "#333333", size: 58, weight: 500, pad_x: 0 }   # QA store name
       - { target: [2250, 645, 240, 60], bg: "#ffffff" }                     # "Not delivered" (demo inbox)
-      - { target: [2636, 816, 584, 112], bg: "#7f7a62" }                    # "Review address issues" banner (dimmed by the dialog)
+      - { target: [2646, 820, 564, 108], radius: 40, bg: "#7f7a62" }        # "Review address issues" banner (dimmed by the dialog), rounded like it
       - { target: [44, 1154, 354, 71], text: PH MultiCarrier Sh…, icon: true, bg: "#070707", color: "#717171", size: 26, weight: 550, pad_x: 8 }
-      - { target: [1220, 1650, 600, 48], text: Tracking info updated for 1 item., bg: "#7f7f7f", color: "#151515", size: 30, weight: 400, pad_x: 0 }
+      - { target: [1220, 1659, 600, 28], text: Tracking info updated for 1 item., bg: "#7b7b7b", color: "#151515", size: 26, weight: 400, pad_x: 0 }
       - { target: [1220, 1794, 386, 44], text: PH MultiCarrier Shipping Label, bg: "#7f7f7f", color: "#151515", size: 24, weight: 600, pad_x: 0 }
       - { target: [1220, 1986, 386, 44], text: PH MultiCarrier Shipping Label, bg: "#7f7f7f", color: "#151515", size: 24, weight: 600, pad_x: 0 }
     highlights:
@@ -374,7 +404,7 @@ scenes:
     zoom: [480, 360, 2950, 900]
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [1050, 500, 420, 56], text: Your Store, bg: "#ffffff", color: "#303030", size: 28, weight: 400, pad_x: 0, align: left }
       - { target: [1050, 652, 420, 56], text: Your Store, bg: "#ffffff", color: "#303030", size: 28, weight: 400, pad_x: 0, align: left }
       - { target: [1050, 804, 420, 56], text: Your Store, bg: "#ffffff", color: "#303030", size: 28, weight: 400, pad_x: 0, align: left }

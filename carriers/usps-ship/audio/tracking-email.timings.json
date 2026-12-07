@@ -1,42 +1,162 @@
 [
 {
 "word": "and",
-"start": 0.23,
-"end": 0.43
+"start": 0.22,
+"end": 0.4
 },
 {
 "word": "Shopify",
-"start": 0.43,
-"end": 1.01
+"start": 0.4,
+"end": 0.98
 },
 {
 "word": "emails",
-"start": 1.01,
-"end": 1.39
+"start": 0.98,
+"end": 1.36
 },
 {
 "word": "each",
-"start": 1.39,
-"end": 1.87
+"start": 1.36,
+"end": 1.82
 },
 {
 "word": "customer",
-"start": 1.87,
-"end": 2.35
+"start": 1.82,
+"end": 2.32
+},
+{
+"word": "a",
+"start": 2.32,
+"end": 2.52
+},
+{
+"word": "shipping",
+"start": 2.52,
+"end": 2.78
+},
+{
+"word": "confirmation.",
+"start": 2.78,
+"end": 3.22
+},
+{
+"word": "This",
+"start": 4.18,
+"end": 4.42
+},
+{
+"word": "is",
+"start": 4.42,
+"end": 4.6
+},
+{
+"word": "the",
+"start": 4.6,
+"end": 4.76
+},
+{
+"word": "email",
+"start": 4.76,
+"end": 5.1
+},
+{
+"word": "your",
+"start": 5.1,
+"end": 5.36
+},
+{
+"word": "customer",
+"start": 5.36,
+"end": 5.82
+},
+{
+"word": "receives,",
+"start": 5.82,
+"end": 6.34
+},
+{
+"word": "with",
+"start": 6.69,
+"end": 7.0
 },
 {
 "word": "their",
-"start": 2.35,
-"end": 2.59
+"start": 7.0,
+"end": 7.18
+},
+{
+"word": "USPS",
+"start": 7.18,
+"end": 7.94
 },
 {
 "word": "tracking",
-"start": 2.59,
-"end": 2.93
+"start": 7.94,
+"end": 8.5
 },
 {
-"word": "number.",
-"start": 2.93,
-"end": 3.17
+"word": "number,",
+"start": 8.5,
+"end": 8.88
+},
+{
+"word": "so",
+"start": 8.88,
+"end": 9.4
+},
+{
+"word": "they",
+"start": 9.4,
+"end": 9.54
+},
+{
+"word": "can",
+"start": 9.54,
+"end": 9.68
+},
+{
+"word": "follow",
+"start": 9.68,
+"end": 10.0
+},
+{
+"word": "the",
+"start": 10.0,
+"end": 10.18
+},
+{
+"word": "parcel",
+"start": 10.18,
+"end": 10.54
+},
+{
+"word": "all",
+"start": 10.54,
+"end": 10.94
+},
+{
+"word": "the",
+"start": 10.94,
+"end": 11.1
+},
+{
+"word": "way",
+"start": 11.1,
+"end": 11.28
+},
+{
+"word": "to",
+"start": 11.28,
+"end": 11.46
+},
+{
+"word": "their",
+"start": 11.46,
+"end": 11.6
+},
+{
+"word": "door.",
+"start": 11.6,
+"end": 11.8
 }
 ]

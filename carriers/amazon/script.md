@@ -88,7 +88,7 @@ To print it, open Print Documents and select Label. You can print the tax invoic
 Need to make changes before generating the label?
 
 ## edit-before-label
-Edit the shipping address from the order's Recipient section, and update the box, weight or dimensions in the packaging details. Then generate the label the same way.
+Click the pencil icon in the Recipient section to edit the shipping address. To change the box, weight or dimensions, click the pencil icon in Packing Summary and update the package. Then generate the label the same way.
 
 ## label-fulfil
 Want to save a step? Generate Label and Fulfil creates the label and fulfils the order in one click.

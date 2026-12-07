@@ -99,7 +99,7 @@ For every `carriers/<code>/capture/<name>.png|mp4` there is `<name>.<ext>.boxes.
 ## Drafts from 4K clips
 Remotion extracts every frame of a 4K clip, which makes 1080p drafts crawl. For a draft, keep the 4K file as
 `<name>.4k.mp4` and put a 1080p copy at `<name>.mp4`; boxes and patches stay right (the engine uses the
-size in `boxes.json` as the coordinate space). Swap the 4K files back before `npm run final`.
+size in `boxes.json` as the coordinate space). Swap the 4K files back before `npm run final` (it refuses to render while a clip is smaller than its capture size).
 
 ## Status
 Tested end to end on the QA store (carriers/ups-sample, 2026-11-25): session reuse, demo orders, 4K stills

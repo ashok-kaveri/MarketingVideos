@@ -24,6 +24,8 @@ or an automatic check, so no later carrier repeats it. Context: [CLAUDE.md](../.
 |---|---|---|
 | "box in the wrong position" | box recorded before a click, still shown after the screen changed; or a menu still taken mid-animation | sync the click to a later word + `until:` that word; re-take the still. build-props warns (A#6) when marks say `click …` |
 | "X not fully visible" | block runs off the viewport / zoom crops it | capture: scroll the block into view first; shots: zoom/box only the part in frame (A#7) |
+| "order number cut off" / "row box runs off screen" | 1.3 zoom on an order page; `tr` box wider than the screen | order pages full screen (A#47); inline row rect up to Total (A#48) |
+| red "no matching Automation rules" / no Generate Label | demo order not matched by the rule | pick ready orders from the grid; `nextOrderClip()` now throws (A#46) |
 | "shows button A instead of B" | clip stopped before the result appeared (page needs reload) | capture: wait/reload/reopen until the result shows, `video.cut` the wait (A#8) |
 | "section not covered" / "show option Y" | missing scene | add a section + capture; if it applies to every carrier, add a **common block** (carriers/_common/script_blocks.md) |
 | new wording from the reviewer | | use it **verbatim** in script.md (except where they also asked to drop words); if it is a common topic, change the block and re-run `tools/script_common.py` for every carrier |
@@ -37,8 +39,10 @@ CHANGELOG, and ask the user where it is (e.g. Amazon's Pickup Slot, not under Ot
 
 ## 3. Rebuild and self-check before sending
 1. `python3 tools/script_common.py <c> --check`, then `~/.cache/mcsl-tts/venv/bin/python tools/tts.py <c>`.
-2. `cd engine && npm run props -- <c>`: **zero warnings** apart from a missing carrier logo.
-3. `npm run draft -- <c>` (Terminal panel).
+2. `cd engine && npm run props -- <c>`: **zero warnings** apart from a missing carrier logo. Then
+   `python3 tools/patch_check.py <c>`: zero flags (patch alignment; it costs seconds, a missed one costs another review round).
+3. `npm run draft -- <c>` (Terminal panel). Re-captures first check the orders are ready (rule matched, label state,
+   A#46): read the orders grid, don't guess order numbers. A discarded draft is deleted before the next render.
 4. `python3 tools/review_frames.py <c> --highlights` and open every sheet. Each frame must have:
    - the box on the element the voice names
    - a screen not already changed by a click
@@ -47,8 +51,11 @@ CHANGELOG, and ask the user where it is (e.g. Amazon's Pickup Slot, not under Ot
 5. Re-check every original timestamp's scene with `--at` (times shift; use the scene id it now maps to).
 6. Run the **video-reviewer** agent (`.claude/agents/video-reviewer.md`) on the draft. Fix what it finds that is real.
 7. `python3 tools/qa_check.py <c>`.
-8. Then render the 4K final (`npm run final -- <c>`, Terminal panel, ~25–30 min): marketing always gets the 4K,
-   never the draft.
+8. Never start the 4K before steps 4–5 passed on this draft (A#51). If the user asks for draft + 4K together, post the
+   draft once it passed and start the 4K right after (marketing-video skill, step 9.4).
+9. Send the new draft (`draft_vN`, 1080p) for the next review round. Each round of notes → a new draft, until
+   marketing signs everything off. Only then render the 4K final (`npm run final -- <c>`, Terminal panel): the
+   same video as the approved draft, only at 4K, and that is the version that gets published (marketing-video skill, step 9).
 
 ## 4. Make it stick
 - Add each note to docs/REVIEW_LESSONS.md as a rule (table row with **How**: auto / script / shots / capture / QA and

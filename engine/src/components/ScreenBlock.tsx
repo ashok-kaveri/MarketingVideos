@@ -99,7 +99,7 @@ export const ScreenBlock: React.FC<{ block: Block; box: Box; radius?: number }> 
             const [x, y, w, h] = toBox(p.rect, f);
             const fs = (p.size ?? p.rect[3] * 0.5) * f.k;
             return (
-              <div key={`p${i}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, background: p.bg, display: 'flex', alignItems: 'center', justifyContent: p.align === 'center' ? 'center' : 'flex-start', gap: fs * 0.55, paddingLeft: (p.padX ?? 0) * f.k, overflow: 'hidden', whiteSpace: 'nowrap', boxSizing: 'border-box' }}>
+              <div key={`p${i}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, background: p.bg, borderRadius: (p.radius ?? 0) * f.k, display: 'flex', alignItems: 'center', justifyContent: p.align === 'center' ? 'center' : 'flex-start', gap: fs * 0.55, paddingLeft: (p.padX ?? 0) * f.k, overflow: 'hidden', whiteSpace: 'nowrap', boxSizing: 'border-box' }}>
                 {p.image && <Img src={staticFile(p.image)} style={{ height: (p.size ? p.size * 1.45 : p.rect[3] * 0.8) * f.k, width: 'auto', maxWidth: '100%', objectFit: 'contain', flex: 'none' }} />}
                 {p.icon && <Img src={staticFile(p.icon)} style={{ height: fs * 1.45, width: fs * 1.45, borderRadius: fs * 0.3, flex: 'none' }} />}
                 {p.text && <span style={{ fontFamily: patchFont, fontSize: fs, fontWeight: p.weight, color: p.color, overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.text}</span>}

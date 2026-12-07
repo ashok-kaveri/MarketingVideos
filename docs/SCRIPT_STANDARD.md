@@ -42,10 +42,10 @@ only the marker; `python3 tools/script_common.py <code>` writes the text (and `-
 ## product-weight
 <!-- common: product-weight -->
 ```
-Required in every video: `product-weight`, `product-dimensions`, `rules-two-sets`, `rules-labels`; `shipping-profile` + `shipping-profile-rate` and
-`labels-only` when live rates are supported; `customs-info` when international shipping is supported;
+Required in every video: `product-weight`, `product-dimensions`, `rules-two-sets`, `rules-labels`, `next-order` (right after the single label and print sections); (no `shipping-profile` / `shipping-profile-rate` / `labels-only`: once the rules are set, checkout rates show by
+themselves, so no manual Shopify step is shown — marketing, USPS v3 review, A#45); `customs-info` when international shipping is supported;
 `default-dimensions` once its screen is found for the store. Order: packaging → product-weight → product-dimensions
-→ default-dimensions → customs-info → rules-two-sets → rules-labels → carrier services → shipping-profile → shipping-profile-rate → labels-only → checkout.
+→ default-dimensions → customs-info → rules-two-sets → rules-labels → carrier services → checkout.
 Lines starting with `<!--` are notes: the engine and the voice skip them. See docs/REVIEW_LESSONS.md §8.
 
 ## Voice and tone

@@ -77,6 +77,8 @@ the last anchor. Use it whenever the narration describes the actions in the clip
       - { target: demo.email, text: orders@yourstore.com, bg: "#ffffff", color: "#000000", size: 28, weight: 400, pad_x: 12 }
       - { target: mail.button, text: Track your order, bg: "#4f34e2", color: "#fff", size: 30, align: center }
 ```
+`inset: [left, top, right, bottom]` moves each edge in (negative = out), for a box that sits off the visible shape; `radius` (source px) rounds the patch like the element it covers (Shopify sidebar app pill: `inset: [-16, -12, -11, 25], radius: 16`).
+`python3 tools/patch_check.py <c>` (also run by qa_check) lays every patch over its real source frames and flags an element edge peeking out, a patch sticking past the element, or a colour that doesn't match (crops in `review/patch_check/`). `check: false` skips a deliberate blank over a whole block.
 `image: brand/icons/ph_app_name.png` draws an image (marketing's official app name + icon) instead of `text`/`icon`, height from `size` or 80% of the box.
 An opaque box (source-pixel `size`, `pad_x`) with optional text and app icon. Use it for demo data over
 personal details on still screens (preferred to blur) and for wrong labels. Box the inside of an input,

@@ -12,71 +12,136 @@
 {
 "word": "follow",
 "start": 0.28,
-"end": 0.66
+"end": 0.68
 },
 {
 "word": "every",
-"start": 0.66,
-"end": 1.04
+"start": 0.68,
+"end": 1.08
 },
 {
 "word": "USPS",
-"start": 1.04,
-"end": 1.74
+"start": 1.08,
+"end": 1.84
 },
 {
-"word": "parcel,",
-"start": 1.74,
-"end": 2.42
-},
-{
-"word": "all",
-"start": 2.42,
-"end": 3.06
-},
-{
-"word": "the",
-"start": 3.06,
-"end": 3.2
-},
-{
-"word": "way",
-"start": 3.2,
-"end": 3.32
-},
-{
-"word": "to",
-"start": 3.32,
-"end": 3.5
-},
-{
-"word": "Delivered,",
-"start": 3.5,
-"end": 3.82
+"word": "parcel",
+"start": 1.84,
+"end": 2.48
 },
 {
 "word": "in",
-"start": 3.82,
-"end": 4.36
+"start": 2.48,
+"end": 2.78
 },
 {
 "word": "the",
-"start": 4.36,
-"end": 4.48
+"start": 2.78,
+"end": 2.94
 },
 {
 "word": "app's",
-"start": 4.48,
-"end": 4.72
+"start": 2.94,
+"end": 3.14
 },
 {
 "word": "Tracking",
-"start": 4.72,
-"end": 5.08
+"start": 3.14,
+"end": 3.52
 },
 {
 "word": "tab.",
-"start": 5.08,
-"end": 5.38
+"start": 3.52,
+"end": 3.94
+},
+{
+"word": "Open",
+"start": 4.58,
+"end": 4.86
+},
+{
+"word": "a",
+"start": 4.86,
+"end": 5.02
+},
+{
+"word": "shipment",
+"start": 5.02,
+"end": 5.32
+},
+{
+"word": "and",
+"start": 5.32,
+"end": 5.9
+},
+{
+"word": "click",
+"start": 5.9,
+"end": 6.1
+},
+{
+"word": "its",
+"start": 6.1,
+"end": 6.28
+},
+{
+"word": "tracking",
+"start": 6.28,
+"end": 6.58
+},
+{
+"word": "number",
+"start": 6.58,
+"end": 6.88
+},
+{
+"word": "to",
+"start": 6.88,
+"end": 7.06
+},
+{
+"word": "see",
+"start": 7.06,
+"end": 7.24
+},
+{
+"word": "every",
+"start": 7.24,
+"end": 7.58
+},
+{
+"word": "tracking",
+"start": 7.58,
+"end": 7.96
+},
+{
+"word": "event,",
+"start": 7.96,
+"end": 8.36
+},
+{
+"word": "all",
+"start": 8.36,
+"end": 8.96
+},
+{
+"word": "the",
+"start": 8.96,
+"end": 9.1
+},
+{
+"word": "way",
+"start": 9.1,
+"end": 9.26
+},
+{
+"word": "to",
+"start": 9.26,
+"end": 9.44
+},
+{
+"word": "Delivered.",
+"start": 9.44,
+"end": 9.74
 }
 ]

@@ -6,17 +6,17 @@
 
 x-qa: &qa
   - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-  - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+  - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
   - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
 
 x-qa-shipper: &qa_shipper        # rule forms: the "Shipper From Address" is a staff-named address
   - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-  - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+  - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
   - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
   - { target: demo.shipper?, text: Us Warehouse, bg: "#ffffff", color: "#303030", size: 26, weight: 400, pad_x: 20, align: left }
 
 x-shopify: &shopify_demo
-  - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+  - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#0a0a0a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
   - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
 
 scenes:
@@ -38,7 +38,7 @@ scenes:
     zoom: [480, 500, 2800, 1060]
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
       - { target: demo.person, text: Emma Clarke, bg: "#ffffff", color: "#202223", size: 33, weight: 400, pad_x: 22 }
       - { target: demo.company, text: Your Store Inc, bg: "#ffffff", color: "#202223", size: 33, weight: 400, pad_x: 22 }
@@ -55,8 +55,7 @@ scenes:
     carrier_logo: true
     zoom:
       - { target: carrier.usps_ship, on: "select USPS Ship" }
-      - { target: [2250, 180, 1550, 520], on: "click Add Account" }
-      - { target: [1300, 220, 1600, 700], on: "click Login" }        # USPS logo, text and Login
+      - { target: [2250, 180, 1550, 520], on: "click Add Account", until: "On Set Up" }   # then full screen: USPS v2 review (A#38)
     video:
       sync:
         - { src: 3.09, on: "select USPS Ship" }
@@ -72,38 +71,21 @@ scenes:
     type: screen
     source: 05b_usps_signin.png
     carrier_logo: true
-    zoom: [880, 250, 2954, 1662]
     highlights:
       - { target: [970, 740, 820, 540], on: "Sign in with" }       # User Name, Password, Sign In
-  - id: usps-details
+  - id: usps-details                                              # USPS v2 review: connects automatically after sign-in (A#39)
     chapter: 2
     type: screen
     source: 06_usps_account_details.png
-    hold: 1.5
-    zoom:
-      - { target: [480, 600, 2620, 720], on: "Customer Registration ID" }
-      - { target: [2300, 180, 1500, 420], on: "click Connect" }
+    hold: 1.0
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
       - { target: qa.test_mode?, bg: "#ffffff" }
     highlights:
-      - { target: carrier.crid, on: "Customer Registration ID", until: "account number" }
-      - { target: carrier.account_number, on: "account number", until: "Mailer IDs" }
-      - { target: [508, 975, 2510, 300], on: "Mailer IDs", until: "click Connect" }   # MID, Return MID, Manifest MID
-      - { target: carrier.connect, on: "click Connect" }                             # connected account: the button reads CONNECTED (open item)
-  - id: usps-connected
-    chapter: 2
-    type: screen
-    source: 07_usps_connected.png
-    zoom: [480, 230, 2440, 760]
-    patches:
-      - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
-      - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
-      - { target: qa.test_mode?, bg: "#ffffff" }
-    highlights: [{ target: carrier.connected, on: "Connected To Your" }]
+      - { target: [480, 250, 3250, 80], on: "connects your USPS Ship account automatically", until: "Customer Registration ID" }   # Connected To Your USPS Ship Account + CONNECTED
+      - { target: [508, 624, 3182, 704], on: "Customer Registration ID" }                                                        # CRID, account number, MIDs
   - id: usps-other-details
     chapter: 2
     type: screen
@@ -111,7 +93,7 @@ scenes:
     zoom: [480, 1060, 2650, 520]
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
       - { target: [520, 900, 400, 56], bg: "#ffffff" }   # "Connected in test mode"
     highlights:
@@ -143,16 +125,13 @@ scenes:
   - id: product-dimensions
     chapter: 3
     type: screen
-    source: 13_product_dimensions.png
-    zoom: [600, 100, 2920, 1120]
+    source: 13_product_dimensions.png                               # demo product as the first row (A#44)
+    zoom: [560, 220, 2954, 520]
     hold: 2.0
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
-      - { target: [496, 232, 3210, 850], bg: "#ffffff" }        # QA test products above Simple 1 (A#16)
-      - { target: [496, 1188, 3210, 880], bg: "#ffffff" }       # ... and below
-      - { target: [1820, 1104, 560, 60], text: Your Store, bg: "#ffffff", color: "#303030", size: 30, weight: 400, pad_x: 0, align: left }
     highlights: [{ target: product.dimensions, on: "dimensions" }]
   - id: customs-info
     chapter: 3
@@ -229,44 +208,6 @@ scenes:
       - { target: [488, 991, 2920, 508], on: "Action Details", until: "add conditions" }
       - { target: [488, 580, 2920, 373], on: "add conditions", until: "Update Rule" }
       - { target: rule.update, on: "click Update Rule" }
-  - id: shipping-profile
-    chapter: 3
-    type: screen
-    source: 17b_shopify_zone.png
-    shopify_logo: true
-    patches:
-      - { target: demo.org?, bg: "#0a0a0a" }
-      - { target: [140, 2050, 460, 100], bg: "#0a0a0a" }
-      - { target: [140, 400, 470, 100], bg: "#0a0a0a" }
-      - { target: shopify.app_rate_name, text: PH MultiCarrier Shipping Label (via app), bg: "#ffffff", color: "#303030", size: 24, weight: 550, pad_x: 0 }
-      - { target: [1520, 1433, 450, 40], text: PH MultiCarrier Shipping Label (via app), bg: "#ffffff", color: "#303030", size: 24, weight: 550, pad_x: 0 }   # International zone
-    zoom: [{ target: shopify.zone, on: "open your shipping profile" }]
-    highlights:
-      - { target: shopify.zone, on: "open your shipping profile", until: "Under your shipping zone" }
-      - { target: shopify.add_rate, on: "click Add shipping option" }
-  - id: shipping-profile-rate
-    chapter: 3
-    type: screen
-    source: 17c_shopify_add_rate.png
-    shopify_logo: true
-    patches:
-      - { target: demo.org?, bg: "#040404" }
-      - { target: [140, 2050, 460, 100], bg: "#040404" }
-      - { target: shopify.app, text: PH MultiCarrier Shipping Label, bg: "#ffffff", color: "#303030", size: 27, weight: 450, pad_x: 24 }
-      - { target: [1270, 470, 1900, 128], bg: "#ffffff" }
-      - { target: [1300, 258, 1840, 50], bg: "#ffffff" }
-      - { target: [140, 400, 470, 100], bg: "#040404" }
-    zoom: [{ target: [960, 120, 2380, 900], on: "Set the Rate type" }]
-    highlights:
-      - { target: shopify.carrier_option, on: "Rate type", until: "select the PH" }
-      - { target: shopify.app, on: "select the PH" }
-  - id: labels-only
-    chapter: 3
-    type: screen
-    source: 16a_rate_rule_active.png
-    patches: *qa_shipper
-    zoom: [{ target: [440, 150, 2950, 800], on: "Turn off" }]
-    highlights: [{ target: rule.active, on: "Turn off" }]
   - { id: checkout, chapter: 3, type: screen, source: 17_checkout_rates.png, shopify_logo: true, zoom: { target: [700, 560, 1700, 1600], on: "shipping address" }, highlights: [{ target: checkout.rates, on: "live USPS rates" }] }   # storefront checkout (demo buyer), screenshot from Chrome: Cloudflare blocks the automated capture
 
   # ── 04 Print USPS Ship labels ─────────────────────────────────────
@@ -287,7 +228,7 @@ scenes:
         - { src: 8.99, on: "Generate Label" }
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
       # demo values over the QA store's data: date line (store name), Fulfilled from (staff address name), account nickname
       # "USPS Ship Manual" -> USPS Ship; colours per phase (normal / page dimmed while saving / fields disabled), tools/auto_patch.py
@@ -316,7 +257,7 @@ scenes:
     video: { trim: [0, 3.8], sync: [{ src: 0.13, on: "Print Documents" }, { src: 2.07, on: "select Label" }] }
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
       - { target: [588, 384, 664, 40], text: "03 December 2026", bg: "#f1f1f1", color: "#595959", size: 28, weight: 400, pad_x: 4, align: left, from: 0, to: 5.84 }
       - { target: [1009, 590, 686, 62], text: "Us Warehouse, New York, 10118-0110, 350 5th Ave", bg: "#ffffff", color: "#969696", size: 28, weight: 400, pad_x: 27, align: left, from: 0, to: 5.84 }
@@ -324,6 +265,36 @@ scenes:
     highlights:
       - { target: print.button, on: "To print it", until: "Print Documents" }
       - { target: print.label, on: "select Label" }
+  - id: next-order                                                # marketing suggestion 2026-12-07 (A#43): #1705 -> arrow -> #1704
+    chapter: 4
+    type: screen
+    source: 19b_next_order.mp4
+    video:
+      cut: [[7.95, 17.4]]                                        # grid reload (the grid is tidied + scrolled at 17.4)
+      sync:
+        - { src: 3.07, on: "to open the next order" }
+        - { src: 5.0, on: "generate its label right there" }
+        - { src: 18.5, on: "select the next one" }
+    zoom:
+      - { target: [440, 499, 2954, 1661], on: "select the next one" }   # lower grid: #1704's row, the failed London row stays out
+    patches:
+      - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
+      - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
+      # #1705 (label created, fields disabled) / loading overlay / #1704 (fields enabled): tools/auto_patch.py
+      - { target: [588, 384, 664, 40], text: "03 December 2026", bg: "#f1f1f1", color: "#595959", size: 28, weight: 400, pad_x: 4, align: left, from: 0, to: 3.2 }
+      - { target: [588, 384, 664, 40], text: "03 December 2026", bg: "#c1c1c1", color: "#474747", size: 28, weight: 400, pad_x: 4, align: left, from: 3.2, to: 4.0 }
+      - { target: [588, 384, 664, 40], text: "02 December 2026", bg: "#f1f1f1", color: "#595959", size: 28, weight: 400, pad_x: 4, align: left, from: 4.0, to: 7.95 }
+      - { target: [1009, 590, 686, 62], text: "Us Warehouse, New York, 10118-0110, 350 5th Ave", bg: "#ffffff", color: "#969696", size: 28, weight: 400, pad_x: 27, align: left, from: 0, to: 3.2 }
+      - { target: [1009, 590, 686, 62], text: "Us Warehouse, New York, 10118-0110, 350 5th Ave", bg: "#cccccc", color: "#777777", size: 28, weight: 400, pad_x: 27, align: left, from: 3.2, to: 4.0 }
+      - { target: [1009, 590, 686, 62], text: "Us Warehouse, New York, 10118-0110, 350 5th Ave", bg: "#ffffff", color: "#1a1a1a", size: 28, weight: 400, pad_x: 27, align: left, from: 4.0, to: 7.95 }
+      - { target: [1009, 679, 686, 62], text: "USPS Ship", bg: "#ffffff", color: "#969696", size: 28, weight: 400, align: center, from: 0, to: 3.2 }
+      - { target: [1009, 679, 686, 62], text: "USPS Ship", bg: "#cccccc", color: "#777777", size: 28, weight: 400, align: center, from: 3.2, to: 4.0 }
+      - { target: [1009, 679, 686, 62], text: "USPS Ship", bg: "#ffffff", color: "#1a1a1a", size: 28, weight: 400, align: center, from: 4.0, to: 7.95 }
+    highlights:
+      - { target: order.next, on: "Click the right arrow", until: "to open the next order" }
+      - { target: order.generate, on: "generate its label right there", until: "Or go back" }
+      - { target: [488, 1903, 2860, 119], on: "select the next one" }   # #1704 row up to Total (grid.order runs 3888 px wide)
   - { id: edit-card, chapter: 4, type: statement, text: "Need to make changes?" }
   - id: edit-before-label
     chapter: 4
@@ -336,7 +307,7 @@ scenes:
         - { src: 4.82, on: "packaging details" }
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
       - { target: [588, 384, 664, 40], text: "03 December 2026", bg: "#f1f1f1", color: "#595959", size: 28, weight: 400, pad_x: 4, align: left, from: 0, to: 3.1 }
       - { target: [1009, 590, 686, 62], text: "Us Warehouse, New York, 10118-0110, 350 5th Ave", bg: "#ffffff", color: "#1a1a1a", size: 28, weight: 400, pad_x: 27, align: left, from: 0, to: 3.1 }
@@ -357,7 +328,7 @@ scenes:
         - { src: 16.3, on: "fulfils the order" }
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
       - { target: [588, 384, 664, 40], text: "03 December 2026", bg: "#f1f1f1", color: "#595959", size: 28, weight: 400, pad_x: 4, align: left, from: 0, to: 0.6 }
       - { target: [1009, 590, 686, 62], text: "Us Warehouse, New York, 10118-0110, 350 5th Ave", bg: "#ffffff", color: "#1a1a1a", size: 28, weight: 400, pad_x: 27, align: left, from: 0, to: 0.6 }
@@ -387,7 +358,7 @@ scenes:
         - { src: 7.4, on: "one label batch" }
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
       - { target: [2085, 739, 420, 54], text: "USPS Ship - Media Mail", bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left, from: 0.00, to: 0.60 }   # grid row 255 (before select)
       - { target: [2025, 739, 420, 54], text: "USPS Ship - Media Mail", bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left, from: 0.60, to: 3.20 }   # grid row 255
@@ -424,7 +395,7 @@ scenes:
       - { target: bulk.generate, on: "click Generate Labels", until: "They're created" }
       - { target: [2811, 416, 279, 60], on: "print them all" }    # Print Documents (batch.print is boxed only from 12.5 s)
 
-  # ── 05 Schedule USPS pickups ──────────────────────────────────────
+  # ── 05 Pickup & fulfil orders ───────────────────────────────────────────────────────────────────────────
   - id: pickup-request
     chapter: 5
     type: screen
@@ -437,7 +408,7 @@ scenes:
         - { src: 25.5, on: "Pickup tab" }
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
       - { target: [2848, 702, 270, 32], text: "USPS Ship -", bg: "#f4f4f4", color: "#303030", size: 27, weight: 400, pad_x: 10, align: left, from: 0.00, to: 1.40 }   # batch carrier cell, line 1
       - { target: [2848, 702, 270, 32], text: "USPS Ship -", bg: "#fafafa", color: "#303030", size: 27, weight: 400, pad_x: 10, align: left, from: 1.40, to: 8.20 }
@@ -455,19 +426,61 @@ scenes:
     highlights:
       - { target: pickup.request, on: "click Request Pickup", until: "USPS collects" }
       - { target: [488, 462, 3222, 298], on: "Pickup tab" }      # the three pickup requests
-  - id: manifest
+  - id: fulfil
     chapter: 5
+    type: screen
+    source: 25_fulfil.mp4
+    video:
+      trim: [0, 28]
+      cut: [[4.5, 23.9]]                                         # waiting for Shopify (PROCESSING -> FULFILLED)
+      sync:
+        - { src: 1.46, on: "The app fulfils" }
+        - { src: 23.95, on: "in Shopify" }
+    patches:
+      - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
+      - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
+      - { target: [2848, 674, 270, 32], text: "USPS Ship -", bg: "#fafafa", color: "#303030", size: 27, weight: 400, pad_x: 10, align: left, from: 0.00, to: 4.50 }   # batch carrier cell, line 1 (detail view)
+      - { target: [2848, 774, 270, 32], text: "USPS Ship -", bg: "#fafafa", color: "#303030", size: 27, weight: 400, pad_x: 10, align: left, from: 0.00, to: 4.50 }   # batch carrier cell, line 1 (detail view)
+      - { target: [2848, 650, 270, 32], text: "USPS Ship -", bg: "#fafafa", color: "#303030", size: 27, weight: 400, pad_x: 10, align: left, from: 23.90, to: 33.88 }   # batch carrier cell, line 1 (list view)
+      - { target: [2848, 750, 270, 32], text: "USPS Ship -", bg: "#fafafa", color: "#303030", size: 27, weight: 400, pad_x: 10, align: left, from: 23.90, to: 33.88 }   # batch carrier cell, line 1 (list view)
+    highlights:
+      - { target: batch.fulfil, on: "click Mark as Fulfilled", until: "The app fulfils" }
+      - { target: [2480, 630, 330, 170], on: "in Shopify" }      # Fulfillment Status: FULFILLED
+  - id: tracking-email
+    chapter: 5
+    type: screen
+    source: 26_tracking_email.png
+    shopify_logo: true
+    zoom:                                                        # USPS v2 review: the customer's email, large (A#42)
+      - { target: [460, 470, 2954, 1662], on: "shipping confirmation" }
+      - { target: [1300, 500, 1240, 1160], on: "This is the email" }
+    patches:
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#050505", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
+      - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
+      - { target: demo.mail_store, text: Your Store, bg: "#ffffff", color: "#333333", size: 52, weight: 400, pad_x: 1, align: left }
+      - { target: [2255, 650, 225, 52], bg: "#ffffff" }           # "Not delivered" (test store email)
+      - { target: [1460, 195, 420, 46], text: Online Store, bg: "#7f7f7f", color: "#1a1a1a", size: 27, weight: 400, pad_x: 6, align: left }   # "Usps ship auto (via import)"
+      - { target: [1588, 2010, 200, 44], text: Online Store, bg: "#7f7f7f", color: "#1a1a1a", size: 27, weight: 400, pad_x: 6, align: left }   # timeline: "...on Usps ship auto"
+      - { target: [1160, 1665, 448, 62], inset: [-4, 4, -8, -6], text: PH MultiCarrier Shipping Label, icon: true, bg: "#7f7f7f", color: "#101010", size: 25, weight: 400, pad_x: 4, align: left }   # timeline: QA app name + icon
+      - { target: [1160, 1857, 448, 62], inset: [-4, -10, -8, -6], text: PH MultiCarrier Shipping Label, icon: true, bg: "#7f7f7f", color: "#101010", size: 25, weight: 400, pad_x: 4, align: left }
+    hold: 1.0
+    highlights: [{ target: [1375, 1428, 1090, 66], on: "USPS tracking number" }]   # USPS tracking number line
+
+  # ── 06 Manifest & track orders (manifest only after fulfilment) ──
+  - id: manifest                                                  # after fulfilment: USPS v2 review (A#40)
+    chapter: 6
     type: screen
     source: 24_manifest.mp4
     video:
       trim: [0, 9.2]
       cut: [[1.0, 6.9]]
       sync:
-        - { src: 0.13, on: "Open the Manifest tab" }
-        - { src: 7.24, on: "print it" }
+        - { src: 0.13, on: "open the Manifest tab" }
+        - { src: 7.24, on: "print the manifest" }
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
       - { target: [1088, 489, 330, 48], text: "USPS Ship", bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 12, align: left, from: 0.00, to: 7.30 }   # manifest carrier
       - { target: [1088, 489, 330, 48], text: "USPS Ship", bg: "#f7f7f7", color: "#303030", size: 27, weight: 400, pad_x: 12, align: left, from: 7.30, to: 11.66 }
@@ -480,76 +493,24 @@ scenes:
       - { target: [1088, 783, 330, 48], text: "USPS Ship", bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 12, align: left, from: 0.00, to: 11.66 }   # manifest carrier
       - { target: [1637, 783, 250, 48], text: "Us Warehouse", bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left, from: 0.00, to: 11.66 }   # manifest address
     highlights:
-      - { target: manifest.tab, on: "Open the Manifest tab", until: "print it" }
-      - { target: manifest.print, on: "print it" }
-
-  # ── 06 Fulfil & track orders ──────────────────────────────────────
-  - id: fulfil
+      - { target: manifest.tab, on: "open the Manifest tab", until: "print the manifest" }
+      - { target: manifest.print, on: "print the manifest" }
+  - id: tracking-dashboard                                         # USPS v2 review: Delivered + every event (A#41)
     chapter: 6
     type: screen
-    source: 25_fulfil.mp4
+    source: 27_tracking_delivered.mp4                              # app's Tracking tab + panel, DEMO data (QA test mode never delivers)
+    zoom: { target: [2900, 330, 940, 1420], on: "every tracking event" }   # the events panel
     video:
-      trim: [0, 28]
-      cut: [[4.5, 23.9]]                                         # waiting for Shopify (PROCESSING -> FULFILLED)
       sync:
-        - { src: 1.46, on: "The app fulfils" }
-        - { src: 23.95, on: "in Shopify" }
+        - { src: 3.94, on: "Open a shipment" }
+        - { src: 8.46, on: "click its tracking number" }
     patches:
       - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
+      - { target: qa.sidebar?, inset: [-16, -12, -11, 25], radius: 16, text: PH MultiCarrier Sh…, icon: true, bg: "#2a2a2a", color: "#e3e3e3", size: 26, weight: 550, pad_x: 14 }
       - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
-      - { target: [2848, 674, 270, 32], text: "USPS Ship -", bg: "#fafafa", color: "#303030", size: 27, weight: 400, pad_x: 10, align: left, from: 0.00, to: 4.50 }   # batch carrier cell, line 1 (detail view)
-      - { target: [2848, 774, 270, 32], text: "USPS Ship -", bg: "#fafafa", color: "#303030", size: 27, weight: 400, pad_x: 10, align: left, from: 0.00, to: 4.50 }   # batch carrier cell, line 1 (detail view)
-      - { target: [2848, 650, 270, 32], text: "USPS Ship -", bg: "#fafafa", color: "#303030", size: 27, weight: 400, pad_x: 10, align: left, from: 23.90, to: 33.88 }   # batch carrier cell, line 1 (list view)
-      - { target: [2848, 750, 270, 32], text: "USPS Ship -", bg: "#fafafa", color: "#303030", size: 27, weight: 400, pad_x: 10, align: left, from: 23.90, to: 33.88 }   # batch carrier cell, line 1 (list view)
     highlights:
-      - { target: batch.fulfil, on: "click Mark as Fulfilled", until: "The app fulfils" }
-      - { target: [2480, 630, 330, 170], on: "in Shopify" }      # Fulfillment Status: FULFILLED
-  - id: tracking-email
-    chapter: 6
-    type: screen
-    source: 26_tracking_email.png
-    shopify_logo: true
-    zoom: [460, 470, 2954, 1662]                                 # the email dialog
-    patches:
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
-      - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
-      - { target: demo.mail_store, text: Your Store, bg: "#ffffff", color: "#333333", size: 52, weight: 400, pad_x: 1, align: left }
-      - { target: [2255, 650, 225, 52], bg: "#ffffff" }           # "Not delivered" (test store email)
-      - { target: [1460, 195, 420, 46], text: Online Store, bg: "#7f7f7f", color: "#1a1a1a", size: 27, weight: 400, pad_x: 6, align: left }   # "Usps ship auto (via import)"
-      - { target: [1588, 2010, 172, 44], text: Online Store, bg: "#7f7f7f", color: "#1a1a1a", size: 27, weight: 400, pad_x: 6, align: left }   # timeline: "...on Usps ship auto"
-      - { target: [1160, 1665, 448, 62], text: PH MultiCarrier Shipping Label, icon: true, bg: "#7f7f7f", color: "#101010", size: 25, weight: 400, pad_x: 4, align: left }   # timeline: QA app name + icon
-      - { target: [1160, 1857, 448, 62], text: PH MultiCarrier Shipping Label, icon: true, bg: "#7f7f7f", color: "#101010", size: 25, weight: 400, pad_x: 4, align: left }
-    highlights: [{ target: [1375, 1428, 1090, 66], on: "tracking number" }]   # USPS tracking number line
-  - id: tracking-dashboard
-    chapter: 6
-    type: screen
-    source: 27_tracking_dashboard.png
-    patches:
-      - { target: [466, 36, 560, 52], text: PH MultiCarrier Shipping Label, icon: true, bg: "#ffffff", color: "#303030", size: 27, weight: 600, pad_x: 4 }
-      - { target: qa.sidebar?, text: PH MultiCarrier Sh…, icon: true, bg: "#303030", color: "#e3e3e3", size: 26, weight: 550, pad_x: 8 }
-      - { target: [36, 2072, 330, 56], text: Your Store, bg: "#080808", color: "#e3e3e3", size: 28, weight: 500, pad_x: 4, align: left }   # store switcher (QA store name)
-      - { target: [1045, 499, 380, 52], text: Your Store, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1486, 499, 420, 52], text: USPS Ship - Media Mail, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1045, 651, 380, 52], text: Your Store, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1486, 651, 420, 52], text: USPS Ship - Media Mail, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1045, 803, 380, 52], text: Your Store, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1486, 803, 420, 52], text: USPS Ship - Media Mail, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1045, 955, 380, 52], text: Your Store, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1486, 955, 420, 52], text: USPS Ship - Media Mail, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1045, 1107, 380, 52], text: Your Store, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1486, 1107, 420, 52], text: USPS Ship - Media Mail, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1045, 1259, 380, 52], text: Your Store, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1486, 1259, 420, 52], text: USPS Ship - Media Mail, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1045, 1411, 380, 52], text: Your Store, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1486, 1411, 420, 52], text: USPS Ship - Media Mail, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1045, 1563, 380, 52], text: Your Store, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1486, 1563, 420, 52], text: USPS Ship - Media Mail, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1045, 1715, 380, 52], text: Your Store, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-      - { target: [1486, 1715, 420, 52], text: USPS Ship - Media Mail, bg: "#ffffff", color: "#303030", size: 27, weight: 400, pad_x: 11, align: left }
-    highlights:
-      - { target: tracking.status_filter, on: "Delivered", until: "Tracking tab" }
-      - { target: [1215, 138, 180, 60], on: "Tracking tab" }
+      - { target: tracking.first_status, on: "Tracking tab", until: "Open a shipment" }
+      - { target: tracking.delivered, on: "all the way to Delivered" }
 
   # ── Outro (Shopify + carrier logos automatic) ─────────────────────
   - { id: recap, type: recap }

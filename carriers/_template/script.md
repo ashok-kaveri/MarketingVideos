@@ -23,14 +23,9 @@ The app uses two sets of rules, and creates both for you when you connect <CARRI
 <!-- common: rules-labels -->
 Automation, under Setup, decides the <CARRIER> service used when you generate labels. Click Edit on the <CARRIER> rule, and choose the service under Action Details. You can add conditions here too, then click Update Rule.
 
-## shipping-profile
-<!-- common: shipping-profile -->
-To show live <CARRIER> rates at checkout, add the app to your Shopify shipping profile. In Shopify, go to Settings, Shipping and delivery, and open your shipping profile. Under your shipping zone, click Add shipping option.
+<!-- No shipping-profile / labels-only sections (A#45): after the rules, go straight to checkout.
+     Then the single label (open an order from the list, Generate Label) and print sections. -->
 
-## shipping-profile-rate
-<!-- common: shipping-profile-rate -->
-Set the Rate type to Carrier or app calculated, and select the PH MultiCarrier Shipping Label app.
-
-## labels-only
-<!-- common: labels-only -->
-Only want <CARRIER> for labels? Turn off the <CARRIER> rule in Rate Automation, or leave the app out of your shipping profile, and keep your own shipping rates at checkout.
+## next-order
+<!-- common: next-order -->
+Done with this order? Click the right arrow at the top right to open the next order and generate its label right there. Or go back to your orders, select the next one, and generate its label.

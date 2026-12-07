@@ -25,10 +25,7 @@ then select USPS Ship and click Add Account. On Set Up USPS Ship Account, click 
 You'll be taken to the USPS sign-in page. Sign in with your USPS business account and allow access.
 
 ## usps-details
-Back in the app, choose your Customer Registration ID, account number and Mailer IDs from the lists, then click Connect.
-
-## usps-connected
-The app shows Connected To Your USPS Ship Account.
+As soon as you sign in, the app connects your USPS Ship account automatically. Back in the app, you'll see Connected To Your USPS Ship Account, with your Customer Registration ID, account number and Mailer IDs already filled in from USPS.
 
 ## usps-other-details
 Now open Other Details. Choose your Price Type, such as Commercial or Contract rates, and set your Pickup Location, so the USPS carrier knows where to collect your parcels.
@@ -71,26 +68,18 @@ The services depend on where you ship. Within the US, buyers can choose services
 ## rates-rule
 click Edit on the USPS Ship rule, and choose your services under Action Details. You can also add conditions, such as shipping zone, cart total or order weight. Then click Update Rule.
 
-## shipping-profile
-<!-- common: shipping-profile -->
-To show live USPS Ship rates at checkout, add the app to your Shopify shipping profile. In Shopify, go to Settings, Shipping and delivery, and open your shipping profile. Under your shipping zone, click Add shipping option.
-
-## shipping-profile-rate
-<!-- common: shipping-profile-rate -->
-Set the Rate type to Carrier or app calculated, and select the PH MultiCarrier Shipping Label app.
-
-## labels-only
-<!-- common: labels-only -->
-Only want USPS Ship for labels? Turn off the USPS Ship rule in Rate Automation, or leave the app out of your shipping profile, and keep your own shipping rates at checkout.
-
 ## checkout
-Now, when buyers enter their shipping address at checkout, they'll see live USPS rates, calculated from the product's weight and dimensions, the packaging, and the shipping origin and destination.
+That's all it takes. When buyers enter their shipping address at checkout, they'll automatically see live USPS rates, calculated from the product's weight and dimensions, the packaging, and the shipping origin and destination.
 
 ## single-label
 Next, let's print USPS labels. Open an order to review the shipping address and the packaging details. Then check the shipping service, and click Generate Label.
 
 ## print-label
 To print it, open Print Documents and select Label.
+
+## next-order
+<!-- common: next-order -->
+Done with this order? Click the right arrow at the top right to open the next order and generate its label right there. Or go back to your orders, select the next one, and generate its label.
 
 ## edit-card
 Need to make changes before generating the label?
@@ -110,17 +99,17 @@ Just select multiple orders and click Generate Labels. They're created together 
 ## pickup-request
 Ready for collection? Select the orders and click Request Pickup. USPS collects your parcels from the pickup location you chose, and you can follow each request in the Pickup tab.
 
-## manifest
-Need a manifest for the pickup? Open the Manifest tab and print it, so the carrier can scan all your parcels at once.
-
 ## fulfil
 Once your parcels are ready, click Mark as Fulfilled. The app fulfils the orders in Shopify and adds the tracking details,
 
 ## tracking-email
-and Shopify emails each customer their tracking number.
+and Shopify emails each customer a shipping confirmation. This is the email your customer receives, with their USPS tracking number, so they can follow the parcel all the way to their door.
+
+## manifest
+Once the orders are fulfilled, open the Manifest tab and print the manifest, so USPS can scan all your parcels at once at pickup.
 
 ## tracking-dashboard
-You can follow every USPS parcel, all the way to Delivered, in the app's Tracking tab.
+You can follow every USPS parcel in the app's Tracking tab. Open a shipment and click its tracking number to see every tracking event, all the way to Delivered.
 
 ## recap
 That's how you can automate your USPS shipping on Shopify with the PH MultiCarrier Shipping Label app.

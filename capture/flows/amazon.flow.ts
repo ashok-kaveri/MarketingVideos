@@ -4,8 +4,8 @@
 // Rules (docs/REVIEW_LESSONS.md): demo orders only; nothing is SAVED on the store (Connect, Update Rule and the
 // packing method are hovered + boxed, not clicked); every block the voice names gets a box; demo values are
 // painted over personal details by shots.yaml patches (boxes demo.*).
-// Not captured here: 06_amazon_signin.mov (Amazon-hosted sign-in, record by hand) and 17_checkout_rates.mp4
-// (storefront checkout, store password + rates: TODO).
+// Not captured: the Amazon-hosted sign-in (a statement card; recording it would register a second account on the store).
+// 17_checkout_rates.mp4: storefront checkout, opt-in, run by the user (store password).
 import type { FrameLocator, Locator, Page } from '@playwright/test';
 import OrderGridPage from '@pages/orders/orderGridPage';
 import OrderSummaryPage from '@pages/orders/orderSummaryPage';
@@ -469,6 +469,10 @@ test('17 checkout rates', async ({ cap }) => {
   await checkout.handleShopifyPasswordIfPresent();
   await checkout.openCheckoutFromFeaturedProduct('BLAZER');
   await wait(cap.page, 3000);
+  // The whole checkout in one view (address, Shipping method with the rate, order summary): at 100% the rate row is
+  // cut by the bottom edge (Amazon review 3:37, asked twice). Scale the page, not the camera.
+  await cap.page.evaluate(() => { document.documentElement.style.zoom = '0.8'; window.scrollTo(0, 0); });
+  await wait(cap.page, 500);
   const clip = await cap.clip('17_checkout_rates.mp4');
   clip.mark('enter shipping address');
   await checkout.fillGuestCheckoutAddress({
@@ -529,9 +533,29 @@ test.describe('labels', () => {
   }
 
   test('18-19 single label + print', async ({ cap }) => {
-    const summary = await openOrderReady(cap, single);
+    // Starts on the order list and clicks the order (review 3:54: the voice says "Open an order" but v5 opened on the
+    // order page). The demo product has no dimensions: they are typed after the order opens, inside "dims start" ->
+    // "dims set", which shots.yaml cuts.
+    const grid = new OrderGridPage(cap.page);
+    await grid.navigateToAppAndWaitForOrders([single]);
     const f = app(cap.page);
+    const summary = new OrderSummaryPage(cap.page);
     const clip = await startClip(cap, '18_single_label.mp4');
+    await wait(cap.page, 1500);
+    const link = f.getByRole('link', { name: single }).first();
+    await clip.box('grid.order', link.locator('xpath=ancestor::tr[1]'));
+    await clip.box('grid.order_link', link);
+    await link.hover({ timeout: 3_000 }).catch(() => {});
+    await wait(cap.page, 1200);
+    clip.mark('click order');
+    await link.click();
+    await f.getByText('Order Summary Details').first().waitFor({ timeout: 30_000 });
+    await wait(cap.page, 1500);
+    clip.mark('dims start');
+    await opt('dimensions', () => summary.setPackageDimensions('30', '20', '10'));
+    await cap.page.mouse.move(10, 10);
+    await wait(cap.page, 1500);
+    clip.mark('dims set');
     await storeLine(clip, f);
     await clip.box('order.recipient', f.getByText('Recipient', { exact: true }).first().locator('xpath=ancestor::*[contains(@class,"card") or contains(@class,"Card")][1]'));
     clip.mark('shipping address');
@@ -579,22 +603,55 @@ test.describe('labels', () => {
     await clip2.stop();
   });
 
+  // 20: the edit forms themselves (review 4:17: "explanation & screenplay not good"): open the Recipient pencil to show
+  // the Edit Address form, close it unsaved; then the Packing Summary pencil to show box / weight / dimensions, close it.
   test('20 edit before label', async ({ cap }) => {
     await openOrderReady(cap, edit);
     const f = app(cap.page);
+    const pencil = (heading: RegExp | string) => f.getByText(heading, { exact: typeof heading === 'string' }).first()
+      .locator('xpath=ancestor::*[.//button or .//*[contains(@class,"edit")]][1]').locator('button, [class*="edit"]').first();
+    // The edit forms are side panels, not role=dialog: a heading (e.g. "Shipping Address") with Close / Save buttons.
+    const closeBtn = () => f.getByRole('button', { name: 'Close', exact: true }).filter({ visible: true }).last();
+    const dialog = () => closeBtn().locator('xpath=ancestor::*[.//*[self::h1 or self::h2 or self::h3]][1]');
+    const closeDialog = async () => {
+      await closeBtn().click({ timeout: 5_000 }).catch(() => cap.page.keyboard.press('Escape'));   // Close: nothing saved
+      await wait(cap.page, 1200);
+    };
     const clip = await startClip(cap, '20_edit_order.mp4');
     await storeLine(clip, f);
-    const pencils = f.locator('[class*="edit"], button:has(svg)').filter({ hasNot: f.getByText(/./) });
-    const recipient = f.getByText(/^Recipient( Address)?$/).first().locator('xpath=ancestor::*[.//button or .//*[contains(@class,"edit")]][1]').locator('button, [class*="edit"]').first();
-    await dumpAria(cap, '20_order_edit', f.locator('body'));
-    // the pencil in the card's own header (the first control *after* the heading is REFRESH RATES further down)
-    const packing = f.getByText('Packing Summary', { exact: true }).first().locator('xpath=ancestor::*[.//button or .//*[contains(@class,"edit")]][1]').locator('button, [class*="edit"]').first();
-    void pencils;
-    if (await recipient.isVisible().catch(() => false)) { await clip.box('order.recipient_edit', recipient); clip.mark('Recipient section'); await recipient.hover({ timeout: 3_000 }).catch(() => {}); await wait(cap.page, 2500); }
-    if (await packing.isVisible().catch(() => false)) {
-      // the whole Packing Summary card in view, not just its pencil (A#7)
-      await f.getByText('Packing Summary', { exact: true }).first().evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'smooth' })).catch(() => packing.scrollIntoViewIfNeeded());   // heading at mid-screen: the card's table fits below
-      await wait(cap.page, 1200); await storeLine(clip, f); await clip.box('order.packing_edit', packing); clip.mark('packaging details'); await packing.hover({ timeout: 3_000 }).catch(() => {}); await wait(cap.page, 2500); }
+    const recipient = pencil(/^Recipient( Address)?$/);
+    await clip.box('order.recipient_edit', recipient);
+    clip.mark('Recipient section');
+    await recipient.hover({ timeout: 3_000 }).catch(() => {});
+    await wait(cap.page, 1500);
+    clip.mark('click Edit Address');
+    await recipient.click();
+    await closeBtn().waitFor({ timeout: 10_000 }).catch(() => console.log('⚠️  no Edit Address form'));
+    await wait(cap.page, 1200);
+    await clip.box('order.address_form', dialog());
+    clip.mark('address form');
+    await wait(cap.page, 3500);
+    clip.mark('click Cancel (address)');
+    await closeDialog();
+    await f.getByText('Packing Summary', { exact: true }).first().evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+    await wait(cap.page, 1200);
+    await storeLine(clip, f);
+    const packing = pencil('Packing Summary');
+    await clip.box('order.packing_edit', packing);
+    clip.mark('packaging details');
+    await packing.hover({ timeout: 3_000 }).catch(() => {});
+    await wait(cap.page, 1500);
+    clip.mark('click Edit Packaging');
+    await packing.click();
+    await closeBtn().waitFor({ timeout: 10_000 }).catch(() => console.log('⚠️  no packaging form'));
+    await wait(cap.page, 1200);
+    await dumpAria(cap, '20_edit_packaging', dialog());
+    await clip.box('order.packing_form', dialog());
+    clip.mark('packaging form');
+    await wait(cap.page, 3500);
+    clip.mark('click Cancel (packaging)');
+    await closeDialog();
+    await wait(cap.page, 1000);
     await clip.stop();
   });
 

@@ -2,106 +2,106 @@
 {
 "word": "Once",
 "start": 0.0,
-"end": 0.22
+"end": 0.2
 },
 {
 "word": "your",
-"start": 0.22,
-"end": 0.4
+"start": 0.2,
+"end": 0.36
 },
 {
 "word": "parcels",
-"start": 0.4,
-"end": 0.72
+"start": 0.36,
+"end": 0.68
 },
 {
 "word": "are",
-"start": 0.72,
-"end": 1.04
+"start": 0.68,
+"end": 1.0
 },
 {
 "word": "ready,",
-"start": 1.04,
-"end": 1.38
+"start": 1.0,
+"end": 1.34
 },
 {
 "word": "click",
-"start": 1.7,
-"end": 1.9
+"start": 1.64,
+"end": 1.8
 },
 {
 "word": "Mark",
-"start": 1.9,
-"end": 2.16
+"start": 1.8,
+"end": 2.06
 },
 {
 "word": "as",
-"start": 2.16,
-"end": 2.5
+"start": 2.06,
+"end": 2.38
 },
 {
 "word": "Fulfilled.",
-"start": 2.5,
-"end": 3.02
+"start": 2.38,
+"end": 2.78
 },
 {
 "word": "The",
-"start": 3.68,
-"end": 3.82
+"start": 3.56,
+"end": 3.72
 },
 {
 "word": "app",
-"start": 3.82,
-"end": 4.04
+"start": 3.72,
+"end": 3.92
 },
 {
 "word": "fulfils",
-"start": 4.04,
-"end": 4.52
+"start": 3.92,
+"end": 4.38
 },
 {
 "word": "the",
-"start": 4.52,
-"end": 4.72
+"start": 4.38,
+"end": 4.58
 },
 {
 "word": "orders",
-"start": 4.72,
-"end": 4.96
+"start": 4.58,
+"end": 4.84
 },
 {
 "word": "in",
-"start": 4.96,
-"end": 5.28
+"start": 4.84,
+"end": 5.12
 },
 {
 "word": "Shopify",
-"start": 5.28,
-"end": 5.86
+"start": 5.12,
+"end": 5.68
 },
 {
 "word": "and",
-"start": 5.86,
-"end": 6.4
+"start": 5.68,
+"end": 6.2
 },
 {
 "word": "adds",
-"start": 6.4,
-"end": 6.7
+"start": 6.2,
+"end": 6.52
 },
 {
 "word": "the",
-"start": 6.7,
-"end": 6.88
+"start": 6.52,
+"end": 6.68
 },
 {
 "word": "tracking",
-"start": 6.88,
-"end": 7.16
+"start": 6.68,
+"end": 6.98
 },
 {
 "word": "details,",
-"start": 7.16,
-"end": 7.66
+"start": 6.98,
+"end": 7.48
 }
 ]

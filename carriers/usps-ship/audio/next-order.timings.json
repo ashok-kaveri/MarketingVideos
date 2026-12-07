@@ -1,0 +1,187 @@
+[
+{
+"word": "Done",
+"start": 0.0,
+"end": 0.26
+},
+{
+"word": "with",
+"start": 0.26,
+"end": 0.46
+},
+{
+"word": "this",
+"start": 0.46,
+"end": 0.66
+},
+{
+"word": "order?",
+"start": 0.66,
+"end": 0.92
+},
+{
+"word": "Click",
+"start": 1.56,
+"end": 1.68
+},
+{
+"word": "the",
+"start": 1.68,
+"end": 1.88
+},
+{
+"word": "right",
+"start": 1.88,
+"end": 2.08
+},
+{
+"word": "arrow",
+"start": 2.08,
+"end": 2.44
+},
+{
+"word": "at",
+"start": 2.44,
+"end": 2.62
+},
+{
+"word": "the",
+"start": 2.62,
+"end": 2.76
+},
+{
+"word": "top",
+"start": 2.76,
+"end": 3.06
+},
+{
+"word": "right",
+"start": 3.42,
+"end": 3.54
+},
+{
+"word": "to",
+"start": 3.54,
+"end": 3.74
+},
+{
+"word": "open",
+"start": 3.74,
+"end": 4.0
+},
+{
+"word": "the",
+"start": 4.0,
+"end": 4.16
+},
+{
+"word": "next",
+"start": 4.16,
+"end": 4.42
+},
+{
+"word": "order",
+"start": 4.42,
+"end": 4.64
+},
+{
+"word": "and",
+"start": 4.64,
+"end": 5.0
+},
+{
+"word": "generate",
+"start": 5.0,
+"end": 5.34
+},
+{
+"word": "its",
+"start": 5.34,
+"end": 5.6
+},
+{
+"word": "label",
+"start": 5.6,
+"end": 5.88
+},
+{
+"word": "right",
+"start": 5.88,
+"end": 6.14
+},
+{
+"word": "there.",
+"start": 6.14,
+"end": 6.5
+},
+{
+"word": "Or",
+"start": 7.02,
+"end": 7.24
+},
+{
+"word": "go",
+"start": 7.24,
+"end": 7.44
+},
+{
+"word": "back",
+"start": 7.44,
+"end": 7.66
+},
+{
+"word": "to",
+"start": 7.66,
+"end": 7.86
+},
+{
+"word": "your",
+"start": 7.86,
+"end": 7.94
+},
+{
+"word": "orders,",
+"start": 7.94,
+"end": 8.26
+},
+{
+"word": "select",
+"start": 8.72,
+"end": 8.92
+},
+{
+"word": "the",
+"start": 8.92,
+"end": 9.14
+},
+{
+"word": "next",
+"start": 9.14,
+"end": 9.36
+},
+{
+"word": "one,",
+"start": 9.36,
+"end": 9.58
+},
+{
+"word": "and",
+"start": 9.84,
+"end": 10.0
+},
+{
+"word": "generate",
+"start": 10.0,
+"end": 10.28
+},
+{
+"word": "its",
+"start": 10.28,
+"end": 10.66
+},
+{
+"word": "label.",
+"start": 10.66,
+"end": 10.92
+}
+]

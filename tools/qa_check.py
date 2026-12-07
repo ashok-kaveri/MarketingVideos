@@ -28,6 +28,11 @@ def add(ok, check, detail=""):
 p = subprocess.run(["node", "scripts/build-props.mjs", code], cwd=ROOT / "engine", capture_output=True, text=True)
 add(p.returncode == 0, "shots.yaml / script.md / captures / boxes consistent", (p.stderr or p.stdout).strip().splitlines()[-1] if (p.stderr or p.stdout).strip() else "")
 
+# 1b. patches fit what they cover (REVIEW_LESSONS A#31): no element edge peeking out, no block sticking out
+pc = subprocess.run([sys.executable, str(ROOT / "tools" / "patch_check.py"), code], capture_output=True, text=True)
+flags = [l for l in pc.stdout.splitlines() if l.startswith("| ") and not l.startswith("| scene")]
+add(pc.returncode == 0, "patches aligned (tools/patch_check.py)", f"{len(flags)} problem(s), see review/patch_check/report.md" if flags else (pc.stderr.strip().splitlines() or [""])[-1])
+
 # 2. technical
 probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)]))
 v = next(s for s in probe["streams"] if s["codec_type"] == "video")

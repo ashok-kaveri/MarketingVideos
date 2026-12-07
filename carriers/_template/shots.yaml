@@ -3,3 +3,14 @@
 # Shopify + carrier logos come on the title and closing cards automatically (#14, #33, #38).
 scenes:
   - { id: intro, type: title }
+  # next-order (common block, every carrier): capture 19b_next_order.mp4 with nextOrderClip() from capture/flows/common/labels-tour.ts
+  # - id: next-order
+  #   chapter: <labels chapter>
+  #   type: screen
+  #   source: 19b_next_order.mp4
+  #   video: { sync: [{ src: <mark "click next order">, on: "Click the right arrow" }, { src: <mark "back to orders">, on: "Or go back" }] }
+  #   patches: *qa
+  #   highlights:
+  #     - { target: order.next, on: "Click the right arrow", until: "generate its label right there" }
+  #     - { target: order.generate, on: "generate its label right there", until: "Or go back" }
+  #     - { target: grid.order, on: "select the next one" }

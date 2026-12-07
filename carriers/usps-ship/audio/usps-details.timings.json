@@ -1,102 +1,207 @@
 [
 {
-"word": "Back",
+"word": "As",
 "start": 0.0,
-"end": 0.2
+"end": 0.12
 },
 {
-"word": "in",
-"start": 0.2,
-"end": 0.34
+"word": "soon",
+"start": 0.12,
+"end": 0.26
 },
 {
-"word": "the",
-"start": 0.34,
-"end": 0.48
+"word": "as",
+"start": 0.26,
+"end": 0.38
 },
 {
-"word": "app,",
-"start": 0.48,
+"word": "you",
+"start": 0.38,
+"end": 0.52
+},
+{
+"word": "sign",
+"start": 0.52,
 "end": 0.72
 },
 {
-"word": "choose",
-"start": 0.98,
-"end": 1.12
-},
-{
-"word": "your",
-"start": 1.12,
-"end": 1.7
-},
-{
-"word": "Customer",
-"start": 1.7,
-"end": 1.7
-},
-{
-"word": "Registration",
-"start": 1.7,
-"end": 2.3
-},
-{
-"word": "ID,",
-"start": 2.3,
-"end": 2.86
-},
-{
-"word": "account",
-"start": 3.76,
-"end": 3.76
-},
-{
-"word": "number",
-"start": 3.76,
-"end": 4.1
-},
-{
-"word": "and",
-"start": 4.1,
-"end": 4.38
-},
-{
-"word": "Mailer",
-"start": 4.38,
-"end": 4.8
-},
-{
-"word": "IDs",
-"start": 4.8,
-"end": 5.36
-},
-{
-"word": "from",
-"start": 5.36,
-"end": 5.52
+"word": "in,",
+"start": 0.72,
+"end": 1.06
 },
 {
 "word": "the",
+"start": 1.36,
+"end": 1.5
+},
+{
+"word": "app",
+"start": 1.5,
+"end": 1.7
+},
+{
+"word": "connects",
+"start": 1.7,
+"end": 2.08
+},
+{
+"word": "your",
+"start": 2.08,
+"end": 2.3
+},
+{
+"word": "USPS",
+"start": 2.3,
+"end": 3.1
+},
+{
+"word": "Ship",
+"start": 3.1,
+"end": 3.54
+},
+{
+"word": "account",
+"start": 3.54,
+"end": 3.96
+},
+{
+"word": "automatically.",
+"start": 3.96,
+"end": 4.54
+},
+{
+"word": "Back",
 "start": 5.52,
 "end": 5.66
 },
 {
-"word": "lists,",
+"word": "in",
 "start": 5.66,
+"end": 5.8
+},
+{
+"word": "the",
+"start": 5.8,
 "end": 5.92
 },
 {
-"word": "then",
-"start": 6.34,
-"end": 6.54
+"word": "app,",
+"start": 5.92,
+"end": 6.22
 },
 {
-"word": "click",
-"start": 6.54,
-"end": 6.82
+"word": "you'll",
+"start": 6.48,
+"end": 6.72
 },
 {
-"word": "Connect.",
-"start": 6.82,
-"end": 7.1
+"word": "see",
+"start": 6.72,
+"end": 6.9
+},
+{
+"word": "Connected",
+"start": 6.9,
+"end": 7.26
+},
+{
+"word": "To",
+"start": 7.26,
+"end": 7.54
+},
+{
+"word": "Your",
+"start": 7.54,
+"end": 7.68
+},
+{
+"word": "USPS",
+"start": 7.68,
+"end": 8.4
+},
+{
+"word": "Ship",
+"start": 8.4,
+"end": 8.98
+},
+{
+"word": "Account,",
+"start": 8.98,
+"end": 9.44
+},
+{
+"word": "with",
+"start": 9.44,
+"end": 9.96
+},
+{
+"word": "your",
+"start": 9.96,
+"end": 10.14
+},
+{
+"word": "Customer",
+"start": 10.14,
+"end": 10.5
+},
+{
+"word": "Registration",
+"start": 10.5,
+"end": 11.14
+},
+{
+"word": "ID,",
+"start": 11.14,
+"end": 11.72
+},
+{
+"word": "account",
+"start": 12.54,
+"end": 12.68
+},
+{
+"word": "number",
+"start": 12.68,
+"end": 12.96
+},
+{
+"word": "and",
+"start": 12.96,
+"end": 13.22
+},
+{
+"word": "Mailer",
+"start": 13.22,
+"end": 13.66
+},
+{
+"word": "IDs",
+"start": 13.66,
+"end": 14.4
+},
+{
+"word": "already",
+"start": 14.4,
+"end": 14.68
+},
+{
+"word": "filled",
+"start": 14.68,
+"end": 15.06
+},
+{
+"word": "in",
+"start": 15.06,
+"end": 15.38
+},
+{
+"word": "from",
+"start": 15.38,
+"end": 15.56
+},
+{
+"word": "USPS.",
+"start": 15.56,
+"end": 16.1
 }
 ]

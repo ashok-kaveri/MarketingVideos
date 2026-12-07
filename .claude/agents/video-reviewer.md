@@ -38,6 +38,10 @@ Repo: the current directory (MCSLCarrierVideos). You are given a carrier code `<
    validation/error banners, no browser chrome; currency/units fit the carrier's market.
 8. Narration flows: no sentence names something before it is on screen; confirmation toasts readable.
 9. Placeholder cards (statement scenes standing in for a missing capture) are listed as open items.
+10. Order pages: the order number (#…) stays in frame (no zoom that cuts it, A#47); no red "There is no matching
+    Automation rules" or other rule/validation text on any order or grid frame (A#46); a highlighted grid row isn't
+    cut by the frame edge (A#48).
+11. Patches hold through page changes (loading overlay, field turning enabled): no light block on a dimmed page (A#50).
 
 ## Report
 A table, most likely review notes first:

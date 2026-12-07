@@ -171,10 +171,16 @@ function loadMedia(source, videoSpec, at) {
   // source seconds -> output frame; end=true gives the last frame showing t (a freeze shows it for its whole length)
   const map = (t, end = false) => {
     const hits = media.segments.filter((s) => t >= s.srcFrom && t <= s.srcTo);
-    if (!hits.length) return t < a ? 0 : out;
+    if (!hits.length) {
+      if (t < a) return 0;
+      // a time inside a `cut` lands where the cut is (the next kept segment), not at the end of the clip
+      const next = media.segments.find((s) => s.srcFrom > t);
+      return next ? next.outFrom : out;
+    }
     const s = end ? hits[hits.length - 1] : hits[0];
     if (s.freeze) return end ? s.outTo : s.outFrom;
-    return s.outFrom + Math.round(((t - s.srcFrom) / s.rate) * FPS);
+    // a start rounds down: a patch or box that comes a frame early hides nothing, one that comes late shows what it covers
+    return s.outFrom + (end ? Math.round : Math.floor)(((t - s.srcFrom) / s.rate) * FPS);
   };
   return { media, map };
 }
@@ -258,8 +264,10 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
   zNorm.forEach((z, i) => {
     const r = resolve(z.target)[0];
     if (!r) return;
-    // General rule: every scene starts full screen, so the first zoom never starts before 0.4 s.
-    const from = z.on ? (i === 0 ? Math.max(sec(0.4), frameOf(z.on)) : frameOf(z.on)) : i === 0 ? sec(0.4) : null;
+    // General rule: every scene starts full screen, so the first zoom never starts before FIRST_ZOOM s. After a hard cut
+    // to a new screen the viewer needs a moment on the whole page before the camera moves (Amazon review 0:51, A#32).
+    const FIRST_ZOOM = 1.0;
+    const from = z.on ? (i === 0 ? Math.max(sec(FIRST_ZOOM), frameOf(z.on)) : frameOf(z.on)) : i === 0 ? sec(FIRST_ZOOM) : null;
     if (from === null) { err(`${sceneId}: zoom #${i + 1} needs "on:" (only the first zoom may omit it)`); return; }
     zooms.push({ rect: r.rect, from, toSpec: z.until });
     // The camera never zooms below theme.motion.zoomMin (1.3): a wider/taller rect is shown centred and its edges cut
@@ -317,11 +325,12 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
   }
 
   // patches: opaque covers with optional text/icon, e.g. app name in the title bar
-  // inset: n | [x, y] shrinks the covered rect on each side (a box around a field is often taller than its text)
+  // inset: n | [x, y] | [left, top, right, bottom] moves each edge inwards (negative = outwards): a box around a field
+  // is often taller than its text, and an element's box can sit off its visible shape (Shopify's sidebar app pill)
   const insetRect = (rect, inset) => {
     if (!inset) return rect;
-    const [ix, iy] = Array.isArray(inset) ? inset : [inset, inset];
-    return [rect[0] + ix, rect[1] + iy, Math.max(1, rect[2] - 2 * ix), Math.max(1, rect[3] - 2 * iy)];
+    const [l, t, r, b] = !Array.isArray(inset) ? [inset, inset, inset, inset] : inset.length === 4 ? inset : [inset[0], inset[1], inset[0], inset[1]];
+    return [rect[0] + l, rect[1] + t, Math.max(1, rect[2] - l - r), Math.max(1, rect[3] - t - b)];
   };
   // an inline-rect patch may carry its own source-time window (`from`/`to`, seconds in the capture)
   // patch from/to (source seconds) limit a patch in time, also on a time-bound box (intersection): e.g. one colour
@@ -332,9 +341,10 @@ function buildBlock(spec, sceneId, nar, sceneFramesFn) {
     rect: insetRect(r.rect, p.inset),
     from: Math.max(r.from ?? 0, pFrom(p)),
     to: Math.min(r.to ?? total, pTo(p)),
-    bg: p.bg ?? '#ffffff', text: p.text, color: p.color ?? '#303030', size: p.size, weight: p.weight ?? 500, padX: p.pad_x, align: p.align,
+    bg: p.bg ?? '#ffffff', radius: p.radius, text: p.text, color: p.color ?? '#303030', size: p.size, weight: p.weight ?? 500, padX: p.pad_x, align: p.align,
     icon: p.icon ? assets.appIcon : undefined,
-    image: p.image ? asset(p.image) : undefined,   // e.g. brand/icons/ph_app_name.png: marketing's official name + icon image
+    image: p.image ? asset(p.image) : undefined,
+    noCheck: p.check === false ? true : undefined,   // tools/patch_check.py skips it (a deliberate blank over a whole block)   // e.g. brand/icons/ph_app_name.png: marketing's official name + icon image
   }))).filter((p) => p.to > p.from);
   for (const p of spec.patches ?? []) if (p.image && !asset(p.image)) warn(`${sceneId}: patch image ${p.image} is missing (official name image from marketing)`);
   if ((spec.patches ?? []).some((p) => p.icon) && !assets.appIcon) warn(`${sceneId}: patch wants icon but brand/icons/ph_app_icon.png is missing`);

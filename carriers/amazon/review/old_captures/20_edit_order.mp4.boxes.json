@@ -1,0 +1,88 @@
+{
+ "image": {
+  "w": 3840,
+  "h": 2160
+ },
+ "boxes": {
+  "qa.title": [
+   {
+    "rect": [
+     524,
+     46,
+     375,
+     31
+    ],
+    "from": 0.13,
+    "to": 8.17
+   }
+  ],
+  "qa.sidebar": [
+   {
+    "rect": [
+     44,
+     974,
+     357,
+     71
+    ],
+    "from": 0.13,
+    "to": 8.17
+   }
+  ],
+  "demo.order_store": [
+   {
+    "rect": [
+     592,
+     390,
+     622,
+     29
+    ],
+    "from": 0.13,
+    "to": 4.73
+   },
+   {
+    "rect": [
+     592,
+     -291,
+     622,
+     29
+    ],
+    "from": 4.73,
+    "to": 8.17
+   }
+  ],
+  "order.recipient_edit": [
+   {
+    "rect": [
+     3589,
+     766,
+     96,
+     70
+    ],
+    "from": 0.15,
+    "to": 8.17
+   }
+  ],
+  "order.packing_edit": [
+   {
+    "rect": [
+     2784,
+     1100,
+     96,
+     70
+    ],
+    "from": 4.74,
+    "to": 8.17
+   }
+  ]
+ },
+ "marks": [
+  {
+   "t": 0.15,
+   "label": "Recipient section"
+  },
+  {
+   "t": 4.74,
+   "label": "packaging details"
+  }
+ ]
+}
